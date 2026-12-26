@@ -1,0 +1,240 @@
+# Bab 3, edisi Bahasa Indonesia. Build: python tools/i18n.py build 3
+# Review: edit the `id` text; the English of each entry is in i18n/en/ch03.yml under the same n.
+# `en` is the sha1[:12] of the English block; build stops when it no longer matches.
+chapter: 3
+source: en/03-figure-check-and-reasons.ipynb
+code:
+  "#| fig-alt: \"Three panels of lightness L* against position along a colour map. Jet rises from about 13 to a peak near 96 two thirds along, then falls to about 25. Viridis rises steadily from about 15 to 91. Grey rises in a straight line from 0 to 100. A strip of each colour map runs under its curve.\"": "#| fig-alt: \"Tiga panel kecerahan L* terhadap posisi di sepanjang peta warna. Jet naik dari sekitar 13 ke puncak dekat 96 pada dua pertiga panjangnya, lalu turun ke sekitar 25. Viridis naik terus dari sekitar 15 sampai 91. Abu-abu naik dalam garis lurus dari 0 sampai 100. Sebuah pita dari setiap peta warna terbentang di bawah kurvanya.\""
+  "#| fig-alt: \"The same test field drawn twice, with jet on the left and viridis on the right. The field is a left-to-right ramp with fine vertical stripes that fade out towards the bottom. In viridis the stripes are about equally visible all along the ramp; in jet they are strong in the blue and orange parts and faint in the cyan-green to yellow middle.\"": "#| fig-alt: \"Medan uji yang sama digambar dua kali, dengan jet di kiri dan viridis di kanan. Medan itu berupa landaian dari kiri ke kanan dengan garis-garis vertikal halus yang memudar ke arah bawah. Pada viridis garis-garis itu kurang lebih sama terlihatnya di sepanjang landaian; pada jet garis-garis itu kuat di bagian biru dan jingga dan samar di bagian tengah dari sian-hijau sampai kuning.\""
+  "#| fig-alt: \"The jet and viridis test figure shown four times, as seen with normal vision, as simulated for deutan and tritan colour vision deficiency, and in lightness only. In the deutan view the upper half of jet becomes a run of yellows from bright yellow to dark olive; in lightness only, jet's stripes disappear across the middle and both its ends are dark grey; viridis keeps its order from dark to light in every view.\"": "#| fig-alt: \"Gambar uji jet dan viridis ditampilkan empat kali: seperti dilihat dengan penglihatan normal, seperti disimulasikan untuk defisiensi penglihatan warna deutan dan tritan, dan dalam kecerahan saja. Pada tampilan deutan, separuh atas jet menjadi deretan kuning dari kuning terang sampai zaitun gelap; dalam kecerahan saja, garis-garis jet menghilang di bagian tengah dan kedua ujungnya abu-abu gelap; viridis mempertahankan urutannya dari gelap ke terang di setiap tampilan.\""
+  "fk.show_reasons(\"lightness-profiles\")": "fk.show_reasons(\"lightness-profiles\", lang=\"id\")"
+  "fk.show_reasons(\"kovesi-test-image\")": "fk.show_reasons(\"kovesi-test-image\", lang=\"id\")"
+cells:
+  - n: 0
+    en: "a44a97104830"
+    id: |-
+      ---
+      title: "Bab 3: Pemeriksaan gambar dan file alasan"
+      glance:
+        build: "dua gambar yang mengukur peta warna, masing-masing dengan file alasannya, dan pemeriksaan yang harus dilewati setiap gambar berikutnya"
+        needs: "Bab 1 dan 2; lingkungan di environment.yml"
+        time: "kurang dari 15 detik saat diuji (Windows 11)"
+        level: "menengah"
+        principles: "D13, D14, D19, D42"
+      ---
+  - n: 1
+    en: "a716397f289d"
+    id: |-
+      # Bab 3: Pemeriksaan gambar dan file alasan
+
+      Bab 2 memeriksa apa yang dapat dibaca sebuah skrip dari file yang disimpan: ukurannya, hurufnya, fonnya. Warna
+      lebih sulit. Apakah sebuah peta warna menampilkan data dengan setia, dan apakah pembaca dengan defisiensi
+      penglihatan warna dapat membacanya, bergantung pada cara manusia melihat, dan pemeriksaan harus mengukur hal itu
+      juga. Bab ini membangun pengukuran-pengukuran tersebut, memakainya pada dua gambar, dan memperkenalkan file
+      alasan: catatan setiap keputusan desain pada sebuah gambar, beserta prinsip di baliknya dan sumber di balik
+      prinsip itu.
+  - n: 2
+    en: "f93f9f06743b"
+    id: |-
+      **Tujuan pembelajaran.** Di akhir bab ini Anda akan dapat:
+
+      - mengukur kecerahan warna dalam CIELAB, dan menjelaskan mengapa kecerahan, bukan rona, yang menentukan urutan;
+      - menguji apakah sebuah peta warna sekuensial, divergen atau bukan keduanya, dalam penglihatan normal dan
+        tersimulasi;
+      - menyimulasikan penglihatan warna protan, deutan dan tritan pada gambar yang sudah jadi;
+      - menulis file alasan, dan menjalankan pemeriksaan gambar pada sebuah gambar.
+  - n: 3
+    en: "caffb5f629b2"
+    id: |-
+      **Sebelum menjalankan** bab ini, jalankan Bab 2 sekali, atau setidaknya buat lingkungannya. Gambar-gambar
+      ditulis ke `figures/out/`; file alasannya ada di `figures/rationale/`.
+  - n: 5
+    en: "99d287d691b3"
+    id: |-
+      ## 1. Kecerahanlah yang mengurutkan warna
+
+      Sebuah warna di layar adalah tiga angka: merah, hijau dan biru. Angka-angka itu tidak secara langsung
+      mengatakan seberapa terang warna itu tampak. CIELAB menyatakan ulang sebuah warna sebagai kecerahan L*, dari 0
+      untuk hitam sampai 100 untuk putih, dan dua sumbu warna. Kovesi (2015) menunjukkan bahwa pada skala detail halus
+      dalam sebuah citra, kontras yang kita persepsikan didominasi oleh perbedaan kecerahan, dan bahwa rona serta
+      kepekatan warna jauh kurang berpengaruh (ledger L36). Sebuah peta warna menampilkan urutan dan detail melalui
+      kecerahannya, atau tidak sama sekali.
+
+      `figkit.colour` mengubah sRGB ke CIELAB dengan rumus standar. Empat warna, masing-masing dengan satu atau dua
+      kanal pada kekuatan penuh:
+  - n: 7
+    en: "4d430dc6eddf"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Keempatnya adalah warna "murni", tetapi kecerahannya berkisar dari 32 untuk
+      biru sampai 97 untuk kuning. Peta warna yang melangkah melalui rona-rona juga naik turun dalam kecerahan, entah
+      datanya demikian atau tidak. Itulah masalah pelangi.
+  - n: 8
+    en: "09fcbdbd96c7"
+    id: |-
+      ## 2. Kecerahan di sepanjang peta warna
+
+      Peta warna untuk data berurutan, yaitu peta sekuensial, harus makin terang atau makin gelap secara konsisten
+      dari satu ujung ke ujung lainnya (ledger L43). Gambar di bawah mengukur hal itu untuk tiga peta milik
+      matplotlib: jet, peta pelangi yang menjadi bawaan matplotlib sampai versi 2.0, viridis, bawaannya sejak itu, dan
+      abu-abu. Ini gambar pertama dalam tutorial ini yang memiliki file alasan, sehingga digambar menurut profil baku
+      tutorial ini dan disimpan untuk pemeriksaan.
+  - n: 10
+    en: "d7f9bd5a6675"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Viridis dan abu-abu hanya naik. Jet naik dari 13 sampai 96, yang dicapai
+      sekitar 64% dari panjangnya, lalu turun ke 25: nilai terendah dan tertingginya sama-sama gelap, dan pembaca tidak
+      dapat membedakannya dari kecerahan. Di antaranya, jet menghabiskan rentang panjang di dekat L* 90, sebuah
+      dataran tempat nilai-nilai yang bertetangga tampak serupa. Crameri, Shephard dan Heron (2020) memperkirakan
+      bahwa galat visual jet dapat melebihi 7% dari variasi yang ditampilkan (ledger L35); pada 2020, sekitar
+      seperempat makalah di satu jurnal hidrologi memiliki sedikitnya satu gambar pelangi (ledger L39).
+  - n: 11
+    en: "9a554106ed9e"
+    id: |-
+      ## 3. Medan uji
+
+      Kurva L* adalah sebuah pengukuran. Apakah hal itu penting pada gambar nyata lebih mudah dilihat pada medan yang
+      fitur-fiturnya sudah diketahui sebelumnya. Citra uji Kovesi menambahkan gelombang sinus pada sebuah landaian
+      (ramp), dengan amplitudo gelombang yang tumbuh dari nol di satu tepi (ledger L36): pada peta warna yang seragam
+      dalam kecerahan, gelombang itu sama terlihatnya di sepanjang landaian. Medan di bawah naik dari 0 sampai 1 dari
+      kiri ke kanan, dengan 32 siklus gelombang yang amplitudonya tumbuh dari 0 di bawah sampai 0,05 di atas.
+  - n: 13
+    en: "415dc8274a2f"
+    id: |-
+      Gelombang itu berukuran sama di sepanjang landaian. Seberapa besar kecerahan yang dihasilkannya di halaman
+      hanya bergantung pada peta warna. Sel di bawah mengukurnya di sepanjang baris teratas medan, tempat gelombang
+      paling besar: ayunan L* di dalam masing-masing dari 32 siklus, dari kiri ke kanan.
+  - n: 15
+    en: "814cf013f999"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Dengan viridis, setiap siklus gelombang mengubah kecerahan dengan besar yang
+      kurang lebih sama, 5 sampai 7 L*. Dengan jet, gelombang yang sama mengayunkan kecerahan lebih dari 20 L* di
+      tempat landaian beralih dari biru ke sian, dan kurang dari 2 L* pada deretan siklus yang dicetak di atas, yaitu
+      rentang sian-hijau tempat kurva L* jet pada gambar sebelumnya datar. Di sana gelombang masih terlihat, samar,
+      hanya melalui perubahan rona. Sebuah fitur dalam data nyata akan ditampilkan kuat atau lemah bergantung pada
+      letak nilainya di peta warna, dan perbedaan itu tidak ada dalam data.
+  - n: 16
+    en: "66cb5d9ecd1e"
+    id: |-
+      ## 4. Defisiensi penglihatan warna
+
+      Sebagian pembaca melihat warna secara berbeda. Sekitar 8% laki-laki dan 0,4% perempuan keturunan Eropa memiliki
+      defisiensi merah-hijau, demikian pula 4 sampai 6,5% laki-laki keturunan Tionghoa dan Jepang (ledger L48). Data
+      Indonesia sedikit: skrining terhadap 900 murid sekolah dasar di Badung, Bali menemukan defisiensi pada 3,78% anak
+      laki-laki dan 0,22% anak perempuan, semuanya bertipe deutan (ledger L49), dan sebuah studi di Jakarta mendapati
+      5,97% anak berusia 6 sampai 16 tahun terdampak (ledger L50), meskipun sampelnya sebagian besar anak laki-laki.
+      Jadi, beberapa dari setiap seratus pembaca sebuah gambar.
+
+      Machado, Oliveira dan Fernandes (2009) menerbitkan matriks yang menyimulasikan penglihatan protan, deutan dan
+      tritan (ledger L53). `figkit.colour` menerapkannya pada RGB linear. Sumbernya tidak menyebutkan apakah matriks
+      itu dimaksudkan untuk RGB linear atau RGB yang dikodekan gamma; linear adalah pilihan yang umum, dan di sini hal
+      itu merupakan asumsi. Sel di bawah menyimulasikan gambar uji sebagaimana dilihat oleh pembaca deutan dan tritan,
+      dan dalam kecerahan saja, seperti pada cetakan hitam-putih.
+  - n: 18
+    en: "604b756a340d"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Pada tampilan deutan, separuh atas jet, dari hijau melalui kuning sampai
+      merah tua, menjadi satu deretan kuning, dari kuning terang sampai zaitun gelap: pembaca dengan defisiensi ini
+      hanya memiliki kecerahan untuk mengurutkan separuh itu, dan kecerahan jet menurun di sana. Dalam kecerahan saja,
+      garis-garis jet menghilang di bagian tengah landaian, seperti yang diperkirakan pengukuran di atas, dan kedua
+      ujungnya abu-abu gelap. Viridis mempertahankan urutannya, gelap ke terang, di setiap tampilan.
+
+      Matriks yang sama mengukur sebuah peta warna secara numerik. `C.assess_cmap()` mengambil sampel peta pada 256
+      titik, lalu memeriksa aturan untuk jenisnya dalam penglihatan normal dan dalam setiap defisiensi tersimulasi.
+      Untuk peta **sekuensial**, L* hanya boleh naik atau hanya boleh turun; pengujiannya mengizinkan pembalikan
+      sebesar 1 satuan L*. Untuk peta **divergen**, yang dipakai di Bagian II untuk anomali, setiap separuh harus
+      monoton, kedua ujung harus memiliki kecerahan yang kurang lebih sama dalam penglihatan normal agar penyimpangan
+      yang sama besar tampak sama besar (ledger L43), dan kedua ujung harus tetap tampak berbeda dalam setiap
+      defisiensi tersimulasi. Seberapa berbeda adalah sebuah pilihan: ambang baku tutorial ini, perbedaan warna CIE76
+      sebesar 20, ditetapkan dengan mengukur peta-peta ColorBrewer terhadap tanda (flag) milik ColorBrewer sendiri
+      (ledger L47):
+  - n: 20
+    en: "e1803a5adf7e"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Dua peta yang ditandai ColorBrewer sebagai tidak aman bagi buta warna,
+      Spectral dan RdYlGn, keduanya gagal, dan RdYlGn gagal pada uji defisiensi: kedua ujungnya hanya berjarak
+      perbedaan 18 satu sama lain. BrBG dan RdBu lolos. RdYlBu ditandai aman oleh ColorBrewer tetapi gagal di sini
+      karena alasan lain: kecerahan kedua ujungnya berbeda lebih dari 5 L*, sehingga anomali negatif dan positif yang
+      sama besar tidak tampak sama besar. Pemeriksaan ini sengaja lebih ketat daripada tanda itu, dan menyebutkan
+      alasannya.
+
+      Warna kategori diuji secara berbeda: setiap pasangan harus tetap terpisah, dalam setiap tampilan tersimulasi.
+      File gaya memakai delapan warna yang direkomendasikan Nature (ledger L4). Sel di bawah mengukurnya terhadap latar
+      putih, dengan rasio kontras WCAG. WCAG meminta 3:1 untuk bagian grafis sebuah gambar (ledger L54); pedoman itu
+      ditulis untuk layar, dan di sini dipakai sebagai panduan untuk cetak.
+  - n: 22
+    en: "b9340bce1cbd"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Palet ini tetap dapat dibedakan dalam setiap tampilan tersimulasi: pasangan
+      terdekatnya, pada tampilan tritan, masih berjarak 16, di atas batas minimum baku sebesar 10. Tetapi tiga dari
+      delapan warnanya, jingga, biru langit dan kuning, memiliki kontras kurang dari 3:1 terhadap putih, kuning bahkan
+      jauh di bawahnya, dan ungu kemerahan hanya pas mencapainya. Garis tipis berwarna kuning atau biru langit di
+      halaman putih sulit dilihat oleh siapa pun. Dalam tutorial ini warna-warna itu dipakai untuk area terisi dan
+      tanda yang tebal, dan pemeriksaan melaporkan kontras setiap tanda yang digambar (prinsip D42).
+  - n: 23
+    en: "f3b17389812c"
+    id: |-
+      ## 5. File alasan
+
+      Setiap gambar dalam tutorial ini memiliki file alasan, `figures/rationale/<figure-id>.yml`. File itu memuat apa
+      yang tidak dapat diukur oleh pemeriksaan: pertanyaan yang dijawab gambar, apa yang harus dilihat pembaca lebih
+      dulu, dari mana datanya berasal, setiap keputusan desain dan alasannya, bentuk-bentuk yang dipertimbangkan dan
+      ditolak, peta warna beserta jenisnya, ukuran, dan keterangan gambar. Setiap "mengapa" menyebut sebuah prinsip
+      dari `figures/principles.yml`, dan setiap prinsip menyebut baris-baris ledger di baliknya. Lampiran A mendaftar
+      prinsip-prinsip menurut tema.
+
+      File alasan untuk gambar kecerahan:
+  - n: 25
+    en: "d7aa511c21cf"
+    id: |-
+      Dua entri perlu dijelaskan. Jet dinyatakan sebagai **contoh tandingan** (`counterexample`): jet ada di gambar
+      untuk menunjukkan sebuah kegagalan, sehingga pemeriksaan mengharapkan uji warnanya gagal, dan akan menandainya
+      jika lolos. Selain itu, setiap keputusan menyebut prinsip berdasarkan nomornya. Pemeriksaan menerima sebuah
+      prinsip hanya jika sedikitnya satu baris ledger-nya berstatus CITED atau MEASURED. Prinsip yang hanya bertumpu
+      pada sumber yang belum dibaca ditolak, demikian pula baris ledger yang disebut langsung oleh sebuah keputusan
+      tetapi sumbernya belum dibaca. Sel di bawah menunjukkan apa kata pemeriksaan tentang file alasan yang tidak
+      lengkap: file yang sama dengan alternatif yang ditolak dihapus, dan keputusan warna yang juga menyebut makalah
+      Borland dan Taylor tentang peta warna pelangi, yang barisnya masih ditandai VERIFY di ledger (ledger L37).
+  - n: 27
+    en: "87da46b5ccbf"
+    id: |-
+      ## 6. Pemeriksaan gambar
+
+      `fk.check.run()` menyatukan semuanya: file alasan, lalu semua yang dapat diukur pada gambar yang disimpan dan
+      audit-nya. Setiap uji menyebut prinsip yang diukurnya. Dari baris perintah, pemeriksaan yang sama adalah
+      `python figures/check_figure.py lightness-profiles`.
+  - n: 29
+    en: "3c8ba86bf822"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Kedua gambar lolos setiap uji. Uji warna jet dilaporkan sebagai contoh
+      tandingan yang gagal, sebagaimana mestinya. Ambang-ambang yang tidak ditetapkan oleh sumber mana pun disimpan di
+      bagian atas `figures/figkit/check.py` dan `colour.py`, dinyatakan sebagai pilihan tutorial ini sendiri: 1 L*
+      untuk pembalikan, 5 L* antara kedua lengan peta divergen, perbedaan 20 antara kedua ujungnya dalam setiap
+      tampilan tersimulasi, dan 10 antara warna-warna kategori.
+
+      Di bawah setiap gambar yang sudah jadi, bab ini menampilkan alasan-alasannya, diambil dari file alasan:
+  - n: 32
+    en: "86b9fa004190"
+    id: |-
+      ## Titik periksa
+
+      Sel di bawah berhenti dengan galat jika pengukuran yang diandalkan bab ini berubah, atau jika salah satu gambar
+      tidak lagi lolos pemeriksaan.
+  - n: 34
+    en: "de7638018d6a"
+    id: |-
+      ## Pemecahan masalah
+
+      | Gejala | Penyebab | Perbaikan |
+      |---|---|---|
+      | `FileNotFoundError: no reasons file` | ID gambar di `save_figure` dan nama file alasan berbeda | Beri nama file `figures/rationale/<figure-id>.yml` |
+      | Pemeriksaan melaporkan `saved figure ... save it first` | Gambar diperiksa sebelum disimpan | Jalankan dulu sel yang memanggil `fk.save_figure()` |
+      | `ledger L37 is VERIFY, not CITED or MEASURED` | Sebuah keputusan atau entri data menyebut baris ledger yang sumbernya belum dibaca | Baca sumbernya dan perbarui barisnya, atau sebut baris yang berstatus CITED atau MEASURED |
+      | `principle ... has no CITED or MEASURED source yet` | Sebuah keputusan bertumpu pada prinsip yang semua sumbernya berstatus VERIFY | Baca sebuah sumber dan perbarui baris ledger-nya, atau pilih prinsip yang sudah didukung sumber |
+      | Warna pada tampilan tersimulasi tampak sama dengan normal | Gambar tidak memakai warna yang diubah oleh defisiensi, atau PNG-nya tidak disimpan | Periksa apakah file `-deutan.png` ada di `figures/out/` |
+  - n: 35
+    en: "c372e8953f7a"
+    id: |-
+      ## Berikutnya
+
+      [Bab 4](04-first-figure-seasonal-cycle.ipynb) membuat gambar pertama dari studi itu sendiri: siklus musiman
+      curah hujan di satu tempat, dari plot bawaan matplotlib sampai gambar yang lolos pemeriksaan ini.

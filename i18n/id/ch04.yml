@@ -1,0 +1,184 @@
+# Bab 4, edisi Bahasa Indonesia. Build: python tools/i18n.py build 4
+# Review: edit the `id` text; the English of each entry is in i18n/en/ch04.yml under the same n.
+# `en` is the sha1[:12] of the English block; build stops when it no longer matches.
+chapter: 4
+source: en/04-first-figure-seasonal-cycle.ipynb
+code:
+  "#| fig-alt: \"matplotlib's default bar chart of mean monthly rainfall in Jakarta: twelve blue bars labelled Jan to Dec, highest in January and February at about 360 mm, lowest in September at about 55 mm.\"": "#| fig-alt: \"Diagram batang bawaan matplotlib untuk rata-rata curah hujan bulanan di Jakarta: dua belas batang biru berlabel Jan sampai Dec, tertinggi pada Januari dan Februari sekitar 360 mm, terendah pada September sekitar 55 mm.\""
+  "    \"\"\"Height/width of the plot area at which the chosen segments' mean absolute angle is 45 degrees.\"\"\"": "    \"\"\"Tinggi/lebar area plot tempat rata-rata sudut absolut segmen yang dipilih sama dengan 45 derajat.\"\"\""
+  "    for _ in range(60):                 # mean_angle rises with aspect, so bisection converges": "    for _ in range(60):                 # mean_angle naik seiring aspek, sehingga biseksi konvergen"
+  "DOT = \"#767676\"                       # grey with 4.5:1 contrast on white": "DOT = \"#767676\"                       # abu-abu dengan kontras 4.5:1 terhadap putih"
+  "rng = np.random.default_rng(1)        # fixed seed: the same spread of dots on every run": "rng = np.random.default_rng(1)        # seed tetap: sebaran titik yang sama di setiap eksekusi"
+  "#| fig-alt: \"Monthly rainfall in Jakarta, 1981 to 2025. Grey dots show each year's total for each month; a black line joins the monthly medians. The median is highest in January, about 350 mm, falls to about 30 mm in September, and rises again to about 190 mm in December. The dots spread widely in every month, from below 100 to almost 800 mm in January.\"": "#| fig-alt: \"Curah hujan bulanan di Jakarta, 1981 sampai 2025. Titik abu-abu menunjukkan total setiap tahun untuk setiap bulan; garis hitam menghubungkan median bulanan. Median tertinggi pada Januari, sekitar 350 mm, turun sampai sekitar 30 mm pada September, dan naik lagi sampai sekitar 190 mm pada Desember. Titik-titik menyebar lebar di setiap bulan, dari di bawah 100 sampai hampir 800 mm pada Januari.\""
+  "fk.show_reasons(\"seasonal-cycle\")": "fk.show_reasons(\"seasonal-cycle\", lang=\"id\")"
+cells:
+  - n: 0
+    en: "8c2e4fa32795"
+    id: |-
+      ---
+      title: "Bab 4: Gambar pertama: siklus musiman curah hujan"
+      glance:
+        build: "siklus musiman curah hujan bulanan di Jakarta, dari plot bawaan matplotlib sampai gambar yang lolos pemeriksaan"
+        needs: "Bab 1 sampai 3; data/chirps3-jakarta-monthly.csv, sudah ada di repositori"
+        time: "kurang dari 10 detik saat diuji (Windows 11)"
+        level: "pemula"
+        principles: "D1, D6, D8, D9, D12"
+      ---
+  - n: 1
+    en: "da80fa7027af"
+    id: |-
+      # Bab 4: Gambar pertama: siklus musiman curah hujan
+
+      Gambar pertama dari studi ini menjawab pertanyaan paling sederhana tentang hujan di satu tempat: pada bulan apa
+      hujan turun, dan seberapa besar sebuah bulan bervariasi dari satu tahun ke tahun berikutnya? Bab ini dimulai dari
+      plot yang paling sering dibuat orang pertama kali, menjalankannya melalui pemeriksaan gambar, dan mengubah satu
+      hal setiap kali, masing-masing dengan alasan yang dinyatakan, sampai gambar itu lolos.
+  - n: 2
+    en: "0ba6a497c9c4"
+    id: |-
+      **Tujuan pembelajaran.** Di akhir bab ini Anda akan dapat:
+
+      - menjelaskan mengapa satu titik untuk setiap nilai dapat menunjukkan lebih banyak daripada batang untuk
+        rata-rata;
+      - memilih rasio aspek dengan menyandarkan (banking) kemiringan-kemiringan yang penting ke 45 derajat;
+      - menulis file alasan untuk sebuah grafik dan lolos pemeriksaan gambar.
+  - n: 3
+    en: "a6d11cc7cb8d"
+    id: |-
+      **Sebelum menjalankan** bab ini, jalankan Bab 2 sekali. File datanya ada di repositori; tidak ada yang
+      diunduh.
+  - n: 5
+    en: "bd06bfc4d0f6"
+    id: |-
+      ## 1. Data
+
+      CHIRPS adalah dataset curah hujan dari Climate Hazards Center di UC Santa Barbara. Dataset ini memadukan
+      estimasi satelit inframerah dengan data penakar hujan, pada grid 0,05 derajat (sekitar 5,5 km di khatulistiwa),
+      di atas daratan sejak 1981 (ledger L89). Bab 5 membahas apa yang diukurnya dan di mana ia dapat menyesatkan. Di
+      sini datanya adalah satu sel grid, di Jakarta, berupa 540 total bulanan dari Januari 1981 sampai Desember 2025,
+      masing-masing merupakan jumlah dari tiga estimasi dasarian (10 harian) (ledger L90). Skrip yang membuat file ini,
+      `data/make_chirps3_point.py`, ada di repositori.
+  - n: 8
+    en: "5a16743ff9a6"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Januari dan Februari adalah bulan-bulan terbasah, dengan median sekitar 350 dan
+      300 mm; September adalah yang terkering, dengan median 32 mm. Perhatikan dua angka tengah pada bulan-bulan
+      kering: pada September rata-ratanya 55 mm dan mediannya 32 mm. Beberapa tahun yang basah menarik rata-rata ke
+      atas, dan sebagian besar bulan September mendapat kurang dari rata-rata. Selain itu, di setiap bulan persentil
+      ke-90 bernilai dua sampai beberapa kali persentil ke-10: bulan yang sama sangat bervariasi dari tahun ke tahun.
+  - n: 9
+    en: "cbaf12ed7f50"
+    id: |-
+      ## 2. Plot bawaan matplotlib
+
+      Plot yang paling sering dibuat orang pertama kali adalah satu batang untuk rata-rata setiap bulan, dengan
+      pengaturan bawaan matplotlib. Plot ini disimpan dan diperiksa seperti gambar lainnya. Plot ini belum memiliki
+      file alasan, sehingga pemeriksaan mengukurnya terhadap profil baku tutorial ini pada lebar satu kolom.
+  - n: 11
+    en: "7e63b0f22dfe"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Tiga uji gagal. Tidak ada file alasan. Lebar gambar 162,6 mm, bawaan
+      matplotlib sebesar 6,4 inci; jika diskalakan ke kolom 80 mm, teks 10 pt-nya akan tercetak pada 4,9 pt (Bab 1).
+      Lalu fonnya disimpan sebagai Type 3, yang ditolak jurnal (Bab 2). File gaya memperbaiki dua masalah terakhir.
+      Namun, lolos pemeriksaan tidak membuat sebuah gambar menjawab pertanyaannya: pemeriksaan tidak dapat melihat
+      bahwa gambar ini hanya menjawab separuh pertanyaan itu.
+  - n: 12
+    en: "a3d8c920b65d"
+    id: |-
+      ## 3. Apa yang digambar
+
+      Pertanyaannya memiliki dua bagian: kapan hujan turun, dan seberapa besar sebuah bulan bervariasi. Batang
+      rata-rata tidak menjawab keduanya dengan baik. Batang itu memberi satu angka per bulan, dan pada bulan-bulan
+      kering angka itu berada di atas apa yang didapat sebagian besar tahun. Weissgerber et al. (2015) meninjau 703
+      makalah fisiologi dan mendapati sebagian besar menampilkan data kontinu sebagai batang rata-rata, yang
+      menyembunyikan sebarannya; mereka merekomendasikan agar nilai-nilainya sendiri ditampilkan (ledger L28). Di sini
+      setiap bulan memiliki 45 nilai, cukup sedikit untuk menampilkan semuanya.
+
+      Titik juga menempatkan setiap nilai pada satu skala bersama. Posisi di sepanjang skala bersama adalah
+      perbandingan visual yang dilakukan orang paling akurat, di atas panjang, sudut dan luas (ledger L15). Garis yang
+      melalui median bulanan memberi mata bentuk musimnya, dan median, tidak seperti rata-rata, adalah nilai yang
+      separuh tahun berada di bawahnya.
+
+      Batang tidak salah untuk curah hujan: nol adalah jumlah yang nyata, sehingga panjang batang bermakna (ledger
+      L31). Tetapi batang hanya menunjukkan satu angka. Gambar ini mempertahankan nol, dengan sumbu dimulai dari 0,
+      karena bulan-bulan terkering mencapainya.
+  - n: 14
+    en: "ee798c62ecf9"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Di setiap bulan kecuali November, lebih banyak tahun yang berada di bawah
+      rata-rata daripada di atasnya: beberapa tahun yang sangat basah menarik rata-rata ke atas. Efeknya paling besar
+      pada Agustus, dengan 71% tahun di bawah rata-rata, dan September, dengan 62%. Batang pada rata-rata akan
+      menampilkan Agustus yang lebih basah daripada kebanyakan bulan Agustus.
+  - n: 15
+    en: "aaed8069c087"
+    id: |-
+      ## 4. Bentuk plot
+
+      Garis yang sama tampak curam dalam plot yang tinggi dan datar dalam plot yang lebar. Cleveland, McGill dan
+      McGill (1988) menunjukkan bahwa rasio aspek, tinggi dibagi lebar, mengubah seberapa akurat pembaca menilai
+      kemiringan, dan memberikan metode untuk memilihnya (ledger L24). Heer dan Agrawala (2006) menguraikan versi yang
+      dipakai di sini: pilih rasio aspek sehingga segmen-segmen garis memiliki rata-rata orientasi absolut 45 derajat,
+      tempat perbedaan kemiringan paling mudah dibedakan (ledger L25).
+
+      Fungsi di bawah mencari rasio itu dengan metode biseksi, untuk garis yang digambar pada sumbu yang membentang dari
+      `xlim` sampai `ylim`.
+  - n: 17
+    en: "b607b30ecd89"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Jika disandarkan pada kesebelas segmen, plot akan hampir dua kali lebih tinggi
+      daripada lebarnya: sebagian besar bulan hanya sedikit berubah, dan metode ini memberi bobot yang sama pada setiap
+      segmen, sehingga plot diregangkan sampai bagian-bagian yang datar pun miring. Perubahan yang menyampaikan pesan adalah
+      yang terbesar: penurunan dari Februari ke Maret saat musim hujan berakhir, dan kenaikan dari September ke
+      Desember saat musim hujan kembali. Jika disandarkan pada keempat segmen itu, area plot kurang lebih sama tinggi
+      dan lebarnya, 1,06 kali. Gambar ini memakai rasio itu dan mencatat pilihan tersebut dalam file alasannya.
+  - n: 18
+    en: "657f4f1a4f60"
+    id: |-
+      ## 5. Gambar
+
+      Gambar ini selebar satu kolom, 80 mm. Tingginya diatur sehingga area plot, di dalam label-label, memiliki rasio
+      aspek hasil penyandaran: sel ini menggambar gambar sekali untuk mengukur ruang yang dipakai label, lalu
+      menggambarnya lagi pada tinggi yang membuat area plot berbentuk tepat.
+  - n: 21
+    en: "af2e5485b091"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Musim hujan menonjol sebagai kedua ujung garis yang tinggi, dan titik-titik
+      menunjukkan apa yang tidak dapat ditunjukkan batang: pada Januari tahun terbasah membawa hampir 800 mm dan tahun
+      terkering kurang dari 100 mm, dan pada bulan-bulan kering sebagian besar tahun mengumpul di dekat dasar dengan
+      beberapa tahun jauh di atasnya. Pemeriksaan lolos di setiap uji, termasuk file alasan. Ukuran yang menjadi acuan
+      pemeriksaan, tinggi 80 mm, adalah tinggi yang dihitung sel di atas dan dicatat dalam file alasan.
+  - n: 22
+    en: "4dae14f9b4f7"
+    id: |-
+      Setiap pilihan dalam gambar ini, beserta prinsip dan sumbernya:
+  - n: 24
+    en: "477f8514eded"
+    id: |-
+      ## 6. Keterangan gambar
+
+      Gambar dimasukkan ke dalam makalah dengan keterangan gambar yang menyatakan apa yang ditampilkannya, bagaimana
+      gambar itu dibuat, dan apa yang perlu dilihat di dalamnya (ledger L87). File alasan menyimpannya, sehingga
+      keterangan gambar dan gambarnya tetap bersama:
+  - n: 26
+    en: "ab235e82c87f"
+    id: |-
+      ## Titik periksa
+
+      Sel di bawah berhenti dengan galat jika data, bentuk yang dihitung, atau hasil pemeriksaan berubah.
+  - n: 28
+    en: "cde636f91d3f"
+    id: |-
+      ## Pemecahan masalah
+
+      | Gejala | Penyebab | Perbaikan |
+      |---|---|---|
+      | `FileNotFoundError` untuk `chirps3-jakarta-monthly.csv` | Notebook dijalankan di luar repositori | Jalankan Jupyter di folder repositori atau di `id/` |
+      | Titik periksa meminta Anda memperbarui `height_mm` | Label memakan ruang yang berbeda, misalnya karena fon yang berbeda | Masukkan tinggi yang dicetak ke `figures/rationale/seasonal-cycle.yml` |
+      | Uji ukuran gagal dengan selisih 1 mm | Tingginya dibulatkan secara berbeda | Seperti di atas |
+  - n: 29
+    en: "b1afce07c0c7"
+    id: |-
+      ## Berikutnya
+
+      [Bab 5](05-meet-the-rainfall-data.ipynb) membahas data curah hujan secara lebih mendalam: apa yang diukur CHIRPS,
+      bagaimana data itu dibuat, dan di mana data itu dapat menyesatkan.

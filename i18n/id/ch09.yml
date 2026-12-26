@@ -1,0 +1,179 @@
+# Bab 9, edisi Bahasa Indonesia. Build: python tools/i18n.py build 9
+# Review: edit the `id` text; the English of each entry is in i18n/en/ch09.yml under the same n.
+# `en` is the sha1[:12] of the English block; build stops when it no longer matches.
+chapter: 9
+source: en/09-correlation-maps-and-many-tests.ipynb
+code:
+  "land = son.notnull().all(\"year\").values             # cells with data, 2-D": "land = son.notnull().all(\"year\").values             # sel yang memiliki data, 2-D"
+  "Y = son.values[:, land]                            # 45 years x cells": "Y = son.values[:, land]                            # 45 tahun x sel"
+  "t = r_part * np.sqrt((n - 3) / (1 - r_part**2))     # one degree of freedom less for the removed index": "t = r_part * np.sqrt((n - 3) / (1 - r_part**2))     # derajat bebas berkurang satu untuk indeks yang dibuang"
+  "#| fig-alt: \"Four maps of Indonesia coloured by correlation from -1 (dark brown) to 1 (dark blue-green). Correlation of September-November rainfall with RONI is brown almost everywhere, -0.6 to -0.8 over most of the south and east, with few dots. With the DMI the brown is lighter and covers similar areas. With RONI removed, the DMI correlation is weaker, light brown over parts of Sumatra, Java, Kalimantan and Sulawesi, with dots over much of the rest. The fourth map, from shuffled years, is almost all light brown, -0.2 to -0.4; dots cover most of it, but large undotted patches remain, over southern Sumatra and elsewhere, where cells passed a local test by chance.\"": "#| fig-alt: \"Empat peta Indonesia yang diwarnai menurut korelasi dari -1 (cokelat tua) sampai 1 (hijau kebiruan tua). Korelasi curah hujan September-November dengan RONI berwarna cokelat hampir di mana-mana, -0,6 sampai -0,8 di sebagian besar wilayah selatan dan timur, dengan sedikit titik. Dengan DMI, cokelatnya lebih muda dan menutupi wilayah yang serupa. Setelah RONI dibuang, korelasi DMI lebih lemah, cokelat muda di sebagian Sumatra, Jawa, Kalimantan dan Sulawesi, dengan titik di sebagian besar wilayah lainnya. Peta keempat, dari tahun-tahun yang diacak, hampir seluruhnya cokelat muda, -0,2 sampai -0,4; titik menutupi sebagian besarnya, tetapi petak-petak besar tanpa titik tetap ada, di Sumatra bagian selatan dan di tempat lain, tempat sel-sel lolos uji lokal secara kebetulan.\""
+  "fk.show_reasons(\"son-correlation-maps\")": "fk.show_reasons(\"son-correlation-maps\", lang=\"id\")"
+cells:
+  - n: 0
+    en: "b8b86ed1f0e2"
+    id: |-
+      ---
+      title: "Bab 9: Peta korelasi dan banyak uji"
+      glance:
+        build: "peta korelasi antara curah hujan September-November dan indeks ENSO serta IOD, dengan signifikansi yang dikendalikan oleh false discovery rate, di samping peta yang dibuat dari tahun-tahun yang diacak"
+        needs: "Bab 1 sampai 8; scipy; file-file di data/, sudah ada di repositori"
+        time: "sekitar satu menit saat diuji (Windows 11)"
+        level: "menengah"
+        principles: "D17, D25, D38"
+      ---
+  - n: 1
+    en: "3e0676c0cde7"
+    id: |-
+      # Bab 9: Peta korelasi dan banyak uji
+
+      Bab 8 merata-ratakan segelintir musim El Niño dan La Niña. Bab ini memakai setiap tahun: untuk setiap sel grid,
+      bab ini mengukur seberapa erat curah hujan September-November mengikuti indeks ENSO, lalu indeks IOD, selama
+      45 tahun. Hasilnya adalah peta korelasi, salah satu gambar paling umum dalam makalah iklim, dan bersamanya sebuah
+      pertanyaan yang dijawab dengan buruk oleh sebagian besar makalah itu: korelasi mana, di antara ribuan korelasi di
+      peta, yang lebih dari sekadar kebetulan? Menguji setiap sel sendiri-sendiri dan menandai setiap sel yang lolos
+      melebih-lebihkan hasilnya (ledger L75). Bab ini menunjukkan alasannya lewat eksperimen, dan apa yang sebaiknya
+      dilakukan.
+  - n: 2
+    en: "0a50837f2ca1"
+    id: |-
+      **Tujuan pembelajaran.** Di akhir bab ini Anda akan dapat:
+
+      - menghitung korelasi dan nilai p-nya untuk setiap sel grid sekaligus;
+      - menunjukkan, dengan data yang diacak, berapa banyak sel yang lolos uji lokal secara kebetulan, dan bagaimana
+        sel-sel itu mengelompok;
+      - mengendalikan false discovery rate (FDR, tingkat penemuan palsu) di seluruh peta, dan menandai signifikansi
+        tanpa menyembunyikan nilainya.
+  - n: 3
+    en: "3cb379d003b9"
+    id: |-
+      **Sebelum menjalankan** bab ini, jalankan Bab 2 dan 7 sekali. Bab ini memakai scipy untuk distribusi t.
+  - n: 5
+    en: "4b9f44c124a7"
+    id: |-
+      ## 1. Empat puluh lima musim, tiga deret
+
+      Curah hujan dijumlahkan selama September-November setiap tahun, 1981-2025. Indeks ENSO adalah RONI yang dicetak
+      oleh CPC untuk musim SON (Bab 7, ledger L104); indeks IOD adalah DMI yang dirata-ratakan selama tiga bulan yang
+      sama (ledger L99).
+  - n: 7
+    en: "43e5233245e8"
+    id: |-
+      Uji di bawah memperlakukan 45 musim itu sebagai saling bebas. Autokorelasi dari tahun ke tahun kedua indeks
+      kecil dan negatif, -0,10 dan -0,22, sehingga nilai satu tahun hanya sedikit memberi tahu tentang tahun
+      berikutnya; ini mendukung asumsi tersebut, meskipun tidak membuktikannya untuk curah hujan di setiap sel.
+
+      ## 2. Korelasi dan nilai p untuk setiap sel
+
+      Korelasi Pearson r antara sebuah indeks dan curah hujan sebuah sel adalah rata-rata hasil kali keduanya setelah
+      masing-masing dibakukan. Di bawah hipotesis nol tanpa hubungan, $t = r\sqrt{(n-2)/(1-r^2)}$ mengikuti distribusi t
+      dengan derajat bebas $n-2$, yang memberikan nilai p. Fungsi di bawah menghitung keduanya untuk semua sel
+      sekaligus.
+  - n: 9
+    en: "fbc819d4742c"
+    id: |-
+      ## 3. Berapa banyak sel yang lolos secara kebetulan
+
+      Pada p < 0,05, satu dari dua puluh uji terhadap hipotesis nol yang benar lolos secara kebetulan. Dengan 4.042 sel,
+      itu sekitar 200 sel, bahkan jika curah hujan sama sekali tidak berkaitan dengan ENSO. Lebih buruk lagi, uji-uji itu
+      tidak saling bebas, karena sel-sel berbagi variasi curah hujan dari tahun ke tahun yang sama. Sel kode berikutnya
+      mengukur seberapa besar, untuk sel yang bersebelahan (di timur dan barat satu sama lain) dan untuk pasangan sel
+      acak.
+  - n: 11
+    en: "221a983625bf"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Sel-sel yang bertetangga, berjarak 0,25 derajat, berkorelasi dengan median 0,98;
+      bahkan dua sel yang dipilih secara acak di mana saja di dalam kotak berkorelasi 0,53. 4.042 uji pada data seperti
+      itu setara dengan jauh lebih sedikit uji yang saling bebas. Jadi sel yang lolos karena kebetulan tidak jatuh
+      secara acak: sel-sel itu datang berkelompok, atau menutupi peta sekaligus.
+
+      Eksperimennya: acak urutan 45 nilai RONI, yang menghancurkan setiap hubungan nyata dengan curah hujan sambil
+      mempertahankan nilai-nilainya, korelasikan lagi, lalu hitung sel yang lolos. Dua ratus pengacakan menunjukkan
+      seberapa sering kebetulan saja mewarnai peta.
+  - n: 13
+    en: "4948c9563a93"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Rata-rata 5,4% sel lolos, sesuai janji taraf 5%. Tetapi rata-rata menyembunyikan
+      sebarannya: pada satu dari dua puluh pengacakan, 23% atau lebih dari peta lolos, dan pada yang terburuk dari 200
+      pengacakan, lebih dari setengahnya. Peta yang diberi titik pada p < 0,05 dapat menampilkan "sinyal" yang besar dan
+      koheren yang sebenarnya kosong. Menguji setiap sel pada taraf lokal adalah praktik yang dikritik Wilks (2016)
+      tepat karena alasan ini (ledger L75).
+
+      Solusi yang ia rekomendasikan adalah mengendalikan false discovery rate: proporsi yang diharapkan dari kelolosan
+      palsu di antara semua sel yang ditandai (Benjamini dan Hochberg 1995, ledger L103). Prosedurnya mengurutkan
+      nilai-nilai p, mencari $p_{(i)} \le q\,i/m$ terbesar untuk $m$ uji, dan menandai setiap sel dengan nilai p sampai
+      batas itu. Wilks merekomendasikan $q$ sekitar dua kali taraf yang diinginkan untuk peta secara keseluruhan, jadi
+      0,10 untuk taraf medan 5% (ledger L76). Dalam pengacakan di atas, uji yang dikendalikan menandai sel apa pun hanya
+      pada 3% putaran.
+
+      ## 4. Sinyal nyata, dan saat FDR tidak menyusutkan peta
+  - n: 15
+    en: "e3c7c2d8532a"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Dengan indeks yang sebenarnya, mengendalikan false discovery rate menandai sedikit
+      lebih banyak sel daripada uji lokal, bukan lebih sedikit: 92,8% dibanding 90,5% untuk RONI. Ambangnya menyesuaikan
+      diri dengan data. Ketika sebagian besar sel memuat sinyal nyata, sebagian besar nilai p sangat kecil, dan prosedur
+      itu membiarkan batasnya naik mendekati $q$, di sini sampai sekitar 0,09. False discovery rate sebesar 10% lalu
+      membolehkan sekitar satu dari sepuluh sel yang ditandai keliru, yang bisa terlalu longgar ketika sebuah sinyal
+      menutupi sebagian besar peta (ledger L76). Metode ini melindungi dari peta kosong yang tampak penuh; metode ini
+      tidak membuat sinyal yang kuat tampak lebih lemah.
+
+      Satu faktor pengacau lagi. RONI dan DMI berkorelasi 0,60 pada musim ini (Bab 7), sehingga peta curah hujan
+      terhadap DMI mengulang sebagian besar peta ENSO. Korelasi parsial membuang bagian dari curah hujan dan dari DMI
+      yang dijelaskan oleh garis lurus terhadap RONI, lalu mengorelasikan sisanya.
+  - n: 17
+    en: "b24f8ed585c5"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Setelah ENSO dibuang, median korelasi DMI di Indonesia turun dari -0,57 menjadi
+      -0,27, dan uji yang dikendalikan masih menandai 41% sel di Indonesia. IOD memberi sumbangan di luar ENSO di
+      sebagian wilayah negeri ini; IOD bukan sekadar ENSO dengan nama lain.
+
+      ## 5. Menggambar signifikansi tanpa menyembunyikan nilai
+
+      Peta yang mengabu-abukan sel yang gagal dalam uji menyembunyikan nilainya, dan di sini tidak ada abu-abu yang
+      tetap jauh dari setiap kelas skema warna dalam setiap tampilan simulasi penglihatan warna: abu-abu terbaik yang
+      dicoba hanya berjarak 8,7 satuan CIE76 dari salah satu kelas. Jadi warna menunjukkan korelasi di setiap sel, dan
+      sebuah titik hitam kecil menandai setiap sel yang tidak lolos. Titik dan warna adalah variabel visual yang
+      terpisah, sehingga pembaca dapat melihat nilai dan hasil uji sekaligus.
+
+      Skema warnanya divergen dan berpusat di nol, tidak ada korelasi, sebuah nilai yang bermakna (D17). Dengan sepuluh
+      kelas selebar 0,2 dari -1 sampai 1, nol menjadi batas kelas, bukan tengah sebuah kelas. BrBG sepuluh kelas dari
+      ColorBrewer (ledger L47) mempertahankan konvensi Bab 8: cokelat di tempat curah hujan berkurang ketika indeks naik,
+      yaitu lebih kering pada tahun El Niño dan IOD positif. Panel keempat mengulang eksperimen pengacakan, pada
+      pengacakan yang proporsi sel dengan p < 0,05 paling dekat dengan nilai 1 dari 20, dengan titik untuk uji lokal.
+  - n: 20
+    en: "d99a8bdb9507"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Panel a dan b tampak serupa, dan itulah faktor pengacau yang dipisahkan oleh
+      korelasi parsial: panel c menunjukkan apa yang ditambahkan IOD setelah ENSO dibuang. Panel d adalah peringatannya.
+      Urutan tahun yang acak menghasilkan peta yang hampir satu warna, cokelat muda, karena sel-sel bergerak bersama
+      (median r 0,53 antara pasangan acak): pengacakan yang kebetulan sejalan dengan beberapa tahun kering akan sejalan
+      dengannya di mana-mana. Sel-sel tanpa titik, 23% dari peta, adalah yang disebut signifikan oleh uji lokal, dalam
+      petak-petak besar yang bisa disangka pembaca sebagai sinyal.
+  - n: 21
+    en: "c7e0638de6b6"
+    id: |-
+      Alasan-alasan di balik gambar ini:
+  - n: 23
+    en: "ef2437434376"
+    id: |-
+      ## Titik periksa
+
+      Sel di bawah berhenti dengan galat jika data atau gambarnya berubah.
+  - n: 25
+    en: "48a677074a13"
+    id: |-
+      ## Pemecahan masalah
+
+      | Gejala | Penyebab | Perbaikan |
+      |---|---|---|
+      | `ModuleNotFoundError: scipy` | scipy belum terpasang | Pasang paket-paket di `environment.yml` |
+      | Angka pengacakan sedikit berbeda | Versi NumPy yang berbeda menarik permutasi lain dari seed yang sama | Bandingkan polanya: rata-rata sekitar 5%, jauh lebih banyak pada putaran terburuk |
+  - n: 26
+    en: "c929de43d0eb"
+    id: |-
+      ## Berikutnya
+
+      Bagian II berakhir di sini. Bagian III beralih dari hujan di daratan ke laut di sekitarnya, dimulai dengan suhu
+      permukaan laut di sepanjang khatulistiwa, yang digambar sebagai diagram Hovmöller, tempat sinyal yang bergerak
+      menjadi sebuah kemiringan.

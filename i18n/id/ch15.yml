@@ -1,0 +1,195 @@
+# Bab 15, edisi Bahasa Indonesia. Build: python tools/i18n.py build 15
+# Review: edit the `id` text; the English of each entry is in i18n/en/ch15.yml under the same n.
+# `en` is the sha1[:12] of the English block; build stops when it no longer matches.
+chapter: 15
+source: en/15-rain-above-the-river.ipynb
+code:
+  ? "#| fig-alt: \"Four panels. a: a map of central and eastern Java from 110 E to 112.6 E and 8.5 S to 6.6 S with the coastline, a blue rectangle from 110.4 to 112 E and 8.2 to 7 S labelled rain box, Surakarta and Madiun marked as black dots inside it, and a green triangle labelled discharge near 111.9 E, 7.2 S, with a 50 km scale bar and a north arrow. b: daily rain over the box from October 2015 to May 2016, blue bars hanging down from a zero line at the top to at most about 33 mm/day; almost no rain in October, rain on most days from early November. d: below it on the same dates, daily discharge as a green line, near zero until early November, rising through December and January to a peak of 2459 cubic metres per second on 12 February 2016, a second peak near 2100 in late February, smaller rises in March and April, falling below 500 by May. c: correlation between rain and later discharge against lag from 0 to 30 days: a dashed grey line for daily values near 0.6 falling slowly to 0.5, and a solid black line for daily anomalies rising from 0.29 at lag 0 to a marked maximum of 0.44 at 2 days, then falling to about 0.19 at 30 days.\""
+  : "#| fig-alt: \"Empat panel. a: peta Jawa bagian tengah dan timur dari 110 BT sampai 112,6 BT dan 8,5 LS sampai 6,6 LS dengan garis pantai, persegi panjang biru dari 110,4 sampai 112 BT dan 8,2 sampai 7 LS berlabel rain box (kotak hujan), Surakarta dan Madiun ditandai titik hitam di dalamnya, dan segitiga hijau berlabel discharge (debit) di sekitar 111,9 BT, 7,2 LS, dengan skala batang 50 km dan panah utara. b: hujan harian di atas kotak dari Oktober 2015 sampai Mei 2016, batang biru yang menggantung ke bawah dari garis nol di bagian atas sampai paling banyak sekitar 33 mm/hari; hampir tidak ada hujan di Oktober, hujan hampir setiap hari sejak awal November. d: di bawahnya pada tanggal yang sama, debit harian sebagai garis hijau, mendekati nol sampai awal November, naik selama Desember dan Januari sampai puncak 2.459 meter kubik per detik pada 12 Februari 2016, puncak kedua sekitar 2.100 pada akhir Februari, kenaikan yang lebih kecil di Maret dan April, turun di bawah 500 pada bulan Mei. c: korelasi antara hujan dan debit sesudahnya terhadap jeda dari 0 sampai 30 hari: garis abu-abu putus-putus untuk nilai harian sekitar 0,6 yang turun perlahan ke 0,5, dan garis hitam utuh untuk anomali harian yang naik dari 0,29 pada jeda 0 ke maksimum bertanda 0,44 pada 2 hari, lalu turun ke sekitar 0,19 pada 30 hari.\""
+  "x0, x1, y0, y1 = 110.4, 112.0, -8.2, -7.0                     # the rain box": "x0, x1, y0, y1 = 110.4, 112.0, -8.2, -7.0                     # kotak hujan"
+  "r_ax.set_ylim(40, 0)                                          # zero at the top: the bars hang down": "r_ax.set_ylim(40, 0)                                          # nol di atas: batangnya menggantung ke bawah"
+  "fk.show_reasons(\"solo-hydrograph\")": "fk.show_reasons(\"solo-hydrograph\", lang=\"id\")"
+cells:
+  - n: 0
+    en: "faf0bb3b9479"
+    id: |-
+      ---
+      title: "Bab 15: Hujan di atas sungai"
+      glance:
+        build: "hidrograf Bengawan Solo bagian hilir untuk musim hujan 2015-16, dengan hujan harian di hulu yang menggantung dari atas pada sumbu waktu yang sama, peta lokasi, dan korelasi antara hujan dan debit seiring bertambahnya jeda"
+        needs: "Bab 1 sampai 14; kedua file CSV di data/, sudah ada di repositori"
+        time: "kurang dari 15 detik saat diuji (Windows 11)"
+        level: "menengah"
+        principles: "D1, D9, D10, D20"
+      ---
+  - n: 1
+    en: "42cb1c3ea157"
+    id: |-
+      # Bab 15: Hujan di atas sungai
+
+      Bagian V beralih dari hujan ke sungai. Hujan menyebabkan aliran sungai, tetapi sungai menanggapinya terlambat dan
+      perlahan: air harus mengalir dari lereng, berkumpul di alur-alur, dan bergerak menyusuri lembah, dan sebagian
+      tersimpan di tanah lalu dilepas selama berminggu-minggu. Bab ini menempatkan debit harian Bengawan Solo, pada sebuah
+      sel di bagian hilirnya di Jawa Timur, di bawah hujan yang turun di dataran tinggi di hulunya.
+
+      Dua deret dengan satuan berbeda pada satu sumbu waktu mengundang sumbu y kedua. Bab 7 menunjukkan mengapa itu
+      jebakan: rentang setiap sumbu bersifat sembarang, sehingga kedua kurva dapat dibuat bersilangan atau bergerak bersama
+      sesuka hati (D10). Di sini kedua deret mendapat panelnya sendiri, satu di atas yang lain, berbagi sumbu waktu, dan
+      hujan menggantung dari bagian atas panelnya.
+  - n: 2
+    en: "9b5f7036703d"
+    id: |-
+      **Tujuan pembelajaran.** Di akhir bab ini Anda akan dapat:
+
+      - menempatkan dua variabel dengan satuan berbeda pada satu sumbu waktu tanpa sumbu y kedua;
+      - menggambar batang curah hujan yang menggantung dari atas, dan menjelaskan mengapa nol terletak di bagian atas
+        panel itu;
+      - mengukur jeda antara hujan dan aliran sungai dengan korelasi berjeda, setelah membuang siklus musiman yang dimiliki
+        keduanya.
+  - n: 3
+    en: "ce9cd8ed9fb6"
+    id: |-
+      **Sebelum menjalankan** bab ini, jalankan Bab 2 sekali. Dua file diperlukan, keduanya di `data/`:
+
+      - `glofas-v4-solo-daily-2000-2019.csv`: debit sungai harian dari GloFAS versi 4, dibaca melalui Open-Meteo Flood API
+        oleh `data/make_glofas_solo_openmeteo.py` (ledger L115, L116). Debit GloFAS tidak diukur: debit itu disimulasikan
+        oleh model hidrologi LISFLOOD yang digerakkan oleh reanalisis ERA5 (ledger L115). API ini mengembalikan sungai
+        terbesar dalam jarak sekitar 5 km dari titik yang diminta; sel yang dipakainya tercantum di baris pertama file.
+      - `chirps3-solo-rain-daily-2000-2019.csv`: curah hujan harian CHIRPS v3 yang dirata-ratakan pada sebuah persegi
+        panjang, 110,4-112,0 BT dan 8,2-7,0 LS, dibuat oleh `data/make_chirps3_solo_rain.py` dari file harian Bab 13
+        (ledger L89). Persegi panjang ini mewakili DAS bagian hulu, yang batasnya tidak dipakai di sini: persegi panjang
+        itu juga mencakup daratan yang mengalir ke tempat lain, sehingga deretnya adalah indeks curah hujan untuk wilayah
+        itu, bukan total DAS itu sendiri.
+
+      Hal ketiga penting untuk semua yang di bawah. Sungai dalam data ini menanggapi hujan ERA5, bukan hujan CHIRPS yang
+      digambar di atasnya. Kedua produk hujan sejalan dalam garis besarnya, tetapi pada satu hari tertentu keduanya bisa
+      berbeda, dan itu membatasi seberapa dekat hujan yang kita gambar dapat cocok dengan sungai hasil model.
+  - n: 5
+    en: "bac9f8259d85"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Dua puluh tahun penuh, tanpa celah. Siklus musiman mendominasi kedua deret: hujan
+      rata-rata 11 mm/hari di Januari dan 1 mm/hari di Agustus, dan debit hasil model 1.170 m³/s di Februari dibanding
+      19 m³/s di Agustus. Pada 18% hari, hampir semuanya dari Mei sampai November, sungai model mengalirkan kurang dari
+      1 m³/s. Apakah sungai yang sebenarnya turun serendah itu tidak dapat diketahui dari data ini; tidak ada catatan pos
+      duga air di sini sebagai pembanding.
+
+      Rata-rata bulanan memuncak dengan selisih satu bulan: hujan di Januari, debit di Februari. Itu jauh lebih lama
+      daripada jeda yang diukur di bawah untuk kejadian hujan tunggal; DAS yang harus basah dulu sebelum banyak
+      menghasilkan aliran akan memberi pola seperti ini, tetapi data ini tidak mengujinya.
+
+      ## 1. Lihat datanya sebelum memercayainya
+
+      Hidrograf seharusnya naik setelah hujan. Sel kode di bawah melihat hari-hari terakhir Agustus dan awal September,
+      di tengah musim kemarau, dirata-ratakan selama dua puluh tahun.
+  - n: 7
+    en: "c9728c140e3b"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Setiap tahun sungai model naik pada akhir Agustus, dari sekitar 20 sampai sekitar
+      140 m³/s pada hari-hari pertama September, lalu turun lagi selama minggu-minggu berikutnya, sementara hujan di atas
+      DAS rata-rata kurang dari 1 mm/hari. Sesuatu di dalam model, bukan hujan yang kita ukur, yang membuat denyut ini.
+      Dokumentasi GloFAS yang kami baca tidak menjelaskannya, dan sebuah aturan di dalam model, misalnya untuk waduk,
+      adalah salah satu kemungkinan yang belum kami periksa. Gambar sungai ini tidak boleh menyajikan denyut itu sebagai
+      tanggapan terhadap hujan; musim yang digambar di bawah dimulai pada Oktober, sesudahnya.
+
+      ## 2. Berapa lama sungai menanggapi?
+
+      Korelasi berjeda membandingkan hujan pada satu hari dengan debit beberapa hari kemudian: jeda 0 adalah hari yang
+      sama, jeda 2 dua hari kemudian, dan seterusnya. Jika dihitung pada nilai harian, korelasi ini terutama mengukur
+      siklus musiman yang dimiliki kedua deret: bulan yang basah diikuti sungai yang tinggi, apa pun yang terjadi dari hari
+      ke hari. Untuk melihat tanggapan terhadap kejadian hujan satu per satu, buang dulu siklus musimannya: dari setiap
+      hari kurangi rata-rata dua puluh tahun untuk hari kalender itu, untuk hujan maupun debit, lalu korelasikan sisanya,
+      yaitu anomali harian.
+  - n: 9
+    en: "44b64de28acd"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Pada nilai harian korelasinya sekitar 0,6 di setiap jeda sampai sepuluh hari dan
+      masih sekitar 0,5 sebulan kemudian: siklus musiman yang menahannya tetap tinggi. Pada anomali, korelasinya naik dari
+      0,29 pada hari yang sama ke 0,44 dua hari kemudian lalu turun perlahan, ke 0,33 pada sepuluh hari dan 0,19 pada tiga
+      puluh hari. Sungai menanggapi hari yang basah paling kuat dua hari kemudian dan menyimpan sebagian tanggapannya selama
+      berminggu-minggu; penurunan perlahan itu adalah apa yang akan dihasilkan oleh air yang terkuras dari simpanan, dan di
+      GloFAS simpanan itu milik model.
+
+      Seberapa yakin "dua hari"? Tidak terlalu, dan alasannya ada di data, bukan di hitungannya. Nilai harian CHIRPS v3
+      adalah total lima harian yang dipecah menjadi hari-hari dengan pola harian ERA5 atau IMERG (ledger L91), sehingga hari
+      jatuhnya hujan dipinjam dari produk-produk itu; sungai model menanggapi hujan ERA5 (ledger L115); dan cara setiap
+      produk menempatkan 24 jamnya pada tanggal kalender bisa berbeda sampai satu hari, yang belum kami periksa. Jeda satu
+      sampai tiga hari adalah yang didukung oleh data ini.
+
+      ## 3. Satu musim hujan
+
+      Gambar menunjukkan satu musim hujan, Oktober 2015 sampai Mei 2016, dipilih karena memuat debit terbesar dalam dua
+      puluh tahun itu. Musim ini bukan musim yang khas, dan sel kode di bawah menyatakan bedanya.
+  - n: 11
+    en: "a7791e834efc"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Musim ini secara keseluruhan lebih kering dari biasanya, 1.836 mm dibanding median
+      2.014 mm, dan dimulai terlambat: September dan Oktober membawa 11 mm hujan dibanding median 97 mm, selama El Niño
+      2015 (kelas-kelas CPC dari Bab 7 menandai tahun itu hangat, dengan RONI 2,0 pada September-November). Sungai pertama
+      kali melewati 100 m³/s pada 10 November, dibanding median 30 hari setelah 1 Oktober; empat dari 19 musim dimulai
+      lebih lambat, jadi keterlambatan sungai kurang luar biasa dibanding periode keringnya. Debit terbesar dalam catatan,
+      2.459 m³/s pada 12 Februari 2016, datang setelah delapan hari dengan 8 sampai 23 mm per hari, sementara hari tunggal
+      terbasah musim itu memiliki 33 mm: periode basah yang panjang, bukan satu badai.
+
+      ## 4. Gambarnya
+
+      **Dua panel yang berbagi satu sumbu waktu.** Hujan di atas, debit di bawah, tanggal yang sama di bawah keduanya
+      (D1): sebuah kejadian hujan terletak tepat di atas tanggapan sungai. Setiap panel memiliki sumbu y-nya sendiri,
+      dalam satuannya sendiri, dimulai dari nol.
+
+      **Hujan menggantung dari atas.** Batang hujan dimulai dari nol di bagian atas panelnya dan tumbuh ke bawah, seperti
+      hujan yang jatuh. Nol di atas tetaplah nol (D9): batang menyatakan jumlah, jadi dimulai dari ketiadaan, di mana pun
+      ketiadaan itu digambar. Keuntungannya adalah ruang: batang hujan tertinggi dan debit tertinggi saling menjauh alih-alih
+      bertabrakan di tempat kedua panel bertemu. Ini argumen desain, bukan hasil pengukuran.
+
+      **Warna dan tanda.** Hujan berupa batang biru, debit berupa garis hijau kebiruan: dua variabel yang dibedakan oleh
+      warna dan oleh jenis tandanya, sehingga pembaca yang tidak dapat memisahkan warna-warnanya tetap bisa membedakannya
+      (D20). Keduanya memiliki kontras sedikitnya 3:1 terhadap halaman putih, cukup untuk tanda; teks hijau tidak akan
+      mencapai 4,5:1 yang diperlukan teks (D42), jadi label pada peta berwarna hitam. Biru tetap berarti hujan di setiap
+      gambar Bagian V dan VI, dan debit tidak berwarna jingga karena Bab 18 mencadangkan jingga untuk longsor: dalam satu
+      rangkaian gambar, satu warna mempertahankan satu makna (D25). Di panel c kedua korelasi dibedakan oleh
+      tingkat abu-abu dan gaya garis, hitam utuh untuk anomali dan abu-abu putus-putus untuk nilai harian, dan masing-masing
+      diberi label pada garisnya.
+
+      **Peta dan jedanya.** Panel a menunjukkan letak kotak hujan dan sel debit, dengan dua kota dari Natural Earth (ledger
+      L96) sebagai penunjuk arah. Panel c menunjukkan korelasi berjeda, dengan maksimum pada dua hari ditandai.
+  - n: 13
+    en: "8ca4e59a9b03"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Bacalah panel b dan d bersama-sama, menuruni halaman. Hampir tidak ada hujan di
+      Oktober dan sungai mendekati nol; hujan sejak awal November dan sungai mulai bergerak beberapa hari kemudian, tetapi
+      hanya perlahan; lalu pada akhir Januari dan awal Februari serangkaian hari basah, masing-masing diikuti satu langkah
+      naik, sampai puncak pada 12 Februari. Setelah puncak, sungai turun selama berminggu-minggu, bukan berhari-hari: ekor
+      panjang yang ditunjukkan panel c sebagai korelasi yang masih sekitar 0,3 setelah sepuluh hari. Periode basah
+      berikutnya di Maret dan April membawa kenaikan yang lebih kecil.
+
+      Pada sumbu y kedua, kedua deret yang sama dapat diregangkan untuk menaruh hujan dan debit pada ketinggian berapa pun
+      relatif satu sama lain. Di sini masing-masing memiliki skalanya sendiri dari nol, dan keduanya hanya berbagi sumbu
+      waktu, satu-satunya besaran yang benar-benar mereka miliki bersama.
+  - n: 14
+    en: "c7e0638de6b6"
+    id: |-
+      Alasan-alasan di balik gambar ini:
+  - n: 16
+    en: "ef2437434376"
+    id: |-
+      ## Titik periksa
+
+      Sel di bawah berhenti dengan galat jika data atau gambarnya berubah.
+  - n: 18
+    en: "be8e77a6e681"
+    id: |-
+      ## Pemecahan masalah
+
+      | Gejala | Penyebab | Perbaikan |
+      |---|---|---|
+      | Batang hujan tumbuh ke atas | Batas y diatur dari bawah ke atas | `set_ylim(40, 0)`: nilai pertama adalah bagian bawah |
+      | Korelasi berjeda tinggi di setiap jeda | Siklus musiman belum dibuang | Kurangi dulu rata-rata setiap hari kalender, seperti di bagian 2 |
+      | Eksekusi baru skrip data memilih sungai lain | API mengambil sungai terbesar dalam sekitar 5 km dan memperingatkan bahwa pilihannya bisa keliru | Periksa sel di baris pertama file; geser titiknya 0,1 derajat bila perlu |
+      | Open-Meteo menjawab dengan HTTP 429 | Terlalu banyak permintaan dari satu alamat | Tunggu lalu jalankan lagi; satu permintaan sudah cukup untuk bab ini |
+  - n: 19
+    en: "64d1c0d7cb95"
+    id: |-
+      ## Berikutnya
+
+      Satu sungai dan satu musim menunjukkan bagaimana sungai menanggapi hujan. Bab berikutnya menanyakan pertanyaan yang
+      sama untuk banyak DAS sekaligus dan memetakan jawabannya.

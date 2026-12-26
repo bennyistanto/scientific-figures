@@ -1,0 +1,184 @@
+# Bab 1, edisi Bahasa Indonesia. Build: python tools/i18n.py build 1
+# Review: edit the `id` text; the English of each entry is in i18n/en/ch01.yml under the same n.
+# `en` is the sha1[:12] of the English block; build stops when it no longer matches.
+chapter: 1
+source: en/01-journal-figure-requirements.ipynb
+code:
+  "# The repository root, whether the notebook runs from en/, id/ or the root itself": "# Akar repositori, baik notebook dijalankan dari en/, id/ maupun dari akar itu sendiri"
+cells:
+  - n: 0
+    en: "8d45f59f1839"
+    id: |-
+      ---
+      title: "Bab 1: Persyaratan gambar jurnal"
+      glance:
+        build: "tabel tentang apa yang diminta tujuh jurnal dari sebuah gambar, dan satu profil baku yang memenuhi semuanya"
+        needs: "lingkungan di environment.yml; tidak ada yang perlu diunduh"
+        time: "kurang dari 5 detik saat diuji (Windows 11)"
+        level: "menengah"
+        principles: "D32, D33, D36"
+      ---
+  - n: 1
+    en: "d983f0c66813"
+    id: |-
+      # Bab 1: Persyaratan gambar jurnal
+
+      Tutorial ini membuat gambar-gambar dari satu studi: bagaimana hujan datang ke Indonesia, dan apa yang
+      mengikutinya. Monsun, ENSO dan Dipol Samudra Hindia, laut di sekitar pulau-pulau, kejadian ekstrem dan Osilasi
+      Madden-Julian, sungai, tanah longsor, dan tanah di bawah semuanya. Setiap bagian diakhiri dengan gambar yang
+      diselesaikan sesuai spesifikasi sebuah jurnal, dan setiap gambar menyertakan alasannya: untuk setiap keputusan desain,
+      prinsip di baliknya dan sumber yang mendukung prinsip itu.
+
+      Sebelum menyentuh data apa pun, bab ini bertanya apa yang dibutuhkan jurnal dari sebuah gambar. Bab ini membaca
+      spesifikasi gambar dari tujuh jurnal ke dalam satu tabel dan menurunkan darinya satu profil baku: ukuran yang
+      dipakai untuk membuat setiap gambar dalam tutorial ini.
+  - n: 2
+    en: "f052edbf40af"
+    id: |-
+      **Tujuan pembelajaran.** Di akhir bab ini Anda akan dapat:
+
+      - menyebutkan apa yang harus dilakukan gambar dalam makalah, dan mana di antaranya yang dapat diukur oleh skrip;
+      - membaca spesifikasi gambar sebuah jurnal dan menemukan apa yang tidak dinyatakannya;
+      - menurunkan satu set ukuran yang memenuhi beberapa jurnal sekaligus;
+      - menjelaskan mengapa gambar dirancang pada ukuran cetaknya, bukan pada ukuran layar.
+  - n: 3
+    en: "8882aeb3602c"
+    id: |-
+      **Sebelum menjalankan** bab ini, buat lingkungan yang dijelaskan di `environment.yml` dan buka notebook ini
+      dengan kernelnya. Spesifikasi jurnal ada di `figures/journals.yml`, bagian dari repositori.
+  - n: 4
+    en: "7ba1ab79c5ff"
+    id: |-
+      ## 1. Apa yang harus dilakukan gambar dalam makalah
+
+      Rougier, Droettboom dan Bourne (2014) merumuskannya dalam sepuluh aturan: kenali audiens Anda; tentukan pesan
+      Anda; sesuaikan gambar dengan media pendukungnya; keterangan gambar tidak opsional; jangan percaya pada setelan
+      bawaan; gunakan warna secara efektif; jangan menyesatkan pembaca; hindari chartjunk; pesan lebih penting daripada
+      keindahan; gunakan alat yang tepat (ledger L87).
+
+      Sebagian di antaranya dapat diukur oleh skrip. Lebar sebuah gambar sama dengan lebar kolom atau tidak; teks
+      terkecilnya berada di atas batas minimum jurnal atau di bawahnya. Yang lain memerlukan penilaian: apa pesannya,
+      dan apakah sebuah peta warna menyesatkan. Tutorial ini menangani kedua jenis itu secara berbeda:
+
+      - sifat yang **diukur** diuji oleh `figures/check_figure.py` (Bab 3): ukuran, ukuran huruf, tebal garis, fon
+        tertanam, resolusi, ukuran file, peta warna dan kontras;
+      - keputusan yang **dinilai** dicatat dalam file alasan untuk setiap gambar, dengan prinsip di balik setiap
+        keputusan dan sumber di balik prinsip itu. Pemeriksaan menolak gambar yang file alasannya tidak lengkap.
+
+      Sel persiapan memuat pustaka alat, `figures/figkit`, dan spesifikasi jurnal.
+  - n: 6
+    en: "2fb94ac7c032"
+    id: |-
+      ## 2. Apa yang diminta tujuh jurnal
+
+      `figures/journals.yml` memuat spesifikasi gambar tujuh jurnal, sebagaimana dinyatakan halaman penulis
+      masing-masing jurnal pada 21 Desember 2026: Nature, Nature Geoscience dan Nature Communications (ledger L3
+      sampai L6), petunjuk karya seni (artwork) Elsevier bersama Journal of Hydrology (ledger L7, L8), jurnal
+      Copernicus HESS dan NHESS (ledger L9), jurnal-jurnal AGU dengan ketentuan bawaan penerbitnya, Wiley (ledger
+      L10, L11), dan Forum Geografi, yang terbit di Surakarta (ledger L12). Setiap nilai mencantumkan baris ledger asalnya.
+      Sel di bawah menyandingkan semuanya; tanda hubung berarti jurnal itu tidak menyatakan nilainya.
+  - n: 8
+    en: "7e324f475734"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Bacalah setiap kolom dari atas ke bawah sebelum membaca mendatar. Tiga hal
+      menonjol:
+
+      - Jurnal-jurnal Nature dan Elsevier memberi lebar kolom, ukuran huruf dan tebal garis. Copernicus hanya memberi
+        lebar minimum 80 mm.
+      - Halaman persyaratan AGU sendiri sama sekali tidak memberi lebar, resolusi atau ukuran huruf (ledger L10).
+        Angka-angka di barisnya adalah ketentuan bawaan Wiley untuk semua jurnalnya (ledger L11).
+      - Tak satu pun dari empat jurnal Indonesia yang diperiksa menyatakan lebar kolom atau ukuran huruf (ledger L12,
+        L13). Forum Geografi meminta sesuatu yang tidak diminta jurnal lain: daftar elemen peta, yang dipakai di
+        Bagian II.
+
+      Ketika jurnal-jurnal itu menyatakan sebuah nilai, ketentuannya berbeda-beda: kolom tunggal dari 80 sampai 90 mm,
+      lebar penuh dari 180 sampai 190 mm, garis dari 0,1 sampai 1 pt, label panel berupa "a" tebal atau "(a)".
+  - n: 9
+    en: "2fa809ae4ecc"
+    id: |-
+      ## 3. Satu profil untuk semuanya
+
+      Gambar yang dibuat untuk satu jurnal sering dikirim ke jurnal lain setelah ditolak. Alih-alih tujuh set ukuran,
+      tutorial ini memakai satu profil baku yang cocok untuk setiap jurnal dalam tabel. Sel di bawah menurunkannya:
+
+      - **lebar**: kolom tersempit yang dinyatakan, sehingga gambar muat di setiap kolom tanpa diperbesar atau
+        diperkecil, dan sedikitnya sama dengan setiap lebar minimum yang dinyatakan;
+      - **huruf**: sedikitnya batas minimum terbesar yang dinyatakan, dan paling besar batas maksimum terkecil yang
+        dinyatakan;
+      - **garis**: sedikitnya batas minimum yang dinyatakan.
+  - n: 11
+    en: "a54c78a5f706"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Dua hasil layak dilihat sekali lagi.
+
+      Ukuran huruf sama sekali tidak menyisakan ruang: minimum Elsevier sebesar 7 pt (ledger L7) bertemu dengan
+      maksimum Nature sebesar 7 pt (ledger L3). Karena itu setiap teks dalam gambar-gambar tutorial ini berukuran 7 pt,
+      kecuali label panel tebal, yang oleh Nature ditetapkan 8 pt.
+
+      Tebal garisnya tidak seragam. Nature menerima garis setipis 0,25 pt dan Elsevier setipis 0,1 pt, tetapi Nature
+      Communications meminta agar garis tertipis sedikitnya 1 pt (ledger L6). Pada 1 pt, sumbu dan tanda tik pada
+      gambar selebar 80 mm menjadi sama beratnya dengan data. Profil baku memakai 0,5 pt, dua kali minimum Nature, dan
+      gambar yang ditujukan untuk Nature Communications diperiksa terhadap profil jurnal itu sendiri (Bab 3
+      menunjukkan caranya).
+
+      Nilai-nilai yang diturunkan dibandingkan dengan entri `house` di `journals.yml`, yang dibaca oleh seluruh bagian
+      tutorial selanjutnya:
+  - n: 13
+    en: "787e710cefd4"
+    id: |-
+      Lebar dan ukuran huruf cocok. Tebal garis profil baku lebih besar daripada hasil penurunan, karena alasan di
+      atas. Profil ini juga menetapkan keluaran raster pada 600 dpi, angka Wiley untuk gambar garis (line art) (ledger
+      L11), dan batas ukuran file 2 MB, batas Copernicus untuk gambar PDF (ledger L9). Garis dan teks disimpan sebagai
+      grafik vektor, sehingga resolusi raster hanya berlaku untuk citra seperti relief berbayang (shaded relief).
+  - n: 14
+    en: "4a6f8bd127ed"
+    id: |-
+      ## 4. Mengapa ukuran di atas kertas menentukan segalanya
+
+      Jurnal menyesuaikan gambar dengan kolomnya. Jika gambar dibuat lebih besar, gambar itu diperkecil, dan teks serta
+      garisnya ikut diperkecil. Aturan ketiga Rougier dan rekan, sesuaikan gambar dengan media pendukungnya (ledger
+      L87), bermuara pada aritmetika ini. Sel di bawah menerapkannya pada gambar bawaan matplotlib dan pada gambar yang
+      dibuat untuk kolom 90 mm Elsevier, lalu dikirim ke kolom 80 mm.
+  - n: 16
+    en: "298677e6937c"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Gambar bawaan matplotlib lebarnya sekitar 163 mm dengan teks 10 pt. Diperkecil
+      menjadi satu kolom, teksnya menjadi 4,9 pt, di bawah setiap batas minimum dalam tabel, termasuk 5 pt milik
+      Nature. Bahkan gambar yang dibuat untuk kolom satu jurnal turun di bawah 7 pt ketika kolom jurnal lain 10 mm lebih
+      sempit. Satu-satunya ukuran tempat ukuran huruf dan tebal garis dapat diperiksa adalah ukuran di atas kertas;
+      itulah sebabnya setiap gambar dalam tutorial ini dibuat selebar 80 atau 180 mm dan tidak pernah diubah ukurannya
+      (prinsip D32).
+  - n: 17
+    en: "dd04409eccc8"
+    id: |-
+      ## 5. Keterangan gambar adalah bagian dari gambar
+
+      Aturan keempat, keterangan gambar tidak opsional (ledger L87), adalah aturan yang paling sering ditunda sampai
+      menit terakhir. Keterangan gambar menyatakan apa yang ditunjukkan gambar, bagaimana gambar itu dibuat, dan apa yang
+      perlu dilihat pembaca. Dalam tutorial ini keterangan gambar ditulis di file alasan gambar itu, di samping
+      keputusan-keputusan yang dijelaskannya, sehingga keterangan itu disusun bersamaan dengan perancangan gambar, bukan
+      sesudahnya (prinsip D36). Bab 3 memperkenalkan file alasan.
+  - n: 18
+    en: "4da2e910f042"
+    id: |-
+      ## Titik periksa
+
+      Sel di bawah berhenti dengan galat jika profil baku tidak lagi mengikuti spesifikasi jurnal-jurnal, misalnya
+      setelah `journals.yml` disunting.
+  - n: 20
+    en: "ca4d06612099"
+    id: |-
+      ## Pemecahan masalah
+
+      | Gejala | Penyebab | Perbaikan |
+      |---|---|---|
+      | `ModuleNotFoundError: No module named 'figkit'` | Notebook dijalankan di luar repositori, sehingga `ROOT / "figures"` salah | Buka dari dalam repositori, atau atur `ROOT` ke folder repositori |
+      | `ModuleNotFoundError: No module named 'yaml'` | Kernel bukan lingkungan tutorial | Pilih kernel lingkungan dari `environment.yml` |
+      | Titik periksa gagal pada ukuran huruf | Sebuah entri jurnal di `journals.yml` diubah | Periksa nilainya terhadap halaman jurnal dan baris ledger-nya |
+  - n: 21
+    en: "0d3affd048b0"
+    id: |-
+      ## Berikutnya
+
+      [Bab 2](02-environment-and-style-file.ipynb) mengubah profil baku menjadi file gaya matplotlib dan menyimpan
+      gambar pertama yang lebarnya tepat 80 mm, dengan fon tertanam.

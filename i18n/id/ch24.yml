@@ -1,0 +1,133 @@
+# Bab 24, edisi Bahasa Indonesia. Build: python tools/i18n.py build 24
+# Review: edit the `id` text; the English of each entry is in i18n/en/ch24.yml under the same n.
+# `en` is the sha1[:12] of the English block; build stops when it no longer matches.
+chapter: 24
+source: en/24-before-you-submit.ipynb
+code:
+  "display(Markdown(summary.replace(\"# \", \"#### \", 1)))           # the report title, as a small heading here": "display(Markdown(summary.replace(\"# \", \"#### \", 1)))           # judul laporan, sebagai judul kecil di sini"
+cells:
+  - n: 0
+    en: "b37cdd7945fe"
+    id: |-
+      ---
+      title: "Bab 24: Sebelum mengirim"
+      glance:
+        build: "satu panggilan yang memeriksa gambar-gambar sebuah makalah terhadap jurnalnya dan terhadap satu sama lain, lalu menulis keterangan, keputusan desain, dan sumbernya ke dalam satu file untuk pengiriman"
+        needs: "Bab 1 sampai 23 dijalankan lebih dulu, agar figures/out berisi gambar-gambar yang tersimpan"
+        time: "kurang dari satu menit saat diuji (Windows 11)"
+        level: "menengah"
+        principles: "D36, D35, D25"
+      ---
+  - n: 1
+    en: "920bf8d11829"
+    id: |-
+      # Bab 24: Sebelum mengirim
+
+      Bab 1 menetapkan satu aturan untuk setiap gambar dalam tutorial ini: gambar menyertakan alasannya, masing-masing terikat
+      pada sebuah prinsip dan setiap prinsip pada sebuah sumber. Dua puluh tiga bab kemudian, aturan itu punya pemeriksaan
+      untuk setiap gambar, Bab 22 menambahkan pemeriksaan untuk sebuah rangkaian gambar, dan Bab 23 pemeriksaan terhadap
+      jurnal mana pun.
+
+      Sebuah makalah memerlukan semuanya sekaligus, pada hari naskahnya dikirim, dan satu hal lagi: keterangan gambar.
+      Rougier, Droettboom, dan Bourne memasukkan "captions are not optional" ke dalam sepuluh aturan mereka (ledger L87),
+      dan setiap file alasan dalam tutorial ini telah memuat keterangan gambar sejak Bab 3 (D36). Bab ini menambahkan uji
+      untuk keterangan gambar, lalu menaruh setiap pemeriksaan ke dalam satu panggilan yang menulis satu file.
+  - n: 2
+    en: "d346be5d2908"
+    id: |-
+      **Tujuan pembelajaran.** Di akhir bab ini Anda akan dapat:
+
+      - menguji bahwa keterangan gambar menyebut setiap panel gambarnya;
+      - menjalankan setiap pemeriksaan pada gambar-gambar sebuah makalah dengan satu panggilan, untuk jurnal yang dipilih;
+      - membaca laporannya dan menindaklanjuti apa yang gagal;
+      - menyimpan keterangan, keputusan, dan sumber gambar-gambar sebuah makalah dalam satu file untuk rekan penulis,
+        editor, dan penelaah.
+  - n: 3
+    en: "7733a927c458"
+    id: |-
+      **Sebelum menjalankan** bab ini, jalankan Bab 4 sampai 23, agar `figures/out` berisi gambar-gambar yang tersimpan.
+  - n: 5
+    en: "d0adb347cd25"
+    id: |-
+      ## 1. Keterangan gambar
+
+      Keterangan gambar menyatakan apa yang ditunjukkan gambar, bagaimana gambar dibuat, dan apa yang harus dilihat
+      pembaca (D36). Sebagian besar dari itu harus dinilai manusia. Satu bagian dapat diukur: gambar dengan panel a, b,
+      dan c memerlukan keterangan yang menyebut ketiganya, atau pembaca tidak dapat mengetahui kalimat mana milik panel
+      mana. `F.caption_test` membaca label panel dari audit dan mencarinya di keterangan, dalam bentuk mana pun yang
+      dipakai keterangan dalam tutorial ini: (a), (a, b), (b-h), dan "(a) January to (l) December".
+  - n: 7
+    en: "41ae1648947d"
+    id: |-
+      Setiap keterangan dalam rangkaian ini menyebut semua panelnya. Uji ini dijalankan pada setiap gambar tutorial
+      ketika bab ini ditulis, dan tidak ada yang gagal; uji ini akan menangkap gambar yang mendapat panel baru setelah
+      keterangannya ditulis.
+
+      ## 2. Satu panggilan sebelum mengirim
+
+      `F.submission` menjalankan, untuk setiap gambar dalam sebuah rangkaian: pemeriksaan gambar terhadap jurnal yang
+      dipilih (Bab 23), uji label panel, dan uji keterangan; lalu pemeriksaan rangkaian (Bab 22). Hasilnya ditulis ke satu
+      file Markdown yang memuat, untuk setiap gambar, keterangannya, pesannya, keputusan desainnya beserta prinsipnya, dan
+      baris ledger di balik datanya. Makalah dari Bab 22 dan 23, dikirim ke sebuah jurnal AGU:
+  - n: 9
+    en: "d7c681838d43"
+    id: |-
+      Tidak ada yang gagal. File ini dikirim bersama naskah, atau ke rekan penulis sebelumnya: setiap keputusan di balik
+      setiap gambar, dalam urutan munculnya gambar, dengan prinsip dan sumber di balik masing-masing. Entri gambar pertama
+      berbunyi seperti ini (laporannya ditulis dalam bahasa Inggris, seperti file alasannya):
+  - n: 11
+    en: "79d06c9605b5"
+    id: |-
+      ## 3. Makalah yang sama, dikirim ke Copernicus
+
+      Jurnalnya berganti; panggilannya tidak.
+  - n: 13
+    en: "7179ef32ba70"
+    id: |-
+      Enam gambar gagal, semuanya pada satu uji: panelnya berlabel a, b sedangkan Copernicus meminta (a), (b). Laporan
+      itu menyatakan apa yang harus diubah, dan Bab 23 menunjukkan caranya: gambar ulang setiap gambar dari kodenya dengan
+      `fk.panel_labels(axes, journal="copernicus")`, beri file alasan yang mencatat keputusan yang berubah, dan jalankan
+      panggilannya lagi sampai tidak ada yang gagal.
+
+      ## 4. Apa yang telah dibangun tutorial ini
+
+      Angka-angka di bawah dibaca dari repositori sebagaimana adanya sekarang.
+  - n: 15
+    en: "70dbd6b40d8e"
+    id: |-
+      Setiap gambar dalam tutorial punya file alasan, setiap file alasan lulus pemeriksaannya, dan setiap prinsip
+      bertumpu pada sedikitnya satu sumber yang telah dibaca atau satu pengukuran yang telah dibuat. Baris yang masih
+      bertanda VERIFY adalah sumber yang belum dibaca; tidak ada file alasan yang boleh merujuknya secara langsung, karena
+      pemeriksaan menolaknya (Bab 3).
+
+      Gambar-gambarnya tentang Indonesia, tetapi tidak ada bagian metodenya yang khusus Indonesia. Sebuah gambar dirancang
+      pada ukuran halaman tempat ia akan dicetak. Setiap pilihan di dalamnya, dari bentuk grafik sampai batas kelas, warna,
+      dan proyeksi, dituliskan beserta alasannya, dan setiap alasan menunjuk ke sumber yang dapat dibaca orang. Gambar-gambar
+      sebuah makalah diperiksa bersama, dan terhadap jurnal tujuannya. Bila sebuah pilihan tidak dapat dipertahankan,
+      gambarnya yang berubah; Bab 21 membuang tampilan 3D dengan cara itu, dan Bab 22 warna empat bab.
+  - n: 16
+    en: "9a39d4788b98"
+    id: |-
+      ## Titik periksa
+
+      Sel di bawah berhenti dengan galat bila gambar yang tersimpan, file alasan, atau pemeriksaannya berubah.
+  - n: 18
+    en: "f1776abfa36a"
+    id: |-
+      ## Pemecahan masalah
+
+      | Gejala | Penyebab | Perbaikan |
+      |---|---|---|
+      | Uji keterangan gagal untuk keterangan yang menyebut panelnya | Bentuk yang tidak dibaca uji, seperti "panels a and b" | Tulis (a, b), atau perluas `caption_panels` di `figures/figkit/figset.py` |
+      | Laporan mendaftar gambar yang tidak Anda ubah sebagai gagal | File tersimpan lebih tua daripada file alasan atau kodenya | Jalankan lagi bab gambar itu, lalu panggilannya |
+      | Pemeriksaan rangkaian gagal setelah sebuah gambar digambar ulang | Versi baru menggambar warna yang tidak punya makna di `meanings.yml` | Tambahkan warna itu di bawah id gambarnya, dengan rumusan yang sudah dipakai untuk makna itu |
+      | `failed` kosong tetapi rekan penulis menemukan masalah | Pemeriksaan menguji apa yang diukurnya, dan tidak lebih | Baca laporannya sendiri; keputusan dan alasannya ada di sana untuk diperdebatkan |
+  - n: 19
+    en: "5e922fbaf4e0"
+    id: |-
+      ## Penutup
+
+      Ini bab terakhir. Prinsip-prinsipnya didaftar di Lampiran A, "Prinsip desain", beserta bab yang mengajarkannya dan
+      gambar yang menerapkannya, dan setiap sumber dan pengukuran ada di halaman "Sumber dan pengukuran". Pemeriksaan gambar,
+      pemeriksaan rangkaian, dan laporan pengiriman ada di `figures/figkit`, dan berlaku untuk gambar apa pun yang disimpan
+      dengan `fk.save_figure` dan diberi file alasan.

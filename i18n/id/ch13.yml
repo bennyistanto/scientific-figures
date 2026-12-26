@@ -1,0 +1,149 @@
+# Bab 13, edisi Bahasa Indonesia. Build: python tools/i18n.py build 13
+# Review: edit the `id` text; the English of each entry is in i18n/en/ch13.yml under the same n.
+# `en` is the sha1[:12] of the English block; build stops when it no longer matches.
+chapter: 13
+source: en/13-wettest-days-band-by-band.ipynb
+code:
+  "values = rx.values[:, in_idn]                                   # 20 years x cells": "values = rx.values[:, in_idn]                                   # 20 tahun x sel"
+  "BANDS = [(lo, lo + 2) for lo in range(4, -13, -2)]               # 4-6 N at the top ... 12-10 S at the bottom": "BANDS = [(lo, lo + 2) for lo in range(4, -13, -2)]               # 4-6 LU di atas ... 12-10 LS di bawah"
+  "#| fig-alt: \"Ridgeline plot of nine filled blue density curves stacked from 4-6 degrees N at the top to 10-12 degrees S at the bottom, over a log axis of annual maximum daily rainfall from 10 to 600 mm. All curves peak between about 50 and 60 mm, with a short dark line at each median. The curve for 4-6 S has a broad right shoulder reaching about 200 mm and the curve for 4-6 N is wide on both sides; the bands near the equator are narrower. The number of cells is written at the right of each row, from 8 in the southernmost band to 619.\"": "#| fig-alt: \"Ridgeline plot berisi sembilan kurva densitas biru berisi yang disusun dari 4-6 derajat LU di atas sampai 10-12 derajat LS di bawah, di atas sumbu log curah hujan harian maksimum tahunan dari 10 sampai 600 mm. Semua kurva memuncak antara sekitar 50 dan 60 mm, dengan garis gelap pendek pada setiap median. Kurva untuk 4-6 LS memiliki bahu kanan lebar yang mencapai sekitar 200 mm dan kurva untuk 4-6 LU lebar di kedua sisinya; pita-pita dekat khatulistiwa lebih sempit. Jumlah sel ditulis di sebelah kanan setiap baris, dari 8 di pita paling selatan sampai 619.\""
+  "fk.show_reasons(\"rx1day-ridgeline\")": "fk.show_reasons(\"rx1day-ridgeline\", lang=\"id\")"
+cells:
+  - n: 0
+    en: "6d4b5263219d"
+    id: |-
+      ---
+      title: "Bab 13: Hari terbasah, pita demi pita"
+      glance:
+        build: "ridgeline plot hari terbasah setiap tahun, 2000-2019, dalam sembilan pita lintang di seluruh Indonesia, dari curah hujan harian CHIRPS v3"
+        needs: "Bab 1 sampai 12; file netCDF di data/, sudah ada di repositori"
+        time: "kurang dari 15 detik saat diuji (Windows 11)"
+        level: "menengah"
+        principles: "D8, D11, D26, D43"
+      ---
+  - n: 1
+    en: "41577da7869d"
+    id: |-
+      # Bab 13: Hari terbasah, pita demi pita
+
+      Banjir dan tanah longsor mengikuti hari-hari terbasah, bukan total bulanan seperti di Bab 6. Ukuran yang umum untuk
+      hari-hari itu adalah Rx1day, curah hujan satu hari terbesar dalam suatu periode (ledger L113); di sini periodenya
+      satu tahun. Setiap tempat di Indonesia memiliki dua puluh nilai seperti itu, satu untuk setiap tahun dari 2000
+      sampai 2019, dan pertanyaan bab ini adalah bagaimana distribusinya berubah dari utara kepulauan ke selatan.
+
+      Sembilan distribusi terlalu banyak untuk satu panel berisi kurva-kurva yang saling menimpa, dan tabel kuantil
+      menyembunyikan bentuknya. Ridgeline plot menyusun kurva-kurva itu bertingkat, satu di atas yang lain, sepanjang
+      variabel yang berurutan, yaitu lintang, dan membiarkannya sedikit bertumpuk (D43).
+  - n: 2
+    en: "6d79432262aa"
+    id: |-
+      **Tujuan pembelajaran.** Di akhir bab ini Anda akan dapat:
+
+      - menghitung dan menjelaskan Rx1day dari data harian, dan menyatakan pengaruh ukuran grid terhadapnya;
+      - menggambar ridgeline plot kurva densitas dengan satu skala bersama, dengan ukuran sampel dan median pada setiap
+        kurva;
+      - memilih antara sumbu linear dan sumbu log untuk besaran yang menceng.
+  - n: 3
+    en: "bcccef98928f"
+    id: |-
+      **Sebelum menjalankan** bab ini, jalankan Bab 2 sekali. `data/chirps3-idn-rx1day-2000-2019-025.nc` dibuat oleh
+      `data/make_chirps3_rx1day.py` dari dua puluh tahun file harian CHIRPS v3 untuk Indonesia pada 0,05 derajat, sekitar
+      10 GB, yang tidak ada di repositori. Nilai harian CHIRPS v3 adalah total lima harian yang dipecah menjadi hari-hari
+      dengan ERA5 (ledger L91): hari jatuhnya hujan dimodelkan, jumlah lima harinya diamati.
+  - n: 5
+    en: "8e136f85ec42"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Ada 48.760 nilai, satu per sel dan tahun. Separuhnya di bawah 56 mm; satu dari
+      seratus di atas 146 mm; yang terbesar 519 mm.
+
+      Ini adalah nilai untuk blok 0,25 derajat, sekitar 28 km persegi: setiap hari dirata-ratakan pada blok sebelum
+      maksimum tahunannya diambil. Rata-rata pada suatu luasan lebih rendah daripada titik terbasah di dalamnya, dan skrip
+      data mengukur seberapa besar: Rx1day blok bermedian 82% dari Rx1day sel 0,05 derajat terbasahnya (persentil ke-10
+      sampai ke-90, 68% sampai 90%). Gambar tentang nilai ekstrem harus menyebutkan grid yang dipakainya; hujan yang sama
+      memberi Rx1day yang berbeda pada resolusi yang berbeda.
+
+      ## 1. Pita-pita lintang
+
+      Indonesia membentang dari sekitar 6 LU sampai 11 LS. Pita selebar 2 derajat menghasilkan sembilan pita, masing-masing
+      menggabungkan setiap sel dan tahun di dalamnya. Sel-sel di pita dan tahun yang sama tidak saling bebas, karena sel
+      yang bertetangga berbagi badai yang sama (Bab 9 mengukur korelasi 0,98 antara sel bertetangga), jadi jumlah di bawah
+      menggambarkan banyaknya data, bukan banyaknya bukti yang saling bebas.
+  - n: 7
+    en: "fa18705eb087"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Median hampir tidak berubah dari utara ke selatan: 53 sampai 65 mm. Ekor atasnya
+      berubah. Di pita dari 4 sampai 6 LS, yang sel-selnya terletak di Sumatra bagian selatan, bagian selatan Kalimantan
+      dan Sulawesi, pulau-pulau di Laut Banda, dan Papua bagian selatan (rata-rata di sekitar 126 BT), satu dari sepuluh
+      nilai di atas 120 mm; tepat di utara khatulistiwa satu dari sepuluh di atas 78 mm. Pita paling selatan, 10 sampai
+      12 LS, hanya memiliki 8 sel, pulau-pulau di selatan Nusa Tenggara; kurvanya bertumpu pada 160 nilai dan harus dibaca
+      dengan mengingat hal itu.
+
+      Nilai-nilai terbesar berada di Maluku. Sel dengan rata-rata Rx1day dua puluh tahun tertinggi terletak di sekitar
+      129,4 BT, 3,1 LS, dekat Ambon dan Seram:
+  - n: 9
+    en: "2eef31c0d06d"
+    id: |-
+      ## 2. Sumbu linear atau log
+
+      Rx1day menceng: sebagian besar nilai terletak antara 30 dan 100 mm, beberapa mencapai 500. Pada sumbu linear
+      kurva-kurva berdesakan di sepertiga kiri panel dan ekornya merata menjadi garis dasar. Jumlah hujan dibandingkan
+      secara rasio sama wajarnya dengan secara selisih (hujan dua kali lebih banyak pada hari terbasah), sehingga sumbu log
+      adalah skala yang lebih baik di sini (D11), dan sumbunya diberi label dalam milimeter, bukan dalam logaritmanya.
+      Karena itu densitas diestimasi pada logaritma nilai-nilainya, yang jauh lebih sedikit menceng, dan digambar terhadap
+      milimeter pada sumbu log.
+
+      Penghalusan setiap kurva, bandwidth estimasi densitas kernel, ditentukan dari data, sebagaimana lebar kelas
+      histogram seharusnya (D26): bawaan scipy, aturan Scott, yang berskala dengan sebaran dan dengan ukuran sampel pangkat
+      -1/5.
+  - n: 11
+    en: "0dc307ea0174"
+    id: |-
+      ## 3. Ridgeline-nya
+
+      Semua kurva berbagi satu skala vertikal, sehingga kurva yang tinggi dan sempit maupun yang rendah dan lebar sama-sama
+      melingkupi luas yang sama; tidak ada kurva yang diregangkan untuk memenuhi barisnya. Tumpang tindihnya diatur agar
+      kurva tertinggi mencapai sekitar satu setengah baris. Pita-pita tersusun dari utara di atas ke selatan di bawah,
+      seperti pada peta. Setiap kurva memuat garis tegak pendek pada mediannya dan jumlah sel di sebelah kanan, sehingga
+      pembaca dapat melihat pusatnya sekaligus bobot buktinya (D8). Satu warna sudah cukup: pita dinamai pada sumbu, bukan
+      dalam legenda. Wilke (2019) mencatat bahwa kurva densitas tidak memiliki sumbunya sendiri (ledger L112), sehingga
+      keterangan gambar menyebutkan bahwa tinggi dapat dibandingkan antarbaris tetapi tidak memiliki satuan.
+  - n: 13
+    en: "3117563892a5"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Kesembilan kurva memuncak di tempat yang hampir sama, antara 50 dan 60 mm, dan
+      mediannya berjajar antara 53 dan 65 mm. Yang berbeda adalah sisi kanannya: pita 4 sampai 6 LS memiliki bahu lebar
+      yang mencapai sekitar 200 mm, dan pita 4 sampai 6 LU lebar di kedua sisinya, sedangkan pita-pita dekat khatulistiwa
+      lebih rapat. Pada sumbu linear perbedaan itu hanya akan berupa olesan tipis di sepanjang garis dasar; pada sumbu log
+      perbedaan itu menjadi bentuk.
+
+      Boxplot untuk setiap pita juga akan menunjukkan median dan kuartil, tetapi akan menggambar kotak yang sama untuk ekor
+      yang mulus dan untuk punuk kedua. Tabel di bagian 1 memberi angka pasti bagi yang memerlukannya; gambar memberi
+      bentuknya.
+  - n: 14
+    en: "c7e0638de6b6"
+    id: |-
+      Alasan-alasan di balik gambar ini:
+  - n: 16
+    en: "ef2437434376"
+    id: |-
+      ## Titik periksa
+
+      Sel di bawah berhenti dengan galat jika data atau gambarnya berubah.
+  - n: 18
+    en: "715cbb7cdd5e"
+    id: |-
+      ## Pemecahan masalah
+
+      | Gejala | Penyebab | Perbaikan |
+      |---|---|---|
+      | Kurva-kurvanya bergerigi | Bandwidth terlalu kecil untuk sampelnya | Periksa bandwidth yang dicetak di bagian 2; pita yang sangat kecil memberi kurva yang berderau |
+      | Beberapa kurva memenuhi baris dan yang lain datar | Setiap kurva diskalakan ke maksimumnya sendiri | Pakai satu skala untuk semua kurva, seperti di sini |
+      | Kurva bawah menutupi kurva atas sepenuhnya | Tumpang tindih terlalu banyak | Kecilkan faktor 1,5 pada `scale` |
+  - n: 19
+    en: "32e007ba29d2"
+    id: |-
+      ## Berikutnya
+
+      Dua puluh tahun hari terbasah menurut tempat termasuk dalam pertanyaan Bagian IV tentang kapan dan seberapa deras
+      hujan turun. Bab berikutnya menanyakan separuh lainnya dari pertanyaan itu, kapan dalam setahun hujan datang, dan
+      mendapati bahwa kalender harus digambar sebagai lingkaran.

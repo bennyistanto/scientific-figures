@@ -1,0 +1,223 @@
+# Bab 22, edisi Bahasa Indonesia. Build: python tools/i18n.py build 22
+# Review: edit the `id` text; the English of each entry is in i18n/en/ch22.yml under the same n.
+# `en` is the sha1[:12] of the English block; build stops when it no longer matches.
+chapter: 22
+source: en/22-one-colour-one-meaning.ipynb
+code:
+  "F = fk.figset                                     # the set check, figures/figkit/figset.py": "F = fk.figset                                     # pemeriksaan rangkaian, figures/figkit/figset.py"
+  ? "#| fig-alt: \"A table drawn as a figure, with fourteen numbered rows, one per meaning that a colour carries somewhere in the tutorial, and a matrix on the right. Each row gives the meaning, a strip of colour swatches drawn for it, and the chapters that draw it. 1 rain: yellow to dark blue classes and six single blues, chapters 6, 13, 15 and 17. 2 how concentrated the wet season is: nine blues, chapter 14. 3 depth of the sea: nine blues from dark to pale, chapter 19. 4 MJO days: one blue, chapter 12. 5 Argo profile positions: the same blue, chapter 11. 6 temperature departure: blue to red classes and one red and one blue, chapters 7 and 10. 7 sea temperature: yellow to dark red, chapters 10 and 11. 8 earthquake depth: pale yellow, orange and red, chapters 20 and 21. 9 landslides: one orange, chapter 18. 10 height of the land: yellow to dark brown, chapter 19. 11 month at the wet-season centre: a cyclic run from lilac through dark purple and red-brown back to lilac, chapter 14. 12 rain departure: brown to blue-green, chapters 8 and 9. 13 river discharge: one bluish green, chapter 15. 14 lag of discharge after rain: four purples, chapter 16. The matrix marks pairs of meanings drawn alike, filled dots for the same scheme or colours under 5 CIE76 units apart, open dots for 5 to 10 units: rows 1 to 6 are all marked against each other, mostly filled; 6 and 7 open; 7 and 8 filled; 9 and 10 open; 1 and 11 open; rows 12, 13 and 14 have no marks.\""
+  : "#| fig-alt: \"Tabel yang digambar sebagai gambar, dengan empat belas baris bernomor, satu untuk setiap makna yang dibawa sebuah warna di suatu tempat dalam tutorial, dan sebuah matriks di kanan. Setiap baris memuat maknanya, sederet kotak warna yang digambar untuknya, dan bab-bab yang menggambarnya. 1 hujan: kelas kuning sampai biru tua dan enam biru tunggal, bab 6, 13, 15, dan 17. 2 seberapa terpusat musim hujan: sembilan biru, bab 14. 3 kedalaman laut: sembilan biru dari tua ke pucat, bab 19. 4 hari MJO: satu biru, bab 12. 5 posisi profil Argo: biru yang sama, bab 11. 6 simpangan suhu: kelas biru sampai merah serta satu merah dan satu biru, bab 7 dan 10. 7 suhu laut: kuning sampai merah tua, bab 10 dan 11. 8 kedalaman gempa: kuning pucat, jingga, dan merah, bab 20 dan 21. 9 longsor: satu jingga, bab 18. 10 ketinggian daratan: kuning sampai cokelat tua, bab 19. 11 bulan di pusat musim hujan: deret siklik dari lila melalui ungu tua dan merah-cokelat kembali ke lila, bab 14. 12 simpangan hujan: cokelat sampai hijau kebiruan, bab 8 dan 9. 13 debit sungai: satu hijau kebiruan, bab 15. 14 jeda debit setelah hujan: empat ungu, bab 16. Matriks menandai pasangan makna yang digambar mirip, titik penuh untuk skema yang sama atau warna yang berbeda kurang dari 5 satuan CIE76, titik kosong untuk 5 sampai 10 satuan: baris 1 sampai 6 semuanya saling bertanda, kebanyakan penuh; 6 dan 7 kosong; 7 dan 8 penuh; 9 dan 10 kosong; 1 dan 11 kosong; baris 12, 13, dan 14 tidak bertanda.\""
+  "W, ROW, TOP = 180, 5.0, 12.0                          # millimetres: the figure is laid out on the page grid": "W, ROW, TOP = 180, 5.0, 12.0                          # milimeter: gambar ditata pada grid halaman"
+  "    for group in bm[m][\"maps\"] + [bm[m][\"colours\"]]:   # each scheme in class order, then single colours": "    for group in bm[m][\"maps\"] + [bm[m][\"colours\"]]:   # setiap skema menurut urutan kelas, lalu warna tunggal"
+  "fk.show_reasons(\"tutorial-colour-inventory\")": "fk.show_reasons(\"tutorial-colour-inventory\", lang=\"id\")"
+cells:
+  - n: 0
+    en: "6a5cdc80b296"
+    id: |-
+      ---
+      title: "Bab 22: Satu warna, satu makna"
+      glance:
+        build: "pemeriksaan yang membaca setiap warna yang digambar sebuah rangkaian gambar, dari file yang tersimpan, dan melaporkan setiap warna yang bermakna ganda; dijalankan pada gambar-gambar satu makalah dan pada seluruh tutorial"
+        needs: "Bab 1 sampai 21 dijalankan lebih dulu, agar figures/out berisi gambar-gambar yang tersimpan"
+        time: "kurang dari satu menit saat diuji (Windows 11)"
+        level: "menengah"
+        principles: "D25, D19, D20"
+      ---
+  - n: 1
+    en: "c9c18eca3a23"
+    id: |-
+      # Bab 22: Satu warna, satu makna
+
+      Sejauh ini setiap gambar diperiksa sendiri-sendiri: ukurannya, hurufnya, garisnya, peta warnanya, alasannya. Sebuah
+      makalah tidak dibaca satu gambar demi satu gambar. Pembaca berpindah dari Gambar 3 ke Gambar 5 dan membawa warnanya:
+      jika biru tua berarti bulan basah di satu gambar, ia akan tetap berarti basah di gambar berikutnya, apa pun kata
+      legendanya.
+
+      Bab 6 memakai hal ini ketika memberi kedua belas peta bulanan satu legenda dan satu set batas kelas (D25). Brewer dan
+      Pickle menguji rangkaian peta dengan 56 orang dan mendapati bahwa legenda yang diseragamkan di seluruh rangkaian
+      menaikkan ketepatan perbandingan sekitar 28% (ledger L62, dari abstraknya). Gambar-gambar sebuah makalah juga sebuah
+      rangkaian, jadi bab ini memperluas D25: dalam satu rangkaian gambar yang dibaca bersama, satu warna mempertahankan
+      satu makna. Langkah ini adalah argumen dari hasil legenda yang diseragamkan, bukan temuan yang telah diuji.
+
+      Bab ini menulis pemeriksaan yang tidak bisa dilakukan oleh pemeriksaan satu gambar. Ia membaca setiap warna yang
+      digambar setiap gambar, mencocokkannya dengan makna warna itu, dan melaporkan warna yang bermakna ganda.
+  - n: 2
+    en: "b6cff43a03cd"
+    id: |-
+      **Tujuan pembelajaran.** Di akhir bab ini Anda akan dapat:
+
+      - menuliskan sebuah rangkaian gambar dan makna setiap warna di dalamnya, sebagai data;
+      - membaca warna yang benar-benar digambar sebuah gambar dari PDF yang tersimpan;
+      - menemukan warna yang memiliki dua makna di seluruh rangkaian, dan mengukur seberapa mirip warna-warna itu;
+      - memperbaiki sebuah rangkaian dengan memberi setiap makna warnanya sendiri sebelum gambar-gambarnya dibuat.
+  - n: 3
+    en: "4122bf5f9579"
+    id: |-
+      **Sebelum menjalankan** bab ini, jalankan Bab 4 sampai 21. Masing-masing menyimpan gambarnya di `figures/out`, yang
+      bukan bagian dari repositori, dan bab ini membaca file-file tersimpan itu. Sel pertama berhenti dengan daftar apa yang
+      belum ada.
+  - n: 5
+    en: "1b0191d85687"
+    id: |-
+      ## 1. Rangkaian gambar, dituliskan
+
+      Sebuah rangkaian adalah daftar gambar yang akan dibaca bersama. File di bawah mendaftar tujuh gambar yang dapat
+      dipakai satu makalah tentang hujan, sungai, dan longsor di Jawa, dari Bab 6, 8, 13, dan 15 sampai 18.
+
+      Makna setiap warna disimpan di satu file lagi, `figures/sets/meanings.yml`, ditulis sekali untuk setiap gambar: nama
+      sebuah peta warna atau kode heksadesimal sebuah warna, dan maknanya dalam beberapa kata. Dua entri bermakna sama hanya
+      jika kata-katanya sama, jadi kata-kata itu dipilih sekali lalu disalin. Makna ditulis dalam bahasa Inggris, sama
+      seperti label gambar.
+  - n: 7
+    en: "f8de5387ec78"
+    id: |-
+      ## 2. Setiap warna, dibaca dari file yang tersimpan
+
+      Makna adalah apa yang dikatakan penulis. Warna harus berasal dari apa yang benar-benar digambar, bukan dari apa yang
+      diingat penulis telah digambarnya. `F.inventory` membacanya dari tiga tempat:
+
+      - PDF setiap gambar: matplotlib menulis setiap warna isian dan garis ke halaman sebagai tiga angka yang diikuti `rg`
+        atau `RG`, dan fungsi ini mengumpulkan semuanya, teks, garis, penanda, isian, dan bidang;
+      - audit yang ditulis `save_figure` (Bab 2), untuk peta warna yang dipakai sebuah gambar dan untuk tanda yang
+        digambar sebagai raster di dalam PDF, yang warnanya tidak tertulis di halaman sebagai angka;
+      - peta warna itu sendiri, sehingga banyak warna dari satu peta dihitung sekali, sebagai peta itu.
+
+      Abu-abu dan hitam tidak diikutkan: keduanya menggambar bingkai, rujukan, dan konteks di setiap bab, dan tidak memuat makna di sini. Uji untuk abu-abu adalah kroma C* di bawah 5 dalam CIELAB, pilihan tutorial ini, bukan ambang
+      yang diterbitkan. Warna yang berjarak kurang dari 3 satuan dari salah satu warna peta milik gambar itu sendiri
+      dihitung sebagai bagian dari peta itu.
+  - n: 9
+    en: "023e4af2bc84"
+    id: |-
+      Dua belas entri dalam tujuh gambar, dan setiap entri punya makna. Hujan digambar dengan biru di empat gambar:
+      skema peta YlGnBu di Bab 6, biru tunggal untuk ridgeline, batang hujan, dan ambang. Debit berwarna hijau, jeda
+      berwarna ungu, longsor berwarna jingga, dan skema cokelat-ke-hijau menandai simpangan hujan.
+
+      ## 3. Warna bab-bab ini sebelumnya
+
+      Bab 15 sampai 18 semula dibangun dengan warna lain. Warnanya diubah ketika bab ini ditulis, karena pemeriksaan di
+      bawah menemukannya. Sel ini membangun kembali rangkaian seperti semula: debit jingga, ambang terbitan Caine jingga,
+      longsor jingga, jeda dengan YlGnBu, dan hitungan latar Bab 18 dengan Blues dari ColorBrewer.
+
+      Dua entri digambar mirip bila keduanya skema warna yang sama (YlGnBu dengan 4 kelas dan dengan 9 adalah satu
+      skema), atau bila warna terdekatnya berbeda kurang dari 10 satuan CIE76. Sepuluh adalah batas minimum baku yang
+      ditetapkan Bab 3 untuk warna kategori yang harus dapat dibedakan, pilihan tutorial ini, bukan nilai yang
+      diterbitkan.
+  - n: 11
+    en: "dccdda8cb645"
+    id: |-
+      Tiga belas pasangan, di antara lima pasangan makna. Satu jingga berarti debit, ambang Caine, dan longsor. YlGnBu
+      berarti hujan di peta bulanan dan jeda di peta DAS, sehingga DAS yang gelap terbaca sebagai DAS yang basah. Latar biru
+      Bab 18 paling gelap di tempat hujan paling sedikit, kebalikan dari arti biru tua di setiap gambar lain dalam
+      rangkaian itu.
+
+      Perbaikannya, dibuat di bab-bab itu dan dijelaskan di sana:
+
+      | Makna | Sebelum | Sekarang |
+      |---|---|---|
+      | debit sungai (Bab 15) | jingga #d55e00 | hijau kebiruan #009e73 |
+      | ambang Caine (Bab 17) | jingga putus-putus | abu-abu putus-putus |
+      | jeda debit setelah hujan (Bab 16) | YlGnBu, 4 kelas | Purples dari ColorBrewer, 4 kelas |
+      | jumlah sel-hari (Bab 18) | Blues dari ColorBrewer, 9 kelas | Greys dari ColorBrewer, 5 kelas |
+
+      Jingga sekarang berarti longsor dan tidak yang lain, dan biru berarti hujan dan tidak yang lain. Rangkaian seperti
+      yang tersimpan sekarang:
+  - n: 13
+    en: "cb6f5f5567ec"
+    id: |-
+      ## 4. Seluruh tutorial sebagai satu makalah
+
+      Tutorial ini bukan satu makalah, dan tidak pernah dimaksudkan untuk dibaca sebagai satu makalah. Memeriksanya seolah
+      satu makalah menunjukkan betapa cepat warna habis ketika banyak makna berbagi satu rangkaian. Rangkaian `tutorial`
+      memuat setiap gambar data dari Bab 4 sampai 21; empat gambar yang sengaja dibuat untuk gagal atau ditolak tidak
+      diikutkan.
+  - n: 15
+    en: "8264c60b0592"
+    id: |-
+      Empat puluh sembilan pasangan, di antara sembilan belas pasangan makna. Kebanyakan berwarna biru. Hujan, seberapa
+      terpusat musim hujan, kedalaman laut, hari-hari MJO, posisi profil Argo, dan separuh dingin dari simpangan suhu
+      semuanya digambar dengan biru, dan biru dari Blues, YlGnBu, dan RdBu milik ColorBrewer saling bertumpuk. YlOrRd
+      adalah suhu laut di Bab 10 dan 11 dan kedalaman gempa di Bab 20 dan 21. Jingga untuk longsor dekat dengan jingga
+      daratan di Bab 19.
+
+      Tak satu pun dari ini merupakan kesalahan di dalam babnya sendiri, dan alasan setiap bab menjelaskan mengapa warnanya
+      dipilih. Semuanya menjadi kesalahan hanya bagi pembaca yang melihat gambar-gambar itu bersama, dan itulah yang
+      dilakukan pembaca sebuah makalah.
+
+      ## 5. Gambar
+
+      **Tabel yang digambar sebagai gambar.** Gambar ini mendaftar keempat belas makna, warna yang digambar untuk
+      masing-masing, dan bab-bab yang menggambarnya, dalam baris, agar baris-baris dapat dibandingkan ke bawah halaman.
+      Warna ditampilkan sebagai kotak warna, karena pertanyaannya adalah seperti apa rupanya, bukan kodenya.
+
+      **Konflik sebagai matriks.** Di kanan, sebuah titik menandai setiap pasangan makna yang digambar mirip, penuh untuk
+      skema yang sama atau warna yang berbeda kurang dari 5 satuan CIE76, kosong untuk 5 sampai 10 satuan: dua tingkat
+      yang dibedakan oleh isian, bukan oleh warna (D20). Matriks ini simetris, sehingga setiap baris dapat dibaca sendiri.
+      Baris diurutkan secara manual agar makna yang digambar mirip berdekatan; urutannya adalah pilihan, titik-titiknya
+      diukur.
+
+      **Kotak warna adalah datanya di sini.** Kotak warna digambar sebagai persegi panjang biasa, bukan sebagai tanda
+      sebuah grafik. Kotak-kotak itu adalah warna yang sedang diuji, sehingga uji warna dalam pemeriksaan gambar tidak
+      berlaku padanya; setiap tanda lain berwarna hitam atau abu-abu dengan kontras sedikitnya 3:1 terhadap halaman
+      (D42).
+  - n: 17
+    en: "8f5824e44801"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Enam baris teratas berwarna biru, dan blok matriksnya hampir penuh: setiap makna itu
+      digambar mirip dengan setiap makna lainnya. Di bawahnya, suhu laut dan kedalaman gempa berbagi satu skema, longsor dan
+      ketinggian daratan berbagi satu jingga, dan skema bulan yang siklik dari Bab 14 mendekati salah satu biru hujan. Tiga
+      baris terakhir, simpangan hujan, debit, dan jeda, tidak bertitik: masing-masing punya warna yang tidak dipakai makna
+      lain.
+  - n: 18
+    en: "c7e0638de6b6"
+    id: |-
+      Alasan untuk gambar ini:
+  - n: 20
+    en: "c89811dbaade"
+    id: |-
+      ## 6. Memilih warna untuk sebuah rangkaian
+
+      Urutannya penting: tentukan warna sebuah rangkaian sebelum menggambar gambar-gambarnya, bukan sesudahnya. File
+      rangkaian dan maknanya dapat diperiksa sebelum ada gambar apa pun, karena `F.item` membangun sebuah entri hanya dari
+      nama peta warna atau kode heksadesimal. Misalkan sebuah makalah memakai gambar suhu laut dari Bab 10 dan 11 dan gambar
+      gempa dari Bab 20 dan 21, dan kedalaman gempa memerlukan skema selain YlOrRd. Dua calon yang sudah ada di figkit:
+  - n: 22
+    en: "aa43646507c9"
+    id: |-
+      Keduanya sudah terpakai: Purples oleh jeda di Bab 16, dan YlOrBr oleh ketinggian daratan di Bab 19, yang
+      jingganya juga dekat dengan jingga longsor. Dengan empat belas makna dalam warna, rangkaian sebesar ini harus
+      menemukan rona untuk setiap makna yang tidak dipakai makna lain, atau menggambar sebagian makna tanpa warna: dengan
+      posisi, seperti penampang di Bab 21, atau dengan abu-abu, seperti latar Bab 18 sekarang.
+
+      Tiga batas pemeriksaan ini, dinyatakan agar pembaca dapat mengubahnya:
+
+      - ia membandingkan warna, bukan konvensi: merah untuk hangat dan biru untuk dingin (D21) lulus atau gagal seperti
+        pasangan lain;
+      - dua skema dihitung sebagai satu hanya menurut namanya (YlOrRd dengan 3 kelas dan dengan 9); YlOrRd dan YlOrBr
+        adalah skema yang berbeda, dan hanya warna tunggal terdekatnya yang dibandingkan;
+      - makna cocok hanya bila kata-katanya cocok, sehingga "rain" dan "rainfall" akan dihitung sebagai dua makna.
+  - n: 23
+    en: "46152bfbdd9e"
+    id: |-
+      ## Titik periksa
+
+      Sel di bawah berhenti dengan galat bila gambar yang tersimpan, maknanya, atau pemeriksaannya berubah.
+  - n: 25
+    en: "ff524e4354a0"
+    id: |-
+      ## Pemecahan masalah
+
+      | Gejala | Penyebab | Perbaikan |
+      |---|---|---|
+      | Sel pertama mendaftar gambar yang belum ada | `figures/out` bukan bagian dari repositori; setiap bab menulis gambarnya sendiri | Jalankan bab-bab yang menyimpannya, lalu bab ini |
+      | "no meaning for" sebuah warna yang tidak Anda pilih | Warna bawaan terselip, misalnya biru matplotlib #1f77b4 | Tetapkan warnanya di kode gambar, atau beri makna bila memang dimaksudkan |
+      | Warna yang Anda gambar tidak muncul di inventaris | Warnanya abu-abu (C* di bawah 5), atau berjarak kurang dari 3 satuan dari peta warna gambar itu sendiri | Keduanya bukan kesalahan; abu-abu sengaja tidak diikutkan |
+      | Dua gambar menulis "rain" dan "rainfall" dan tidak dibandingkan | Makna dicocokkan menurut kata-katanya | Pakai satu rumusan di `meanings.yml` |
+      | Konflik antara sebuah peta dan warna tunggal yang tidak pernah Anda letakkan berdampingan | Warna tunggal itu dekat dengan salah satu kelas peta | Periksa kelas yang cocok; bila kedua gambar dibaca bersama, ubah salah satunya |
+  - n: 26
+    en: "59a4186574f1"
+    id: |-
+      ## Berikutnya
+
+      Warna sebuah rangkaian sekarang masing-masing memegang satu makna. Bab 23 mempertahankan rangkaian itu dan mengganti
+      jurnalnya: gambar-gambar yang sama diperiksa terhadap Nature, Elsevier, Copernicus, dan AGU, apa yang gagal dan
+      mengapa, dan mengapa sebuah gambar digambar ulang pada lebar baru alih-alih diskalakan.

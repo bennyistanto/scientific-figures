@@ -1,0 +1,165 @@
+# Bab 12, edisi Bahasa Indonesia. Build: python tools/i18n.py build 12
+# Review: edit the `id` text; the English of each entry is in i18n/en/ch12.yml under the same n.
+# `en` is the sha1[:12] of the English block; build stops when it no longer matches.
+chapter: 12
+source: en/12-the-mjo-goes-round-in-circles.ipynb
+code:
+  "missing = rmm.amp > 100                                     # the file marks missing days with 1E36 or 999": "missing = rmm.amp > 100                                     # file menandai hari yang hilang dengan 1E36 atau 999"
+  "for sample in ([10, 30, 350], [202.5, 157.5]):              # Berens's example; centres of phases 1 and 8": "for sample in ([10, 30, 350], [202.5, 157.5]):              # contoh Berens; tengah fase 1 dan 8"
+  "#| fig-alt: \"Two panels. Left: a square phase-space diagram, RMM1 across and RMM2 up from -4 to 4, with a grey unit circle, grey lines dividing eight sectors numbered 1 to 8 anticlockwise from the lower left, and labels Indian Ocean at the bottom and Maritime Continent at the right. A dark blue track of daily dots starts on 25 December 2017 just inside the unit circle in phase 1, circles anticlockwise through phases 2 to 8 with dates written every ten days, reaching about 3.7 from the centre in phase 6 at the end of January, and ends on 28 February 2018 in phase 2. Right: bars of the share of December-February days with at least 20 mm at Jakarta for MJO phases 1 to 8 and phase 1 again, rising from 5 percent in phase 1 to 21 percent in phase 7 and falling to 10 percent in phase 8, with a dashed grey line at 12 percent for weak MJO days and the number of days above each bar.\"": "#| fig-alt: \"Dua panel. Kiri: diagram ruang fase berbentuk persegi, RMM1 mendatar dan RMM2 ke atas dari -4 sampai 4, dengan lingkaran satuan abu-abu, garis abu-abu yang membagi delapan sektor bernomor 1 sampai 8 berlawanan arah jarum jam dari kiri bawah, dan label Indian Ocean (Samudra Hindia) di bawah dan Maritime Continent (Benua Maritim) di kanan. Lintasan biru tua berupa titik harian dimulai pada 25 Desember 2017 tepat di dalam lingkaran satuan di fase 1, berputar berlawanan arah jarum jam melalui fase 2 sampai 8 dengan tanggal ditulis setiap sepuluh hari, mencapai sekitar 3,7 dari pusat di fase 6 pada akhir Januari, dan berakhir pada 28 Februari 2018 di fase 2. Kanan: batang proporsi hari Desember-Februari dengan sedikitnya 20 mm di Jakarta untuk fase MJO 1 sampai 8 dan fase 1 lagi, naik dari 5 persen di fase 1 sampai 21 persen di fase 7 dan turun ke 10 persen di fase 8, dengan garis putus-putus abu-abu pada 12 persen untuk hari MJO lemah dan jumlah hari di atas setiap batang.\""
+  "fk.show_reasons(\"mjo-phase\")": "fk.show_reasons(\"mjo-phase\", lang=\"id\")"
+cells:
+  - n: 0
+    en: "4c376340003e"
+    id: |-
+      ---
+      title: "Bab 12: MJO berputar dalam lingkaran"
+      glance:
+        build: "diagram fase Wheeler-Hendon untuk satu kejadian Osilasi Madden-Julian, dan peluang hari hujan lebat di Jakarta pada setiap fase, dengan statistik sirkular untuk fase"
+        needs: "Bab 1 sampai 11; file RMM dan file harian Jakarta di data/, sudah ada di repositori"
+        time: "kurang dari 10 detik saat diuji (Windows 11)"
+        level: "menengah"
+        principles: "D9, D12, D40"
+      ---
+  - n: 1
+    en: "fd7636ddc529"
+    id: |-
+      # Bab 12: MJO berputar dalam lingkaran
+
+      Bagian IV membahas skala waktu yang lebih pendek dari satu musim. Di dalam musim hujan, hujan di Indonesia datang
+      dalam periode-periode: beberapa minggu basah di seluruh kepulauan, beberapa minggu lebih kering. Salah satu
+      penyebabnya adalah Osilasi Madden-Julian (MJO), denyut awan dan hujan dekat khatulistiwa yang bergerak ke timur dan
+      biasanya berulang setiap 30 sampai 60 hari (ledger L110).
+
+      Wheeler dan Hendon (2004) menggambarkan MJO dengan dua angka per hari, RMM1 dan RMM2, dan menggambarnya sebagai
+      sebuah titik pada bidang (ledger L109). Saat MJO bergerak ke timur, titik itu berputar berlawanan arah jarum jam;
+      sudutnya menyatakan di mana MJO berada, jaraknya dari pusat menyatakan seberapa kuat. Sudut itulah alasan bab ini:
+      fase bersifat sirkular, dan besaran sirkular memerlukan statistik dan tampilannya sendiri (D40).
+  - n: 2
+    en: "e3c4ac883801"
+    id: |-
+      **Tujuan pembelajaran.** Di akhir bab ini Anda akan dapat:
+
+      - membaca indeks RMM, dan memeriksa kolom fase dan amplitudonya terhadap RMM1 dan RMM2;
+      - merata-ratakan fase sebagai arah, bukan sebagai angka, dan membaca panjang resultan R;
+      - menggambar diagram ruang fase yang lingkarannya benar-benar lingkaran, dan memberi label langsung pada lintasan
+        alih-alih mewarnainya.
+  - n: 3
+    en: "a27418fd059c"
+    id: |-
+      **Sebelum menjalankan** bab ini, jalankan Bab 2 sekali. `data/rmm.74toRealtime.txt` adalah file RMM dari Bureau
+      of Meteorology Australia, diunduh pada 2026-12-22 (ledger L110). `data/chirps3-jakarta-daily.csv` adalah deret
+      harian CHIRPS v3 untuk sel Jakarta dari Bab 5; nilai hariannya dipecah dari total lima harian dengan ERA5
+      (ledger L91).
+  - n: 5
+    en: "d25f5a7aa5c2"
+    id: |-
+      **Lihat dulu sebelum lanjut.** File ini mencakup data dari Juni 1974 sampai 24 Februari 2024, saat berhenti; 290 hari
+      pada 1978 hilang. Baris pertamanya menyatakan cara indeks dibuat: sampai 2013 variabilitas ENSO dan rata-rata 120
+      hari sebelumnya sama-sama dibuang, sejak 2014 hanya rata-rata 120 hari (ledger L110). Studi yang membandingkan
+      dekade-dekade perlu tahu bahwa metodenya berubah.
+
+      ## 1. Periksa kolom-kolomnya
+
+      File ini memberi fase dan amplitudo selain RMM1 dan RMM2. Sebelum memakainya, periksalah: amplitudo seharusnya
+      jarak dari pusat, dan setiap fase seperdelapan lingkaran.
+  - n: 7
+    en: "b63fcec1c4f3"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Amplitudo sama dengan jarak dari pusat sampai lima angka desimal, dan fase 1
+      adalah sektor dari 180 sampai 225 derajat, fase 2 dari 225 sampai 270, dan seterusnya berlawanan arah jarum jam,
+      masing-masing selebar 45 derajat. Di dalam lingkaran satuan MJO dianggap lemah (ledger L109, L110); 62% hari
+      terletak di luarnya.
+
+      ## 2. Merata-ratakan fase
+
+      Fase adalah sudut, dan rata-rata aritmetika sudut gagal di tempat lingkaran menutup. Berens (2009) memberi contoh
+      10, 30, dan 350 derajat, yang rata-rata aritmetikanya 130 derajat padahal ketiganya menunjuk ke dekat 0 (ledger
+      L111). Fase MJO mengulang masalah ini: dua hari pada fase 8 dan fase 1 bertetangga di lingkaran, tetapi rata-rata
+      angka 8 dan 1 adalah 4,5, sisi seberangnya, tempat MJO berada di atas Benua Maritim.
+
+      Jalan keluarnya adalah memperlakukan setiap sudut sebagai vektor satuan, merata-ratakan vektor-vektornya, dan
+      membaca dua hal dari hasilnya: arahnya, **arah rata-rata**, dan panjangnya, **panjang resultan R**, yang mendekati 1
+      bila sudut-sudutnya terpusat dan mendekati 0 bila tersebar mengelilingi lingkaran (ledger L111).
+  - n: 9
+    en: "7c7e4c3756ce"
+    id: |-
+      Contoh kedua menempatkan satu hari di tengah fase 1 dan satu di tengah fase 8: arah rata-ratanya 180 derajat,
+      batas antara kedua fase, sebagaimana mestinya; rata-rata aritmetikanya, juga 180, benar di sini hanya karena
+      kebetulan, sebab sudut-sudut ini tidak melintasi 0. Merata-ratakan nomor fase akan memberi 4,5.
+
+      ## 3. Hujan lebat di Jakarta, fase demi fase
+
+      Sekarang pertanyaan nyata: pada musim hujan, Desember sampai Februari, apakah hari hujan lebat di Jakarta
+      bergantung pada letak MJO? Hari hujan lebat di sini adalah hari dengan sedikitnya 20 mm, ambang indeks ETCCDI
+      R20mm (ledger L113).
+  - n: 11
+    en: "f685267ecc54"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Dari 1.950 hari musim hujan dari 2000 sampai Februari 2024, 1.358 hari memiliki MJO
+      aktif. Hari dengan 20 mm atau lebih datang pada 5% hari aktif di fase 1 dan pada 21% di fase 7, dibanding 12% saat
+      MJO lemah. 5% hari aktif yang paling basah, 68 hari dengan 33 mm atau lebih, memiliki arah rata-rata 70 derajat, di
+      fase 6, dan R = 0,47.
+
+      R memerlukan pembanding. Hari-hari aktif itu sendiri tidak tersebar merata mengelilingi lingkaran: fase 7 memiliki
+      270 hari, fase 1 hanya 81, dan seluruh hari aktif bersama-sama memiliki R = 0,17, juga menunjuk ke fase 6. Hari-hari
+      terbasah jelas lebih terpusat dari itu, tetapi sebagian arahnya hanyalah tempat MJO menghabiskan hari-hari musim
+      hujannya dalam catatan ini. Uji formal akan membandingkan keduanya; bab ini berhenti pada deskripsi.
+
+      ## 4. Gambarnya
+
+      **Panel a: satu kejadian dalam ruang fase.** MJO Desember 2017 sampai Februari 2018 berputar satu kali mengelilingi
+      lingkaran dan sedikit lebih. Diagramnya mengikuti Wheeler dan Hendon (2004): RMM1 mendatar, RMM2 ke atas, lingkaran
+      satuan, dan delapan sektor (ledger L109). Lintasannya mencapai sekitar 3,7 dari pusat, sehingga sumbunya membentang dari -4 sampai 4. Dua keputusan penting:
+
+      - **Skala yang sama.** RMM1 dan RMM2 memiliki satuan yang sama, dan amplitudo adalah jarak; lingkaran satuan harus
+        tampak seperti lingkaran, jadi satu satuan sama panjangnya pada kedua sumbu (`set_aspect("equal")`).
+      - **Waktu lewat label, bukan warna.** Lintasan bisa diwarnai dari terang ke gelap seiring waktu, tetapi awal yang
+        terang di halaman putih akan memudar, dan pembaca harus mencari tanggal di legenda. Titik menandai setiap hari dan
+        sebuah tanggal ditulis pada lintasan setiap sepuluh hari: tidak ada yang perlu diterjemahkan (D12).
+
+      **Panel b: proporsi hari hujan lebat per fase.** Satu batang untuk setiap fase, dimulai dari nol karena proporsi
+      adalah jumlah (D9), dan sebuah garis untuk hari MJO lemah sebagai pembanding. Fase bersifat sirkular, sehingga fase
+      1 digambar lagi setelah fase 8, dengan warna yang sama: langkah dari 8 kembali ke 1 sama nyatanya dengan langkah dari
+      1 ke 2 (D40). Jumlah hari di balik setiap batang dicetak di atasnya.
+  - n: 13
+    en: "1046da21aeaf"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Di panel a lintasan dimulai pada Natal 2017 tepat di dalam lingkaran satuan,
+      melintasi sektor Samudra Hindia (fase 2 dan 3) sejak 29 Desember, sektor Benua Maritim (4 dan 5) dari 17 sampai 28
+      Januari, paling kuat di fase 6 pada akhir Januari, sekitar 3,7 dari pusat, dan kembali ke fase 1 pada 21 Februari:
+      satu putaran dalam 58 hari, di dalam rentang 30 sampai 60 hari untuk satu siklus yang khas (ledger L110). Di panel b
+      proporsi hujan lebat paling rendah di fase 1 dan 2 dan paling tinggi di fase 7, fase pertama setelah fase-fase Benua
+      Maritim; fase 4 sampai 6 terletak antara 15% dan 17%. Dibanding garis MJO lemah pada 12%, fase 1 dan 2 lebih kering
+      dari biasanya dan fase 4 sampai 7 lebih basah.
+
+      Batang-batang itu adalah proporsi dari 81 sampai 270 hari masing-masing, sehingga ketidakpastiannya tidak sama;
+      jumlahnya dicetak agar pembaca dapat melihatnya.
+  - n: 14
+    en: "c7e0638de6b6"
+    id: |-
+      Alasan-alasan di balik gambar ini:
+  - n: 16
+    en: "ef2437434376"
+    id: |-
+      ## Titik periksa
+
+      Sel di bawah berhenti dengan galat jika data atau gambarnya berubah.
+  - n: 18
+    en: "2e4db5438953"
+    id: |-
+      ## Pemecahan masalah
+
+      | Gejala | Penyebab | Perbaikan |
+      |---|---|---|
+      | Nilai sekitar 1E36 di plot | Hari yang hilang ditandai 1E36 atau 999 | Buang baris dengan amplitudo di atas 100, seperti di sel pertama |
+      | Lingkaran tampak seperti elips | Kedua sumbu memiliki skala yang berbeda | `ax.set_aspect("equal")` |
+      | File RMM yang lebih baru memberi nilai terkini yang berbeda | File diganti saat diperbarui | Bandingkan 2000-2023 |
+  - n: 19
+    en: "5fb5248f1ba4"
+    id: |-
+      ## Berikutnya
+
+      Hujan pada musim hujan tidak hanya lebih sering; nilai ekstremnya berbeda dari satu tempat ke tempat lain. Bab
+      berikutnya membandingkan distribusi hari terbasah setiap tahun di seluruh Indonesia, pita demi pita lintang, dalam
+      sebuah ridgeline plot.

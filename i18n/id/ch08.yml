@@ -1,0 +1,140 @@
+# Bab 8, edisi Bahasa Indonesia. Build: python tools/i18n.py build 8
+# Review: edit the `id` text; the English of each entry is in i18n/en/ch08.yml under the same n.
+# `en` is the sha1[:12] of the English block; build stops when it no longer matches.
+chapter: 8
+source: en/08-el-nino-and-la-nina-on-the-map.ipynb
+code:
+  "    \"\"\"Total rainfall of one 3-month season for each year it is complete in the file.\"\"\"": "    \"\"\"Total curah hujan satu musim 3 bulan untuk setiap tahun yang lengkap di file.\"\"\""
+  "#| fig-alt: \"Four maps of Indonesia in a two by two grid: El Niño years on the top row and La Niña years on the bottom, June-August on the left and September-November on the right, coloured by seasonal rainfall as a percentage of the 1991-2020 normal from dark brown (under 30%) through near white (85-115%) to dark blue-green (over 200%). In El Niño years most of Indonesia is in the light brown class, 50-85%, with patches of 30-50% in southern Sulawesi and eastern Java. In La Niña years most is in the light blue-green class, 115-150%, with 150-200% over southern Kalimantan, Java, Nusa Tenggara and Sulawesi. Northern Sumatra and northern Kalimantan stay near normal in all four.\"": "#| fig-alt: \"Empat peta Indonesia dalam kisi dua kali dua: tahun El Niño di baris atas dan tahun La Niña di baris bawah, Juni-Agustus di kiri dan September-November di kanan, diwarnai menurut curah hujan musiman sebagai persentase dari normal 1991-2020 dari cokelat tua (di bawah 30%) melalui hampir putih (85-115%) sampai biru-hijau tua (di atas 200%). Pada tahun El Niño sebagian besar Indonesia berada di kelas cokelat muda, 50-85%, dengan bercak 30-50% di Sulawesi bagian selatan dan Jawa bagian timur. Pada tahun La Niña sebagian besar berada di kelas biru-hijau muda, 115-150%, dengan 150-200% di Kalimantan bagian selatan, Jawa, Nusa Tenggara dan Sulawesi. Sumatra bagian utara dan Kalimantan bagian utara tetap mendekati normal di keempat peta.\""
+  "fk.show_reasons(\"enso-composites\")": "fk.show_reasons(\"enso-composites\", lang=\"id\")"
+cells:
+  - n: 0
+    en: "0ed28e8dd104"
+    id: |-
+      ---
+      title: "Bab 8: El Niño dan La Niña di peta"
+      glance:
+        build: "peta komposit curah hujan musim kemarau pada tahun El Niño dan La Niña, sebagai persentase dari normal, dengan skema warna divergen yang berpusat pada normal"
+        needs: "Bab 1 sampai 7; file netCDF dan CSV di data/, sudah ada di repositori"
+        time: "kurang dari satu menit saat diuji (Windows 11)"
+        level: "menengah"
+        principles: "D17, D19, D25, D39"
+      ---
+  - n: 1
+    en: "8e2f3e8818c8"
+    id: |-
+      # Bab 8: El Niño dan La Niña di peta
+
+      Bab 7 menandai musim El Niño dan La Niña sejak 1981 dengan memakai kelas-kelas NOAA sendiri. Bab ini menanyakan
+      apa yang dilakukan musim-musim itu terhadap curah hujan di Indonesia. Metodenya adalah komposit: rata-ratakan
+      curah hujan semua musim El Niño, rata-ratakan lagi untuk semua musim La Niña, dan bandingkan masing-masing dengan
+      normal. Peta komposit menunjukkan penyimpangan, yang dapat mengarah ke dua sisi, sehingga memerlukan skema warna
+      yang berbeda dari peta-peta Bab 6: skema yang bergerak keluar dari satu titik tengah ke dua arah.
+  - n: 2
+    en: "4522d0630e86"
+    id: |-
+      **Tujuan pembelajaran.** Di akhir bab ini Anda akan dapat:
+
+      - membuat komposit musiman dari daftar tahun, terhadap periode acuan yang dinyatakan;
+      - memilih skema warna divergen dan memusatkannya pada nilai yang bermakna;
+      - memeriksa bahwa kedua lengan skema tetap terpisah bagi pembaca dengan defisiensi penglihatan warna.
+  - n: 3
+    en: "35445f2ef23e"
+    id: |-
+      **Sebelum menjalankan** bab ini, jalankan Bab 2 dan 7 sekali. File curah hujan bulanan
+      `data/chirps3-idn-monthly-1981-2025-025.nc` dibuat oleh `data/make_chirps3_idn.py` dari data dasarian global
+      CHIRPS v3 (ledger L89): total bulanan untuk 1981-2025, dirata-ratakan ke 0,25 derajat.
+  - n: 5
+    en: "ea11f880e3ec"
+    id: |-
+      ## 1. Total musiman dan normal
+
+      ENSO dikelaskan menurut musim 3 bulan, sehingga curah hujan dijumlahkan atas musim yang sama: Juni-Agustus
+      (JJA), September-November (SON), dan seterusnya. Desember-Februari melintasi dua tahun kalender dan diberi label,
+      seperti CPC melabelinya, dengan tahun bulan Januarinya. "Normal" adalah rata-rata total musiman selama 1991-2020,
+      periode acuan untuk iklim masa kini (ledger L77); peta penyimpangan harus menyebutkan dari periode mana ia
+      menyimpang (D39).
+  - n: 7
+    en: "374910e85580"
+    id: |-
+      ## 2. Komposit, dan musim mana yang penting
+
+      Untuk setiap musim, kompositnya adalah rata-rata total atas tahun-tahun yang dikelaskan CPC sebagai El Niño (atau
+      La Niña) pada musim itu, sebagai persentase dari normal: 100% adalah musim normal, 50% berarti separuh hujan
+      biasanya. Pengukuran memakai sel daratan di dalam batas negara Indonesia (Natural Earth, ledger L96), seperti di
+      Bab 6.
+  - n: 9
+    en: "8d19f8b0b5e6"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Pada Juni-Agustus di tahun El Niño, 85% sel Indonesia mendapat kurang dari 85%
+      hujan normalnya, dan pada September-November 78%; pada Desember-Februari dan Maret-Mei hanya 19% dan 28%. La Niña
+      mencerminkannya: 83% sel berada di atas 115% dari normal pada Juni-Agustus dan 68% pada September-November,
+      dibanding 22-23% pada dua musim lainnya. Pengaruhnya paling kuat pada paruh kering tahun, sehingga peta-peta
+      menampilkan JJA dan SON. Satu peringatan yang menyertainya: pada musim kemarau normalnya kecil, sehingga
+      penyimpangan dalam persen dapat besar untuk beberapa milimeter saja: pada Juni-Agustus, 32 sel di file ini
+      memiliki normal di bawah 10 mm. Batas-batas kelas di bawah berupa persentase karena BMKG melaporkan sifat hujan
+      sebagai persentase dari normal (ledger L56).
+
+      ## 3. Skema divergen, berpusat pada normal
+
+      Penyimpangan memiliki titik tengah yang bermakna, yaitu normal, dan mengarah ke dua sisi darinya, lebih kering dan
+      lebih basah. Skema warnanya divergen: titik tengah yang terang pada nilai kritis, dengan dua lengan yang makin
+      gelap dalam rona yang berbeda ke arah kedua ekstrem (ledger L42; D15). Dua syarat membuatnya jujur. Titik
+      tengahnya harus berada pada nilai yang bermakna, di sini 100% dari normal, bukan pada rata-rata atau titik tengah
+      rentang data (D17). Dan kedua lengan harus saling mencerminkan dalam kecerahan, sehingga 50% dan 200% tampak
+      sama jauhnya dari normal bila keduanya sama jarangnya (ledger L43, L45).
+
+      Kelas-kelasnya adalah kelas BMKG untuk sifat hujan, sebagai persentase dari normal: di bawah normal 0-30, 30-50
+      dan 50-85%; normal 85-115%; di atas normal 115-150, 150-200 dan di atas 200% (ledger L56). Tujuh kelas, dengan
+      normal di tengah, memakai BrBG tujuh kelas dari ColorBrewer: cokelat untuk kering, biru-hijau untuk basah, dan
+      titik tengah yang hampir putih (ledger L47). Skema ini terdaftar sebagai `cb-BrBG-7` di
+      `figures/figkit/palettes.py`.
+  - n: 11
+    en: "55cca63af898"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Kelas terkering memiliki L* 40,4 dan yang terbasah 38,4, berselisih 2 satuan;
+      kedua lengan saling mencerminkan. Dalam setiap simulasi defisiensi, kedua ujung tetap terpisah 44 satuan CIE76 atau
+      lebih, sehingga kering dan basah tidak pernah tertukar. Kelas-kelas yang bertetangga lebih dekat: dalam simulasi
+      protan, dua kelas tetangga hanya terpisah sekitar 5 satuan. Urutan kecerahan masih membedakannya, dan legenda
+      berada di bawah peta, tetapi inilah batas tujuh kelas dalam dua rona.
+
+      Kelas tengah, 85-115%, hampir putih, seperti laut dan daratan di luar Indonesia pada peta. Garis pantai
+      membedakan darat dari laut; di mana sel daratan hampir putih, musim di sel itu normal.
+
+      ## 4. Peta komposit
+  - n: 13
+    en: "507b9b601497"
+    id: |-
+      **Lihat dulu sebelum lanjut.** El Niño mengeringkan sebagian besar Indonesia pada kedua musim, umumnya sebesar
+      15 sampai 50% (kelas 50-85%), dan La Niña membasahinya dengan selisih yang serupa, lebih besar pada Juni-Agustus
+      daripada September-November. Tepi utara kepulauan, sebagian Sumatra bagian utara dan Kalimantan bagian utara,
+      mendekati normal pada keduanya. Komposit adalah rata-rata atas 10 sampai 17 musim, dan tahun-tahun tunggal
+      berbeda darinya; apakah penyimpangan di satu tempat lebih besar daripada yang akan dihasilkan kebetulan dari
+      tahun ke tahun adalah pertanyaan untuk Bab 9.
+  - n: 15
+    en: "c7e0638de6b6"
+    id: |-
+      Alasan-alasan di balik gambar ini:
+  - n: 17
+    en: "ef2437434376"
+    id: |-
+      ## Titik periksa
+
+      Sel di bawah berhenti dengan galat jika data atau gambarnya berubah.
+  - n: 19
+    en: "b688626688c0"
+    id: |-
+      ## Pemecahan masalah
+
+      | Gejala | Penyebab | Perbaikan |
+      |---|---|---|
+      | `FileNotFoundError: roni-episodes-cpc.csv` | File ini dibuat di repositori, tidak diunduh oleh bab ini | Periksa bahwa `data/` lengkap, atau jalankan ulang `data/make_roni_episodes.py` |
+      | Peringatan tentang pembagian dengan nol | Sebuah sel yang sama sekali tidak mendapat hujan pada musim normalnya | Sel seperti itu dibiarkan kosong di peta; tidak ada di file ini, tetapi file yang lebih halus atau lebih panjang mungkin memilikinya |
+  - n: 20
+    en: "4a1dd9dbb7b5"
+    id: |-
+      ## Berikutnya
+
+      Komposit merata-ratakan beberapa musim dan tidak mengatakan apa pun tentang kebetulan. Bab 9 mengorelasikan curah
+      hujan musiman setiap sel dengan indeks ENSO dan IOD, menguji setiap sel, dan menunjukkan mengapa menandai setiap
+      sel yang "signifikan" melebih-lebihkan apa yang dapat didukung oleh data.

@@ -1,0 +1,166 @@
+# Bab 7, edisi Bahasa Indonesia. Build: python tools/i18n.py build 7
+# Review: edit the `id` text; the English of each entry is in i18n/en/ch07.yml under the same n.
+# `en` is the sha1[:12] of the English block; build stops when it no longer matches.
+chapter: 7
+source: en/07-enso-and-the-iod.ipynb
+code:
+  "    \"\"\"+1 for seasons in a warm run, -1 in a cold run, 0 otherwise: at least `run` consecutive seasons": "    \"\"\"+1 untuk musim dalam rangkaian hangat, -1 dalam rangkaian dingin, 0 selain itu: sedikitnya `run` musim"
+  "    at or beyond the threshold.\"\"\"": "    berturut-turut pada atau melewati ambang batas.\"\"\""
+  "#| fig-alt: \"The same two series, RONI and DMI for September to November 1981-2025, drawn twice on twin y axes. In the first panel the right axis runs from -1.5 to 1.5 and the two lines rise and fall together. In the second the right axis runs from -8 to 1.5, so the DMI line is squeezed into a thin band at the top and looks almost still beside the RONI. A third panel plots one index against the other as points.\"": "#| fig-alt: \"Dua deret yang sama, RONI dan DMI untuk September sampai November 1981-2025, digambar dua kali pada sumbu y kembar. Di panel pertama sumbu kanan membentang dari -1,5 sampai 1,5 dan kedua garis naik dan turun bersama. Di panel kedua sumbu kanan membentang dari -8 sampai 1,5, sehingga garis DMI terjepit dalam pita tipis di bagian atas dan tampak hampir diam di samping RONI. Panel ketiga memplot satu indeks terhadap yang lain sebagai titik-titik.\""
+  "#| fig-alt: \"Two time series panels sharing a time axis from 1981 to 2025 and a y axis from -2.5 to 2.5 C. Top: the RONI, with El Niño seasons filled red above zero and La Niña seasons filled blue below; the largest El Niño peaks are 1982-83, 1997-98 and 2015-16, and La Niña seasons are frequent, including 2020 to 2022. Bottom: the monthly DMI, which swings less, mostly between -1 and 1 C, with its highest values in 1994, 1997, 2019 and 2023.\"": "#| fig-alt: \"Dua panel deret waktu yang berbagi sumbu waktu dari 1981 sampai 2025 dan sumbu y dari -2,5 sampai 2,5 C. Atas: RONI, dengan musim El Niño diisi merah di atas nol dan musim La Niña diisi biru di bawahnya; puncak El Niño terbesar adalah 1982-83, 1997-98 dan 2015-16, dan musim La Niña sering terjadi, termasuk 2020 sampai 2022. Bawah: DMI bulanan, yang berayun lebih kecil, sebagian besar antara -1 dan 1 C, dengan nilai tertinggi pada 1994, 1997, 2019 dan 2023.\""
+  "fk.show_reasons(\"twin-axis-trap\")": "fk.show_reasons(\"twin-axis-trap\", lang=\"id\")"
+  "fk.show_reasons(\"enso-iod-indices\")": "fk.show_reasons(\"enso-iod-indices\", lang=\"id\")"
+cells:
+  - n: 0
+    en: "4a2330f7815c"
+    id: |-
+      ---
+      title: "Bab 7: ENSO dan Dipol Samudra Hindia"
+      glance:
+        build: "indeks El Niño dan Dipol Samudra Hindia untuk 1981-2025 pada dua panel yang sejajar, dengan musim El Niño dan La Niña versi NOAA diperiksa, serta grafik sumbu kembar yang digantikannya"
+        needs: "Bab 1 sampai 6; file indeks di data/, sudah ada di repositori"
+        time: "kurang dari 10 detik saat diuji (Windows 11)"
+        level: "menengah"
+        principles: "D1, D10, D20"
+      ---
+  - n: 1
+    en: "65c806901e4d"
+    id: |-
+      # Bab 7: ENSO dan Dipol Samudra Hindia
+
+      Bab 6 memetakan tahun rata-rata. Tahun-tahun berbeda dari rata-rata itu, dan dua pola suhu permukaan laut
+      biasanya menjadi tersangka pertama: El Niño-Southern Oscillation (ENSO) di Pasifik tropis dan Dipol Samudra
+      Hindia (IOD) di sebelah barat. Masing-masing diringkas oleh sebuah indeks, satu angka per bulan atau per musim.
+      Bab ini membaca kedua indeks, memeriksa bagaimana NOAA mengubah salah satunya menjadi tahun El Niño dan La Niña,
+      dan menggambar keduanya bersama, yang memunculkan pertanyaan desain yang umum: bagaimana menampilkan dua deret
+      waktu tanpa sumbu y kedua. Apakah dan di mana keduanya mengubah curah hujan Indonesia diukur di Bab 8 dan 9,
+      tidak diasumsikan di sini.
+  - n: 2
+    en: "09d7e9f5bb46"
+    id: |-
+      **Tujuan pembelajaran.** Di akhir bab ini Anda akan dapat:
+
+      - membaca file indeks ENSO dan IOD dari NOAA dan menyebutkan bagaimana setiap indeks didefinisikan;
+      - mereproduksi musim El Niño dan La Niña versi NOAA dari aturannya, dan memeriksanya terhadap tabel NOAA sendiri;
+      - menampilkan dua deret waktu pada panel yang sejajar dengan skala yang sama, dan menjelaskan mengapa tidak pada
+        sumbu y kembar.
+  - n: 3
+    en: "f48a10af931e"
+    id: |-
+      **Sebelum menjalankan** bab ini, jalankan Bab 2 sekali. File-file indeks diunduh dari NOAA pada 2026-12-22
+      dan ada di repositori; salinan yang lebih baru akan memiliki nilai-nilai yang lebih mutakhir.
+  - n: 5
+    en: "753bc1eb37ae"
+    id: |-
+      ## 1. Dua indeks, tiga file
+
+      **ENSO.** Climate Prediction Center (CPC) milik NOAA sudah lama memantau ENSO dengan Oceanic Niño Index (ONI):
+      anomali suhu permukaan laut di wilayah Niño 3.4 di Pasifik tengah (5 LU-5 LS, 120-170 BB), sebagai rata-rata
+      bergerak 3 bulan (ledger L97). Lautan tropis secara keseluruhan telah menghangat, yang ikut mengangkat Niño 3.4
+      bersama yang lainnya. Karena itu CPC kini memakai Relative Oceanic Niño Index (RONI) untuk pemantauan resmi:
+      anomali Niño 3.4 yang sama dikurangi rata-rata anomali seluruh wilayah tropis (20 LU-20 LS), diskalakan ulang ke
+      varians indeks aslinya (ledger L98). Kedua file mencantumkan satu nilai per musim 3 bulan yang saling tumpang
+      tindih, DJF, JFM, dan seterusnya.
+
+      **IOD.** Dipole Mode Index (DMI) adalah selisih anomali suhu permukaan laut antara Samudra Hindia tropis bagian
+      barat (10 LS-10 LU, 50-70 BT) dan bagian tenggara (10 LS-0, 90-110 BT), bulanan, dari HadISST, sebagaimana
+      didistribusikan oleh Physical Sciences Laboratory milik NOAA (ledger L99). Indeks ini berasal dari Saji dan
+      kawan-kawan (1999), makalah yang tidak dibaca untuk tutorial ini (ledger L100). File ini menandai nilainya sebagai
+      sementara dan tidak menyebutkan periode dasar anomalinya, sehingga bab ini memakai tanda dan besar DMI, bukan
+      ambang batas.
+  - n: 7
+    en: "c5a3a0e2db4a"
+    id: |-
+      ## 2. Dari indeks ke tahun El Niño dan La Niña
+
+      CPC menyebut sebuah musim El Niño (hangat) atau La Niña (dingin) bila indeksnya sedikitnya +0,5 C, atau paling
+      tinggi -0,5 C, selama sedikitnya lima musim tumpang tindih yang berturut-turut (ledger L98). Aturan yang ditulis
+      dengan kata-kata perlu diperiksa terhadap hasil lembaga itu sendiri. Halaman RONI milik CPC mewarnai setiap
+      musim di tabelnya menurut kelas, dan `data/make_roni_episodes.py` membaca warna-warna itu ke dalam
+      `data/roni-episodes-cpc.csv` (ledger L104). Fungsi di bawah menerapkan aturan tersebut; sel berikutnya
+      menerapkannya pada nilai-nilai yang dicetak CPC sendiri, yang memiliki satu desimal.
+  - n: 9
+    en: "5d51f52caf31"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Pada nilai-nilai yang dicetak CPC, aturan ini mereproduksi kelas CPC untuk
+      setiap satu dari 912 musim dari 1950 sampai 2025. Pada nilai dua desimal di `RONI.ascii.txt` aturan ini tidak
+      sesuai di 47 musim. Dalam setiap kasus, ada nilai antara 0,45 dan 0,5 di dalam atau di samping rangkaiannya: 0,45
+      bukan "sedikitnya 0,5", tetapi CPC mencetaknya sebagai 0,5 dan menghitungnya, dan satu musim seperti itu dapat
+      menyambung dua rangkaian pendek menjadi satu rangkaian panjang, atau melengkapi rangkaian lima musim, sehingga
+      mengubah kelas setiap musim dalam rangkaian itu (ledger L105). Ambang batas diterapkan setelah pembulatan ke satu
+      desimal. Detail itu tidak tertulis di mana pun dalam definisinya, dan detail itu mengubah tahun mana yang
+      dihitung sebagai El Niño; mulai dari sini bab ini memakai kelas-kelas CPC sendiri.
+
+      Aturan yang sama pada ONI memberi sejarah yang berbeda, karena kedua indeks itu makin menjauh satu sama lain:
+  - n: 11
+    en: "9d024dd05cbd"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Sampai dekade 2000-an kedua indeks sesuai dalam kisaran sekitar 0,2 C secara
+      rata-rata; pada dekade 2010-an ONI berada 0,22 C di atas RONI, dan pada dekade 2020-an 0,44 C (ledger L105). Itulah
+      pemanasan tropis yang dihilangkan RONI: dengan ONI, musim hangat kini akan lebih mudah melewati +0,5 C daripada
+      pada dekade 1980-an untuk pola Pasifik yang sama. Catatan panjang yang dikelaskan dengan ONI bergeser ke arah
+      El Niño, dan itulah sebabnya CPC beralih (ledger L98).
+
+      ## 3. Dua deret pada satu gambar
+
+      Pertanyaan untuk sebuah gambar adalah bagaimana kedua indeks berperilaku bersama. Jawaban yang umum adalah satu
+      plot dengan dua sumbu y, satu untuk setiap indeks. Masalahnya, rentang setiap sumbu adalah pilihan bebas, dan
+      menggeser satu rentang akan menggeser garisnya ke atas atau ke bawah serta meregangkannya, sehingga garis-garis
+      itu dapat dibuat bersilangan, berimpit, atau berpisah sesuka hati (D10). Dua panel di bawah menggambar nilai
+      musiman yang sama, September-November setiap tahun, dengan dua sumbu kanan yang dipilih secara berbeda.
+  - n: 14
+    en: "ae41c81b49aa"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Panel a dan b memuat data yang identik; hanya sumbu kanannya yang berbeda, dan
+      ceritanya berubah dari "keduanya berayun bersama, dengan besar yang serupa" menjadi "DMI nyaris tidak bergerak".
+      Korelasinya, 0,60, sama di keduanya, karena korelasi tidak bergantung pada cara garis digambar. Bila pertanyaannya
+      adalah bagaimana dua variabel berhubungan, plot yang satu terhadap yang lain (panel c): setiap tahun menjadi satu
+      titik, dan hubungannya dibaca dari posisi pada dua skala yang sama (D1). Bila pertanyaannya adalah bagaimana
+      masing-masing berkembang dalam waktu, beri masing-masing panelnya sendiri dengan sumbu waktu yang sama, seperti di
+      bawah.
+  - n: 15
+    en: "37f88770cd53"
+    id: |-
+      ## 4. Indeks-indeks pada panel yang sejajar
+
+      Kedua indeks adalah anomali suhu permukaan laut dalam derajat Celsius, sehingga keduanya dapat berbagi satu skala
+      y selain sumbu waktu, dan besarnya dapat dibandingkan langsung (D1). RONI digambar sebagai garis, diisi merah pada
+      musim El Niño versi CPC dan biru pada musim La Niña-nya. Warna bukan satu-satunya petunjuk: El Niño berada di atas
+      nol dan La Niña di bawahnya, dan keduanya diberi label dengan kata-kata, sehingga kelas-kelasnya terbaca tanpa
+      warna juga (D20). Merah dan biru adalah warna ujung dari RdBu milik ColorBrewer, skema yang ditandai aman bagi
+      buta warna (ledger L47); sel berikutnya mengukur seberapa jauh keduanya tetap terpisah dalam setiap tampilan
+      simulasi.
+  - n: 18
+    en: "6de1b6d20ce9"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Pada skala yang sama, RONI berayun hampir dua kali sejauh DMI: dari -1,9 sampai
+      +2,4 C dibanding -1,11 sampai +1,28 C selama 1981-2025. Keduanya memuncak pada beberapa tahun yang sama, di
+      antaranya 1997 dan 2023, yang sesuai dengan korelasi 0,60 pada September-November. Bab 8 menanyakan apa yang
+      dilakukan tahun El Niño dan La Niña terhadap curah hujan Indonesia, dengan memakai kelas-kelas CPC dari bab ini.
+  - n: 20
+    en: "421717568592"
+    id: |-
+      Alasan-alasan di balik kedua gambar:
+  - n: 23
+    en: "62885fd7f80a"
+    id: |-
+      ## Titik periksa
+
+      Sel di bawah berhenti dengan galat jika data atau gambar-gambarnya berubah.
+  - n: 25
+    en: "3443a8d71dca"
+    id: |-
+      ## Pemecahan masalah
+
+      | Gejala | Penyebab | Perbaikan |
+      |---|---|---|
+      | Aturan ini tidak lagi sesuai dengan CPC di setiap musim | `RONI.ascii.txt` yang lebih baru atau halaman yang disimpan merevisi nilai-nilai terbaru (CPC mencatat bahwa nilai itu dapat berubah selama dua bulan) | Simpan halaman dan file pada hari yang sama, lalu jalankan ulang `data/make_roni_episodes.py` |
+      | `ValueError` saat membaca file DMI | File yang lebih baru memiliki lebih banyak tahun daripada yang diasumsikan `nrows` | Atur `nrows` ke jumlah baris tahun di file |
+  - n: 26
+    en: "2d262054ca75"
+    id: |-
+      ## Berikutnya
+
+      Bab 8 membuat komposit curah hujan dari tahun-tahun El Niño versi CPC dan dari tahun-tahun La Niña-nya, memetakan
+      masing-masing sebagai penyimpangan dari normal, dan karena itu memerlukan skema warna divergen yang berpusat pada
+      nilai yang bermakna.

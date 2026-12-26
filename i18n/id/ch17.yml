@@ -1,0 +1,239 @@
+# Bab 17, edisi Bahasa Indonesia. Build: python tools/i18n.py build 17
+# Review: edit the `id` text; the English of each entry is in i18n/en/ch17.yml under the same n.
+# `en` is the sha1[:12] of the English block; build stops when it no longer matches.
+chapter: 17
+source: en/17-how-much-rain-brings-a-slope-down.ipynb
+code:
+  "w = ds.window.values                      # mm per half-hour, (step, report); the last 48 steps are the landslide day": "w = ds.window.values                      # mm per setengah jam, (langkah, laporan); 48 langkah terakhir adalah hari longsor"
+  "FLOOR = 0.1                                  # mm per half-hour": "FLOOR = 0.1                                  # mm per setengah jam"
+  "    gaps = (np.diff(idx) - 1) * 0.5           # hours of dry between two wet half-hours": "    gaps = (np.diff(idx) - 1) * 0.5           # jam kering di antara dua setengah-jam basah"
+  "    gap = int(gap_h * 2)                     # in half-hours": "    gap = int(gap_h * 2)                     # dalam setengah jam"
+  "    gamma, la = np.polyfit(ld, le, 1)                         # step 1": "    gamma, la = np.polyfit(ld, le, 1)                         # langkah 1"
+  "    res = le - (la + gamma * ld)                               # step 2": "    res = le - (la + gamma * ld)                               # langkah 2"
+  "    dens = gaussian_kde(res, bw_method=\"silverman\")(grid)      # step 3": "    dens = gaussian_kde(res, bw_method=\"silverman\")(grid)      # langkah 3"
+  "    delta = b + abs(c) * norm.ppf(p)                           # step 4": "    delta = b + abs(c) * norm.ppf(p)                           # langkah 4"
+  "CAINE = (14.82, 0.61, 1 / 6, 240)          # alpha, gamma, valid D range in hours (10 minutes to 10 days)": "CAINE = (14.82, 0.61, 1 / 6, 240)          # alpha, gamma, rentang D yang berlaku dalam jam (10 menit sampai 10 hari)"
+  ? "#| fig-alt: \"Three panels. a: event rainfall in millimetres against event duration in hours, both on logarithmic axes from 0.5 to 1000; 149 open circles spread along a band from about 1 mm at 1 hour to several hundred mm at 100 to 275 hours; a solid blue line labelled T5 runs below almost all circles from 0.55 mm at 1 hour to about 73 mm at 275 hours; a dashed grey line labelled Caine (1980) runs far above, from 15 mm at 1 hour to about 420 mm at 240 hours, with nearly all circles under it; a dotted black line labelled Guzzetti et al. (2008) runs between them, from 2.2 mm at 1 hour to about 106 mm at 1000 hours, crossing the lower part of the cloud. b: a histogram of the residuals from the median line in log10 units, from about minus 0.85 to 0.85, drawn as a grey outline, with a black kernel density curve and a dashed dark blue Gaussian almost on top of it; a vertical line labelled 5% marks the Gaussian's 5% point near minus 0.57. c: the 5% threshold on the same logarithmic axes as panel a for four dry gaps, 3, 6, 12 and 24 hours, light to dark blue, each labelled at its end; the lines cross near 5 hours; the 3 hour line is steepest and shortest, ending near 55 hours, and the 24 hour line extends to about 700 hours.\""
+  : "#| fig-alt: \"Tiga panel. a: curah hujan kejadian dalam milimeter terhadap durasi kejadian dalam jam, keduanya pada sumbu logaritmik dari 0,5 sampai 1.000; 149 lingkaran terbuka tersebar sepanjang pita dari sekitar 1 mm pada 1 jam sampai beberapa ratus mm pada 100 sampai 275 jam; garis biru utuh berlabel T5 membentang di bawah hampir semua lingkaran dari 0,55 mm pada 1 jam sampai sekitar 73 mm pada 275 jam; garis abu-abu putus-putus berlabel Caine (1980) berada jauh di atas, dari 15 mm pada 1 jam sampai sekitar 420 mm pada 240 jam, dengan hampir semua lingkaran di bawahnya; garis hitam bertitik berlabel Guzzetti et al. (2008) membentang di antaranya, dari 2,2 mm pada 1 jam sampai sekitar 106 mm pada 1.000 jam, memotong bagian bawah awan titik. b: histogram residu dari garis median dalam satuan log10, dari sekitar minus 0,85 sampai 0,85, digambar sebagai garis tepi abu-abu, dengan kurva densitas kernel hitam dan kurva Gauss biru tua putus-putus yang hampir berimpit dengannya; garis tegak berlabel 5% menandai titik 5% kurva Gauss di sekitar minus 0,57. c: ambang 5% pada sumbu logaritmik yang sama dengan panel a untuk empat jeda kering, 3, 6, 12, dan 24 jam, dari biru muda ke biru tua, masing-masing berlabel di ujungnya; garis-garis itu bersilangan di sekitar 5 jam; garis 3 jam paling curam dan paling pendek, berakhir di sekitar 55 jam, dan garis 24 jam memanjang sampai sekitar 700 jam.\""
+  "fk.show_reasons(\"java-landslide-threshold\")": "fk.show_reasons(\"java-landslide-threshold\", lang=\"id\")"
+cells:
+  - n: 0
+    en: "4c2f2261ed3c"
+    id: |-
+      ---
+      title: "Bab 17: Berapa banyak hujan yang meruntuhkan lereng"
+      glance:
+        build: "ambang hujan untuk longsor di Jawa: curah hujan kejadian terhadap durasi kejadian untuk longsor dalam katalog NASA, dengan hujan IMERG setengah-jaman, ambang frekuentis 5%, dua ambang terbitan sebagai pembanding, sebaran asal ambang itu, dan bagaimana ambang bergeser bila kejadian hujan didefinisikan secara lain"
+        needs: "Bab 1 sampai 16; data/landslide-imerg-java-2007-2018.nc, sudah ada di repositori"
+        time: "kurang dari 30 detik saat diuji (Windows 11)"
+        level: "menengah"
+        principles: "D8, D11, D15, D26"
+      ---
+  - n: 1
+    en: "34bbba7090ac"
+    id: |-
+      # Bab 17: Berapa banyak hujan yang meruntuhkan lereng
+
+      Sebagian besar longsor di Jawa terjadi sesudah hujan. Ambang hujan mengubah pengamatan itu menjadi aturan: hujan
+      paling sedikit, untuk durasi tertentu, yang pernah diikuti longsor. Caine (1980) menggambar ambang pertama yang
+      banyak dipakai, satu kurva di bawah 73 kejadian hujan dengan longsor dangkal dan aliran debris, sebagai intensitas
+      hujan terhadap durasi pada sumbu logaritmik (ledger L126). Brunetti dan rekan (2010) membuat penggambaran itu dapat
+      diulang: pasang garis pada kejadian pemicu di ruang log-log, lihat seberapa jauh kejadian tersebar di bawahnya, dan
+      geser garis ke bawah sampai bagian tertentu dari kejadian, 5%, berada di bawahnya (ledger L121).
+
+      Bab ini membangun ambang itu untuk Jawa dari dua set data terbuka: laporan longsor dalam Global Landslide Catalog
+      milik NASA dan hujan setengah-jaman IMERG. Sepanjang jalan bab ini menunjukkan bahwa ambang bergantung pada cara
+      rekaman hujan dipotong menjadi kejadian, sama besarnya dengan bergantung pada longsornya.
+  - n: 2
+    en: "0ad8b5ee0cee"
+    id: |-
+      **Tujuan pembelajaran.** Di akhir bab ini Anda akan dapat:
+
+      - memotong rekaman hujan setengah-jaman menjadi kejadian hujan, dan menemukan kejadian yang mendahului longsor;
+      - memasang ambang frekuentis 5%, E = α D^γ, dan menjelaskan apa yang dilakukan setiap langkah metodenya;
+      - memplot curah hujan kejadian terhadap durasi pada sumbu logaritmik, dengan data, ambang, dan kurva terbitan;
+      - menunjukkan bagaimana satu pilihan dalam metode, jeda kering yang memisahkan kejadian, menggeser ambang.
+  - n: 3
+    en: "7de9c33dc801"
+    id: |-
+      **Sebelum menjalankan** bab ini, jalankan Bab 2 sekali. Satu file diperlukan, di `data/`:
+
+      - `landslide-imerg-java-2007-2018.nc`, dibuat oleh `data/make_landslide_imerg.py`. File ini memuat, untuk setiap
+        laporan longsor di Jawa dalam katalog NASA dari 2007 sampai 2018 (ledger L120), hujan IMERG Final V07 dari sel
+        0,1 derajat terdekat, setengah jam demi setengah jam, untuk 31 hari lokal yang berakhir pada hari longsor
+        (ledger L129). Jawa memakai Waktu Indonesia Barat, UTC+7 (ledger L130), sehingga satu hari lokal berlangsung dari
+        pukul 17.00 sampai 17.00 UTC.
+
+      Dua keterbatasan menyertai data ini. Katalog disusun terutama dari berita daring berbahasa Inggris, dengan laporan
+      yang kurang di tempat lain, dan titik-titiknya menyertakan radius ketelitian lokasi karena berita biasanya menyebut
+      tempat kerusakan atau kota terdekat (ledger L128). IMERG adalah estimasi satelit pada grid sekitar 10 km
+      (ledger L129), lebih kasar daripada sebuah lereng, dan merata-ratakan hujan atas wilayah yang lebih luas mengubah
+      hujan pemicu yang diperkirakan darinya (ledger L125).
+  - n: 5
+    en: "93b5e263fa5b"
+    id: |-
+      **Lihat dulu sebelum lanjut.** 221 laporan. Sebagian besar memberi ketelitian lokasi 10 km atau lebih baik, dan
+      47 memberi 25 km atau lebih buruk (31 pada 25 km, 11 pada 50 km, 2 pada 100 km, dan 3 tidak diketahui). Katalog
+      menyebut hujan sebagai pemicu untuk hampir semuanya ("downpour", "rain", "continuous_rain"). Laporan terpusat pada
+      bulan-bulan basah dari November sampai April: 171 dari 221 jatuh pada enam bulan itu.
+
+      Laporan yang posisinya tidak pasti sejauh 25 km atau lebih dapat terletak dua sel IMERG atau lebih dari sel yang
+      dibaca di sini. Bab ini mempertahankan laporan dengan ketelitian 10 km atau lebih baik, kira-kira seukuran satu sel IMERG.
+
+      ## 1. Dari hujan ke kejadian
+
+      Ambang digambar untuk kejadian hujan, bukan untuk hari. Satu kejadian adalah satu periode hujan, atau beberapa
+      periode yang berdekatan, yang dipisahkan dari hujan sebelum dan sesudahnya oleh periode kering (ledger L131). Berapa
+      lama periode kering itu harus berlangsung adalah pilihan: Melillo dan rekan menyatakan panjangnya dapat berbeda
+      menurut iklim dan musim, dan memakai 48 jam pada musim hangat dan 96 jam pada musim dingin untuk sebuah penakar di
+      Sisilia (ledger L131); untuk DAS Progo di Jawa, Satyaningsih dan rekan memakai 24 jam (ledger L124). Sel di bawah
+      mengukur seberapa panjang periode kering dalam rekaman ini. Setengah jam dihitung basah bila hujannya paling sedikit
+      0,1 mm, laju yang sama dengan batas derau 0,2 mm per jam dari Melillo dan rekan.
+  - n: 7
+    en: "b6ada90301fd"
+    id: |-
+      Pada bulan sebelum longsor-longsor ini seperempat dari setengah-jam bernilai basah, dan median periode kering
+      adalah 3 jam. Hanya sekitar satu dari dua puluh periode kering yang berlangsung 24 jam, dan kurang dari satu dari
+      lima puluh yang berlangsung 48 jam. Jeda kering 48 atau 96 jam karena itu akan menggabungkan hujan berminggu-minggu
+      menjadi satu kejadian, dan bahkan 24 jam menggabungkan beberapa hari. Bab ini memilih 12 jam sebagai pilihan utama
+      dan menunjukkan pilihan lain di sampingnya pada bagian 3.
+
+      Fungsi di bawah menemukan kejadian yang mendahului setiap longsor. Fungsi ini berjalan mundur dari setengah-jam basah
+      terakhir pada hari longsor dan berhenti pada periode kering pertama yang paling sedikit sepanjang jedanya. E adalah
+      hujan kejadian dalam mm, D durasinya dalam jam. Tiga kasus keluar dari perhitungan ambang: tidak ada setengah-jam
+      basah pada hari longsor, kejadian yang mungkin sudah dimulai sebelum 31 hari yang tersedia, dan kejadian dengan
+      kurang dari 1 mm, jumlah terkecil yang dipertahankan Melillo dan rekan (ledger L131).
+  - n: 9
+    en: "de35b08d8e83"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Dari 174 laporan, 12 tidak mendapat hujan sama sekali di sel IMERG-nya pada hari
+      longsor, dan 13 lagi mendapat kurang dari 1 mm. Tersisa 149 kejadian pemicu, berdurasi 1 sampai 274,5 jam, dengan
+      median sekitar 30 jam dan 38 mm.
+
+      Longsor tanpa hujan pada harinya belum tentu kesalahan. Lereng mungkin runtuh sesudah hujan sebelumnya, badai mungkin
+      melewatkan sel itu, satelit mungkin melewatkan badainya, atau laporan mungkin menyebut hari yang salah. Data di sini
+      tidak dapat membedakannya. Data ini memang menunjukkan bahwa sekitar satu dari tujuh longsor, sebagaimana tercatat,
+      tidak dapat diberi kejadian pemicu paling sedikit 1 mm dari rekaman hujan ini.
+
+      Kejadian dipotong pada akhir hari longsor, karena katalog memberi tanggal. Hujan yang turun kemudian pada hari itu,
+      sesudah lereng runtuh, ikut terhitung, sehingga E terlalu besar untuk sebagian kejadian. Apakah hal itu penting
+      bergantung pada seberapa sering longsor terjadi di awal hari, yang tidak disebutkan oleh data ini.
+
+      ## 2. Ambang frekuentis
+
+      Metode Brunetti dan rekan (ledger L121), yang ditulis untuk curah hujan kejadian E terhadap durasi D seperti yang
+      dilakukan Peruccacci dan rekan (ledger L132), terdiri atas empat langkah:
+
+      1. pasang log₁₀ E = log₁₀ α₅₀ + γ log₁₀ D dengan kuadrat terkecil;
+      2. ambil residunya, jarak setiap kejadian di atas atau di bawah garis itu;
+      3. perkirakan densitasnya dengan kernel, dan pasang kurva Gauss pada densitas itu;
+      4. geser garis ke bawah sampai titik 5% dari kurva Gauss itu: T5, E = α₅ D^γ, kemiringan yang sama dengan intersep
+         yang lebih rendah.
+
+      Memasang E atau intensitas I = E/D memberi residu yang sama, karena log I = log E − log D, sehingga T5 adalah ambang
+      yang sama dalam kedua bentuk (ledger L132). Lebar pita kernel di sini adalah aturan Silverman sebagaimana dihitung
+      SciPy; makalah metodenya tidak menetapkannya dalam teks yang diringkas di ledger.
+  - n: 11
+    en: "5a2828b57290"
+    id: |-
+      Kurva Gauss yang dipasang memiliki rata-rata dekat nol, sebagaimana mestinya untuk residu kuadrat terkecil.
+      Kurang dari 5% kejadian berada di bawah T5: kurva Gauss itu menjangkau lebih jauh ke bawah daripada residu
+      terendah, sehingga titik 5%-nya lebih rendah daripada persentil ke-5 dari kejadian itu sendiri. Angka 5% adalah
+      sifat kurva yang dipasang, bukan hitungan kejadian.
+
+      Bootstrap menarik ulang 149 kejadian dengan pengembalian dan memasang lagi, seperti yang dilakukan Peruccacci dan
+      rekan dengan 5.000 penarikan ulang (ledger L132); 1.000 membuat bab ini tetap cepat. Sebaran α₅ dan γ di antara
+      penarikan ulang adalah ketidakpastian yang berasal dari memiliki 149 kejadian dan tidak lebih. Ketidakpastian ini
+      tidak mencakup pilihan-pilihan pada bagian 1.
+
+      Sel di bawah membandingkan T5 dengan dua kurva terbitan. Kurva Caine diberikan sebagai intensitas,
+      I = 14,82 D^−0,39, dan juga sebagai kedalaman, E = 14,82 D^0,61 (ledger L126). Batas minimum global Guzzetti dan
+      rekan, I = 2,20 D^−0,44 (ledger L127), menjadi E = 2,20 D^0,56 bila dikalikan dengan D.
+  - n: 13
+    en: "f6c54a8bd635"
+    id: |-
+      Hampir semua kejadian di Jawa berada di bawah kurva Caine, dan sekitar satu dari tujuh berada di bawah batas
+      minimum global Guzzetti dan rekan. Pada 24 jam T5 meminta sekitar 9 mm, kurva Guzzetti 13 mm, dan kurva Caine
+      103 mm.
+
+      Ada tiga penjelasan yang mungkin, dan data ini tidak dapat memisahkannya. Hujan pada sel satelit 10 km lebih rendah
+      daripada hujan di lereng terbasah di dalamnya, dan hujan yang lebih kasar memberi ambang yang lebih rendah
+      (ledger L122, L125). Katalog mungkin memuat sebagian longsor dengan tempat atau hari yang salah, sehingga hujannya
+      terlalu kecil. Dan lereng-lereng Jawa mungkin memang runtuh dengan hujan yang lebih sedikit daripada lereng di balik
+      73 kejadian Caine. Ambang yang dibangun dengan cara ini menggambarkan kedua set data itu bersama-sama, bukan lerengnya
+      saja.
+
+      ## 3. Jeda kering menggeser ambang
+
+      Bagian 1 memilih jeda 12 jam. Sel di bawah mengulang seluruh metode dengan 3, 6, dan 24 jam.
+  - n: 15
+    en: "e19fc1791ace"
+    id: |-
+      Jeda yang lebih pendek memotong hujan menjadi kejadian yang lebih pendek, sehingga longsor yang sama mendapat
+      durasi yang lebih pendek dan total yang lebih kecil. Kemiringan T5 turun dari sekitar 1,3 pada jeda 3 jam ke sekitar
+      0,9 pada 12 dan 24 jam, dan pada 24 jam median kejadian berlangsung lebih dari seminggu. Di bagian durasi yang
+      diliputi bersama, garis-garis itu berbeda sekitar dua kali lipat, lebih besar daripada sebaran bootstrap α₅. Pada
+      rekaman sebasah ini, pilihan jeda adalah salah satu ketidakpastian terbesar dalam ambang, dan harus dilaporkan
+      bersamanya.
+
+      ## 4. Gambar
+
+      **Tampilkan kejadiannya, bukan hanya garisnya.** Panel a menggambar ke-149 kejadian sebagai lingkaran terbuka (D8).
+      Ambang adalah garis di bawah awan titik, dan pembaca perlu melihat seberapa jarang awan itu di ujung pendek dan
+      ujung panjang, tempat garis bertumpu pada sedikit kejadian.
+
+      **Sumbu logaritmik.** Hujan kejadian dan durasi sama-sama membentang lebih dari dua orde besaran, dan ambang adalah
+      hukum pangkat, yang lurus pada sumbu log-log. Setiap sumbu diberi label dengan variabel dan satuannya, bukan
+      logaritmanya (D11). Tanda skalanya 1, 10, 100, dan 1.000: langkah yang sama di halaman adalah rasio yang sama.
+
+      **Tiga kurva, dibedakan dengan tiga cara.** T5 adalah garis utuh biru tua, kurva Caine putus-putus abu-abu, kurva
+      Guzzetti dan rekan bertitik hitam, dan masing-masing diberi label di ujungnya (D20). Ambang adalah jumlah hujan,
+      jadi ia mempertahankan biru yang dimiliki hujan di Bab 15 dan 18; kurva terbitan berwarna abu-abu dan hitam, bukan
+      jingga, karena jingga menandai longsor di Bab 18 (D25). Masing-masing digambar hanya
+      pada rentang durasi tempat kurva itu dipasang.
+
+      **Sebaran di balik garis.** Panel b menunjukkan residu sebagai histogram bergaris tepi abu-abu dengan bin
+      Freedman-Diaconis (D26), densitas kernelnya, dan kurva Gauss yang dipasang, serta menandai titik 5% asal T5.
+
+      **Kepekaan sebagai warna berurutan.** Di panel c keempat jeda adalah besaran berurutan, sehingga garisnya bergerak
+      dari biru muda ke biru tua (D15), semuanya dengan kontras paling sedikit 3:1 terhadap putih (D42) dan cukup berjauhan
+      untuk dibedakan oleh pembaca dengan defisiensi penglihatan warna (D20), dan masing-masing memuat labelnya. Garis
+      12 jam memakai biru tua yang sama dengan T5 di panel a.
+  - n: 17
+    en: "89fc58e16b8b"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Di panel a lingkaran-lingkaran tersebar lebih dari sepuluh kali lipat dalam hujan
+      pada satu durasi yang sama: lereng dapat runtuh sesudah hujan singkat yang lebat atau sesudah berhari-hari hujan
+      sedang. T5 membentang di bawah hampir semuanya, kurva Guzzetti dan rekan memotong bagian bawah awan titik, dan kurva
+      Caine berada di atas hampir semuanya. Panel b menunjukkan densitas kernel dan kurva Gauss yang dipasang berdekatan,
+      dengan hanya sedikit kejadian di kiri garis 5%. Panel c menunjukkan longsor yang sama memberi empat ambang, yang
+      bersilangan di sekitar 5 jam dan berpisah pada durasi yang lebih panjang.
+  - n: 18
+    en: "c7e0638de6b6"
+    id: |-
+      Alasan-alasan di balik gambar ini:
+  - n: 20
+    en: "ef2437434376"
+    id: |-
+      ## Titik periksa
+
+      Sel di bawah berhenti dengan galat jika data atau gambarnya berubah.
+  - n: 22
+    en: "4c4089461631"
+    id: |-
+      ## Pemecahan masalah
+
+      | Gejala | Penyebab | Perbaikan |
+      |---|---|---|
+      | Kejadian berlangsung berminggu-minggu dan E tumbuh seiring D | Jeda kering terlalu panjang untuk rekaman ini | Ukur dulu periode keringnya, seperti pada bagian 1, dan pilih jeda dari situ |
+      | Banyak kejadian satu setengah-jam dengan 0,1 sampai 0,5 mm | Jejak hujan pada hari longsor dianggap sebagai pemicu | Pertahankan batas minimum 1 mm, dan laporkan berapa longsor yang tersisihkan olehnya |
+      | Ambang sedikit berubah setiap kali dijalankan | Bootstrap menarik sampel baru | Tetapkan seed pembangkit acaknya, seperti di atas |
+      | `curve_fit` gagal konvergen | Kurva Gauss dimulai jauh dari densitasnya | Mulai dari simpangan baku residu itu sendiri, seperti pada `p0` di atas |
+  - n: 23
+    en: "bc2bfedb7ebf"
+    id: |-
+      ## Berikutnya
+
+      Ambang hanya memakai hujan yang mendahului longsor. Ambang tidak mengatakan apa pun tentang seberapa sering hujan yang
+      sama turun tanpa longsor sama sekali. Bab berikutnya menempatkan hari-hari longsor di antara semua hari lain di
+      tempat-tempat yang sama.

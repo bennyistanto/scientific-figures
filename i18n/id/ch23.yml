@@ -1,0 +1,167 @@
+# Bab 23, edisi Bahasa Indonesia. Build: python tools/i18n.py build 23
+# Review: edit the `id` text; the English of each entry is in i18n/en/ch23.yml under the same n.
+# `en` is the sha1[:12] of the English block; build stops when it no longer matches.
+chapter: 23
+source: en/23-one-set-several-journals.ipynb
+code:
+  "    \"\"\"The figure of Chapter 18, for a journal. line_pt: the thinnest line drawn.\"\"\"": "    \"\"\"Gambar Bab 18, untuk sebuah jurnal. line_pt: garis paling tipis yang digambar.\"\"\""
+  "#| fig-alt: \"The figure of Chapter 18 redrawn for Nature Communications, with every line at least 1 pt. Two panels. a: bars of reported landslides per thousand cell-days for six classes of the day's rain, less than 1, 1-5, 5-10, 10-20, 20-50 and 50 mm or more: about 0.08, 0.2, 0.32, 0.47, 0.92 and 2.2, rising steadily, with the number of landslide cell-days over each bar, 18, 20, 21, 33, 52 and 18. b: the rain of the day from 0 to 150 mm against the rain of the 7 days before from 0 to 500 mm; the background is a grid of boxes shaded from very light to dark grey by the number of cell-days, darkest near the origin; 162 orange dots with thick dark edges mark the landslide cell-days, spread widely; each dot shows less orange than in Chapter 18, and in the crowded corner near the origin neighbouring dots touch.\"": "#| fig-alt: \"Gambar Bab 18 yang digambar ulang untuk Nature Communications, dengan setiap garis sedikitnya 1 pt. Dua panel. a: batang longsor yang dilaporkan per seribu sel-hari untuk enam kelas hujan harian, kurang dari 1, 1-5, 5-10, 10-20, 20-50, dan 50 mm atau lebih: sekitar 0,08, 0,2, 0,32, 0,47, 0,92, dan 2,2, naik terus, dengan jumlah sel-hari longsor di atas setiap batang, 18, 20, 21, 33, 52, dan 18. b: hujan harian dari 0 sampai 150 mm terhadap hujan 7 hari sebelumnya dari 0 sampai 500 mm; latarnya kisi kotak yang diarsir dari abu-abu sangat muda sampai abu-abu tua menurut jumlah sel-hari, paling gelap di dekat titik asal; 162 titik jingga bertepi gelap tebal menandai sel-hari longsor, tersebar luas; setiap titik menampakkan lebih sedikit jingga daripada di Bab 18, dan di sudut padat dekat titik asal titik-titik yang bertetangga bersentuhan.\""
+  "fk.show_reasons(\"landslide-days-ncomms\")": "fk.show_reasons(\"landslide-days-ncomms\", lang=\"id\")"
+cells:
+  - n: 0
+    en: "a3e4aa6a782d"
+    id: |-
+      ---
+      title: "Bab 23: Satu rangkaian, beberapa jurnal"
+      glance:
+        build: "gambar-gambar satu makalah diperiksa terhadap lima jurnal, apa yang akan terjadi bila file diskalakan, dan satu gambar digambar ulang untuk Nature, Nature Communications, dan Copernicus"
+        needs: "Bab 1 sampai 22 dijalankan lebih dulu (figures/out berisi gambar-gambar yang tersimpan); data/landslide-imerg-java-2007-2018.nc, sudah ada di repositori"
+        time: "kurang dari satu menit saat diuji (Windows 11)"
+        level: "menengah"
+        principles: "D32, D33, D35, D41"
+      ---
+  - n: 1
+    en: "c05039d2f1df"
+    id: |-
+      # Bab 23: Satu rangkaian, beberapa jurnal
+
+      Setiap gambar dalam tutorial ini dibuat menurut satu profil baku: lebar 80 atau 180 mm, teks 7 pt, garis 0,5 pt atau
+      lebih, panel diberi label a, b, c. Bab 1 memilih nilai-nilai itu agar satu gambar cocok untuk sebagian besar jurnal
+      sasaran (D32). Sebagian besar belum berarti semua. Sebuah makalah ditolak satu jurnal lalu dikirim ke jurnal
+      berikutnya, atau jurnalnya baru dipilih belakangan, dan gambar-gambarnya harus mengikuti.
+
+      Bab ini mempertahankan rangkaian dari Bab 22, tujuh gambar sebuah makalah tentang hujan, sungai, dan longsor di Jawa,
+      dan mengganti jurnalnya. Bab ini memeriksa rangkaian itu terhadap lima jurnal, mengukur apa yang akan terjadi bila
+      file-filenya diskalakan, dan menggambar ulang satu gambar untuk tiga di antaranya.
+  - n: 2
+    en: "a553bc7409ee"
+    id: |-
+      **Tujuan pembelajaran.** Di akhir bab ini Anda akan dapat:
+
+      - memeriksa sebuah rangkaian gambar terhadap jurnal lain daripada jurnal yang menjadi tujuan pembuatannya;
+      - menyebutkan perbedaan mana yang dapat diserap dengan menskalakan gambar dan mana yang tidak;
+      - menggambar ulang sebuah gambar untuk suatu jurnal dari kodenya, dengan lebar, ketebalan garis, dan label panel
+        jurnal itu;
+      - menambahkan uji yang tidak dimiliki pemeriksaan gambar.
+  - n: 3
+    en: "682cea46b54d"
+    id: |-
+      **Sebelum menjalankan** bab ini, jalankan Bab 4 sampai 22, agar `figures/out` berisi gambar-gambar yang tersimpan.
+      Bagian 4 menggambar ulang gambar Bab 18 dari `data/landslide-imerg-java-2007-2018.nc`, yang sudah ada di
+      repositori.
+  - n: 5
+    en: "46d264084e98"
+    id: |-
+      ## 1. Lima jurnal
+
+      Jurnal-jurnal ini adalah jurnal dari Bab 1, dibaca dari halaman penulis masing-masing ke dalam `figures/journals.yml`.
+      Setiap nilai mencantumkan baris ledger-nya; sel kosong berarti jurnal itu tidak menyatakannya.
+  - n: 7
+    en: "7340809d509d"
+    id: |-
+      Tiga perbedaan penting bagi gambar profil baku. Nature dan Elsevier menyebut lebar lain, 183 dan 190 mm untuk dua kolom,
+      89 dan 90 mm untuk satu kolom. Nature Communications meminta setiap garis sedikitnya 1 pt, dua kali batas minimum baku. Copernicus memberi label panel (a), (b).
+
+      ## 2. Rangkaian, diperiksa terhadap setiap jurnal
+
+      `fk.check.run` menerima argumen `journal` yang menggantikan jurnal yang disebut di file alasan gambar. Pemeriksaan
+      itu tidak menguji gaya label panel, sehingga gambar berlabel a lulus untuk jurnal yang meminta (a). Modul rangkaian
+      menambahkan uji itu, `F.panel_label_test`, dan `F.run_journal` menjalankan keduanya untuk setiap gambar dalam
+      sebuah rangkaian.
+  - n: 9
+    en: "c7b50abd7ee5"
+    id: |-
+      Hanya AGU-Wiley yang menerima rangkaian ini apa adanya. Nature dan Elsevier menolak setiap gambar karena lebarnya.
+      Nature Communications menolak setiap gambar karena ketebalan garisnya. Copernicus menolak enam dari tujuh karena
+      gaya labelnya; yang ketujuh, ridgeline dari Bab 13, hanya punya satu panel dan tidak berlabel. Tanpa uji label,
+      pemeriksaan itu sendiri akan meluluskan seluruh rangkaian untuk Copernicus: sebuah pemeriksaan hanya menemukan apa
+      yang diukurnya.
+
+      ## 3. Skalakan filenya, atau gambar ulang?
+
+      Jawaban tercepat untuk soal lebar adalah menskalakan PDF yang tersimpan. Penskalaan mengalikan setiap panjang dengan
+      faktor yang sama: gambarnya, teksnya, garisnya, dan label panelnya. `F.scaled` menghitung hasilnya dari audit setiap
+      gambar, untuk lebar jurnal pada kolom yang sama, dan menguji ukuran-ukuran yang ditetapkan jurnal.
+  - n: 11
+    en: "1809a153677c"
+    id: |-
+      Untuk Elsevier, penskalaan tidak merugikan: faktornya 1,056 untuk dua kolom dan 1,125 untuk satu kolom, teks
+      membesar menjadi 7,39 atau 7,88 pt, dan tidak ada yang ditetapkan Elsevier yang terlampaui. Untuk Nature tidak
+      demikian. Tujuh poin adalah ukuran teks terbesar Nature, dan teks profil baku tepat berada di sana, sehingga setiap
+      pembesaran melampauinya: 7,12 pt untuk dua kolom, 7,79 pt untuk satu kolom, dan label panel 8 pt menjadi 8,13 pt.
+
+      Dua kasus lagi yang tidak dapat dilayani penskalaan:
+  - n: 13
+    en: "fcc492952c38"
+    id: |-
+      Gambar dua kolom yang dijejalkan ke satu kolom akan mencetak teksnya pada 3,5 pt, di bawah batas minimum setiap
+      jurnal dalam tabel yang menyatakannya. Jadi aturan yang diikuti tutorial ini adalah aturan Bab 2, diterapkan sekali
+      lagi: rancang pada ukuran akhir (D32). Bila ukurannya berubah, gambar digambar ulang dari kodenya.
+
+      ## 4. Gambar ulang untuk jurnal
+
+      Gambar Bab 18 digambar ulang di bawah dari datanya. Kodenya adalah kode bab itu, dimasukkan ke dalam sebuah fungsi
+      yang menerima jurnal dan ketebalan garis. Tiga hal berubah mengikuti jurnal:
+
+      - lebarnya: `fk.new_figure("double", journal=...)` membacanya dari `journals.yml` (bila sebuah jurnal tidak
+        menyebutnya, 180 mm baku dipertahankan), dan constrained layout menata panel-panelnya lagi;
+      - ketebalan garisnya: satu `rc_context` menetapkan setiap sumbu, tanda skala, garis tepi, dan tepi penanda sedikitnya
+        pada batas minimum jurnal;
+      - label panelnya: `fk.panel_labels(..., journal=...)` menulis a atau (a), pada ukuran yang diminta jurnal.
+  - n: 15
+    en: "e8c1a3687854"
+    id: |-
+      Ketiga versi, masing-masing diperiksa terhadap jurnalnya sendiri, dengan uji label ditambahkan:
+  - n: 17
+    en: "772b0fce144a"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Gambar di atas adalah versi Nature Communications, dengan setiap garis 1 pt atau
+      lebih. Batang dan batang warnanya tampak hampir sama dengan di Bab 18. Titik-titiknya paling berubah: tepi hitam 1 pt
+      pada titik 3 pt menyisakan lebih sedikit jingga, sehingga setiap titik terbaca lebih gelap, dan di sudut padat dekat
+      titik asal titik-titik yang bertetangga bersentuhan. Aturan sebuah jurnal dapat mengurangi keterbacaan, dan gambarnya
+      harus dilihat lagi setelah aturan itu dipenuhi. Di sini titik yang lebih besar atau warna tepi yang lebih terang
+      akan menjadi percobaan berikutnya; aturan itu menetapkan ketebalan garis, bukan ukuran titik.
+
+      Setiap versi adalah gambar Bab 18 dengan satu keputusan yang diubah, sehingga masing-masing punya file alasannya
+      sendiri yang menyatakan hal itu dan menyebut file yang diskalakan sebagai alternatif yang ditolak:
+  - n: 19
+    en: "f755cb9cb64f"
+    id: |-
+      ## 5. Apa yang perlu disimpan di dalam kode
+
+      Gambar yang akan digambar ulang untuk jurnal lain memerlukan tiga hal dari kodenya:
+
+      - **ukuran dalam milimeter dan poin, dibaca dari jurnal.** `new_figure` menerima jurnalnya; teks berukuran 7 pt
+        dalam gaya baku, yang tidak ditolak jurnal mana pun dalam tabel;
+      - **tata letak yang menghitung ulang dirinya sendiri.** Constrained layout menyesuaikan panel dengan lebar yang baru.
+        Gambar yang ditata secara manual pada grid milimeter, seperti penampang di Bab 21 dan inventaris di Bab 22, menyimpan posisinya sebagai angka, dan angka-angka itu harus dihitung ulang untuk lebar yang baru;
+      - **jurnal sebagai argumen.** Fungsi di atas menerimanya sekali dan meneruskannya ke setiap panggilan yang
+        bergantung padanya.
+
+      File alasannya kemudian hanya berubah di tempat keputusannya berubah, seperti pada ketiga versi di sini.
+  - n: 20
+    en: "4c152be68f28"
+    id: |-
+      ## Titik periksa
+
+      Sel di bawah berhenti dengan galat bila gambar yang tersimpan, spesifikasi jurnal, atau gambar yang digambar ulang
+      berubah.
+  - n: 22
+    en: "d6ed4247827f"
+    id: |-
+      ## Pemecahan masalah
+
+      | Gejala | Penyebab | Perbaikan |
+      |---|---|---|
+      | `ValueError: ... states no 'single' width` | Jurnal tidak menyebut lebar untuk kolom itu (Copernicus, Nature Communications) | Berikan lebarnya dalam mm, atau pertahankan lebar baku bila jurnal mengizinkannya |
+      | Gambar yang digambar ulang masih punya garis 0,5 pt | Sebuah artist menetapkan ketebalannya sendiri, misalnya `mew=0.5` pada penanda | Teruskan ketebalan garis ke setiap panggilan yang menetapkannya, seperti `line_pt` di sini |
+      | Label panel a padahal jurnal meminta (a) | `panel_labels` dipanggil tanpa jurnal | `fk.panel_labels(axes, journal="copernicus")` |
+      | Pemeriksaan lulus tetapi editor mengembalikan gambarnya | Pemeriksaan menguji apa yang diukurnya, bukan setiap aturan jurnal | Baca lagi halaman penulisnya (baris ledger) dan tambahkan uji, seperti uji label di sini |
+  - n: 23
+    en: "93a69b5c8872"
+    id: |-
+      ## Berikutnya
+
+      Bab 24 menutup tutorial ini. Bab itu menaruh pemeriksaan gambar-gambar sebuah makalah di satu tempat: setiap gambar
+      terhadap jurnalnya, rangkaian terhadap dirinya sendiri, dan keterangan gambar serta alasannya dikumpulkan dalam satu
+      file untuk dikirim bersama naskah.

@@ -1,0 +1,147 @@
+# Bab 10, edisi Bahasa Indonesia. Build: python tools/i18n.py build 10
+# Review: edit the `id` text; the English of each entry is in i18n/en/ch10.yml under the same n.
+# `en` is the sha1[:12] of the English block; build stops when it no longer matches.
+chapter: 10
+source: en/10-sst-in-time-and-longitude.ipynb
+code:
+  "km = (lon1 - lon0) * 111.32               # km per degree of longitude at the equator": "km = (lon1 - lon0) * 111.32               # km per derajat bujur di khatulistiwa"
+  "#| fig-alt: \"Two Hovmöller diagrams side by side, longitude 40 E to 280 E across, months from January 1997 at the top to December 1998 at the bottom. Left: temperature, yellow to dark red, with the warm west Pacific and east Indian Ocean dark red and the east Pacific lighter, until from mid-1997 dark red spreads east across the Pacific. Right: anomaly, blue for cooler and red for warmer than 1991-2020. A red band appears in the east Pacific in early 1997, widens west to about 190 E by September, and in 1998 its western edge slopes back east, while blue spreads from the west Pacific; the land of Sumatra (101-103 E) and Borneo (112-117 E) leaves two blank strips.\"": "#| fig-alt: \"Dua diagram Hovmöller berdampingan, bujur 40 BT sampai 280 BT mendatar, bulan dari Januari 1997 di atas sampai Desember 1998 di bawah. Kiri: suhu, kuning sampai merah tua, dengan Pasifik barat yang hangat dan Samudra Hindia timur berwarna merah tua dan Pasifik timur lebih muda, sampai mulai pertengahan 1997 merah tua menyebar ke timur melintasi Pasifik. Kanan: anomali, biru untuk lebih dingin dan merah untuk lebih hangat daripada 1991-2020. Pita merah muncul di Pasifik timur pada awal 1997, melebar ke barat sampai sekitar 190 BT pada September, dan pada 1998 tepi baratnya miring kembali ke timur, sementara biru menyebar dari Pasifik barat; daratan Sumatra (101-103 BT) dan Kalimantan (112-117 BT) menyisakan dua jalur kosong.\""
+  "fk.show_reasons(\"sst-hovmoller\")": "fk.show_reasons(\"sst-hovmoller\", lang=\"id\")"
+cells:
+  - n: 0
+    en: "c57353004146"
+    id: |-
+      ---
+      title: "Bab 10: Suhu permukaan laut dalam waktu dan bujur"
+      glance:
+        build: "diagram Hovmöller suhu permukaan laut di sepanjang khatulistiwa selama El Niño 1997-98, sebagai suhu mutlak dan sebagai anomali, dengan rasio aspek yang dipilih demi kemiringannya"
+        needs: "Bab 1 sampai 9; file netCDF di data/, sudah ada di repositori"
+        time: "kurang dari 10 detik saat diuji (Windows 11)"
+        level: "menengah"
+        principles: "D6, D15, D17, D39"
+      ---
+  - n: 1
+    en: "db6d44d85c39"
+    id: |-
+      # Bab 10: Suhu permukaan laut dalam waktu dan bujur
+
+      Bagian III beralih dari hujan di atas Indonesia ke laut di sekitarnya. Bab 7 sampai 9 meringkas Pasifik dalam satu
+      angka, indeks ENSO. Angka itu menyembunyikan di mana di sepanjang khatulistiwa air menghangat, dan kapan, dan apakah
+      kehangatan itu bergerak. Peta menunjukkan di mana, tetapi hanya untuk satu saat; deret waktu menunjukkan kapan,
+      tetapi hanya di satu tempat. Diagram Hovmöller menunjukkan keduanya sekaligus: bujur di satu sumbu, waktu di sumbu
+      lainnya, besarannya dalam warna. Hovmöller menggambar diagram pertama pada 1949, untuk palung dan punggung tekanan
+      di atmosfer lintang menengah (ledger L102). Sifatnya yang berguna adalah bahwa sesuatu yang bergerak di sepanjang
+      sumbu bujur menggambar pita miring, dan kemiringannya adalah kecepatannya.
+  - n: 2
+    en: "2db56fa3510c"
+    id: |-
+      **Tujuan pembelajaran.** Di akhir bab ini Anda akan dapat:
+
+      - membuat diagram Hovmöller dari array waktu-bujur;
+      - memilih antara nilai mutlak dengan skema sekuensial dan anomali dengan skema divergen, sesuai pertanyaan yang
+        diajukan;
+      - membaca kecepatan dari kemiringan, dan memilih rasio aspek agar kemiringan itu dapat dibaca.
+  - n: 3
+    en: "5b4dbe1ff104"
+    id: |-
+      **Sebelum menjalankan** bab ini, jalankan Bab 2 sekali. File `data/oisst-equator-monthly.nc` dibuat oleh
+      `data/make_oisst_equator.py`, yang membaca sampel kecil suhu permukaan laut bulanan OISST v2.1 milik NOAA melalui
+      internet (OPeNDAP), sekitar 5 MB dari file berukuran 2 GB (ledger L101).
+  - n: 5
+    en: "dbf58fd8e69d"
+    id: |-
+      ## 1. Khatulistiwa dari Afrika sampai Amerika Selatan
+
+      Setiap nilai adalah rata-rata sepuluh baris OISST, berjarak satu derajat, antara 5 LS dan 5 LU, dengan langkah
+      bujur satu derajat dari 40 BT sampai 280 BT (80 BB). Di tempat daratan menutupi sedikitnya setengah baris, di
+      Sumatra dan Kalimantan serta di pantai Afrika, bujur itu dibiarkan kosong. Pertama, keadaan rata-rata, 1991-2020.
+  - n: 7
+    en: "2c660da1bb0f"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Air paling hangat, sekitar 29,6 C, dekat 151 BT, di utara Pulau Papua, dan paling
+      dingin, sekitar 24,4 C, dekat 277 BT, di lepas Amerika Selatan: Pasifik khatulistiwa hangat di barat dan dingin di
+      timur. Anomali, yaitu simpangan dari rata-rata 1991-2020 untuk setiap bulan kalender, paling bervariasi di timur,
+      dengan simpangan baku sekitar 1 C di timur 240 BT dibanding sekitar 0,4 C di Samudra Hindia dan Pasifik barat.
+
+      ## 2. Mutlak atau anomali: pertanyaannya yang menentukan
+
+      Data yang sama dapat diwarnai sebagai suhu atau sebagai simpangan dari normal, dan pilihannya mengikuti pertanyaan
+      (D15). Suhu adalah besaran berurutan tanpa titik tengah khusus, sehingga skemanya sekuensial, dari terang ke gelap
+      (D13). Anomali memiliki nol yang bermakna, yaitu normal, dan dua arah, sehingga skemanya divergen dan berpusat di
+      nol (D17). Setiap anomali menyatakan periode acuannya (D39): di sini 1991-2020, dihitung dalam bab ini. File
+      anomali OISST milik NOAA sendiri memakai 1971-2000 (ledger L101), sehingga angka-angkanya berbeda dari angka di
+      sini.
+
+      Suhu memakai YlOrRd sembilan kelas dari ColorBrewer: tujuh kelas selebar 1 C dari 23 sampai 30 C, dan dua kelas
+      terbuka di bawah dan di atasnya. Anomali memakai RdBu sepuluh kelas, dibalik agar merah berarti hangat: delapan
+      kelas selebar 0,5 C dari -2 sampai 2 C, nol di batas tengah, dan dua kelas terbuka di luarnya. Keduanya ditandai
+      aman untuk buta warna (ledger L47). Langkah kecerahan hasil pengukurannya ada di bawah.
+  - n: 9
+    en: "6d57e61dc2c3"
+    id: |-
+      Kedua skema mempertahankan urutannya dalam setiap tampilan simulasi. Dalam simulasi deutan, dua kelas YlOrRd yang
+      bertetangga hanya berjarak 7,5 satuan CIE76, di bawah batas minimum internal sebesar 10 untuk membedakan kategori;
+      di sepanjang skema sekuensial, urutan kecerahan tetap memisahkan keduanya.
+
+      ## 3. Memilih jendela dan rasio aspek
+
+      Kemiringan hanya dapat dibaca jika tidak hampir datar dan tidak hampir tegak. Banking ke 45 derajat, yang dipakai
+      untuk grafik garis di Bab 4, berlaku juga di sini (D6): rasio aspek sebaiknya membuat kemiringan yang penting
+      berada di sekitar 45 derajat. Kemiringan yang penting adalah pergerakan El Niño 1997-98. Sel kode berikutnya
+      mengikuti tepi barat anomali hangat, yaitu bujur paling barat di timur 140 BT tempat anomali melebihi 1 C, bulan
+      demi bulan.
+  - n: 11
+    en: "15511bc780cd"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Pada 1997 anomali hangat muncul di timur, dekat 271 BT pada bulan Mei, dan menyebar
+      ke barat sampai sekitar 191 BT pada bulan September. Pada 1998 tepi baratnya mundur ke timur, dari 190 BT pada
+      Februari sampai 263 BT pada Juli: 73 derajat, sekitar 8.100 km dalam lima bulan, kira-kira 0,6 m/s atau 15 derajat
+      per bulan.
+
+      Kemiringan itu menentukan tata letak. Dengan 240 derajat bujur pada panel selebar sekitar 80 mm, 15 derajat kira-kira
+      5 mm; agar kemiringannya mendekati 45 derajat, satu bulan memerlukan tinggi sekitar 5 mm. Dua tahun, 24 bulan,
+      dengan demikian memerlukan sekitar 110 mm, yang muat dalam gambar dua kolom. Jendela yang lebih panjang akan
+      memampatkan bulan-bulan dan melandaikan kemiringan ke arah mendatar. Karena itu gambar menampilkan 1997-1998, dan
+      menyatakannya.
+
+      Waktu mengarah ke bawah halaman, seperti baris-baris tabel dibaca; ini sebuah pilihan, dan label sumbu
+      menyatakannya dengan jelas.
+
+      ## 4. Diagramnya
+  - n: 14
+    en: "c4087c48dcd5"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Kedua panel menjawab pertanyaan yang berbeda. Panel suhu menunjukkan keadaan
+      rata-rata: barat yang hangat, timur yang dingin, dan pada akhir 1997 air hangat yang menjangkau jauh melintasi
+      Pasifik. Selisih barat-timur, sampai 6,5 C dalam dua tahun ini, bahkan berbalik pada Maret 1998, ketika 265 BT
+      0,9 C lebih hangat daripada 150 BT; namun di panel suhu hal itu hanya tampak sebagai perubahan antara gradasi merah
+      yang bertetangga. Panel anomali membuang gradien tetap dan siklus musiman, dan menampilkan kejadiannya saja: pita
+      merah yang terbuka di timur, menyebar ke barat sepanjang 1997, dan pada 1998 miring kembali ke timur saat biru
+      menyusulnya. Jalur kosong itu adalah Sumatra (101-103 BT) dan Kalimantan (112-117 BT), daratan di antara kedua
+      samudra, tempat kurang dari setengah baris pita itu berupa laut.
+  - n: 15
+    en: "c7e0638de6b6"
+    id: |-
+      Alasan-alasan di balik gambar ini:
+  - n: 17
+    en: "ef2437434376"
+    id: |-
+      ## Titik periksa
+
+      Sel di bawah berhenti dengan galat jika data atau gambarnya berubah.
+  - n: 19
+    en: "2716fa04bd62"
+    id: |-
+      ## Pemecahan masalah
+
+      | Gejala | Penyebab | Perbaikan |
+      |---|---|---|
+      | `make_oisst_equator.py` gagal tersambung | Server OPeNDAP PSL sedang sibuk atau tidak aktif | Pakai file di `data/`, atau coba lagi nanti |
+      | Nilai sedikit berbeda setelah file dibuat ulang | NOAA merevisi bulan-bulan terbaru | Bandingkan 1997-1998, yang tidak berubah |
+  - n: 20
+    en: "97ca0014f128"
+    id: |-
+      ## Berikutnya
+
+      Khatulistiwa hanyalah satu garis yang melintasi lautan, dan permukaan hanyalah satu lapisannya. Bab berikutnya turun
+      ke bawah permukaan: penampang suhu dari pelampung Argo di Samudra Hindia di selatan Jawa, dengan kedalaman mengarah ke bawah halaman.

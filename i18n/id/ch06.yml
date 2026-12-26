@@ -1,0 +1,221 @@
+# Bab 6, edisi Bahasa Indonesia. Build: python tools/i18n.py build 6
+# Review: edit the `id` text; the English of each entry is in i18n/en/ch06.yml under the same n.
+# `en` is the sha1[:12] of the English block; build stops when it no longer matches.
+chapter: 6
+source: en/06-monsoon-in-twelve-maps.ipynb
+code:
+  "x = clim.values[:, in_idn]                      # 12 months x cells in Indonesia": "x = clim.values[:, in_idn]                      # 12 bulan x sel di Indonesia"
+  "#| fig-alt: \"Twelve maps of Indonesia, one per month from January to December, coloured by mean monthly rainfall 1991-2020 in nine classes from pale yellow (0-20 mm) through green to dark blue (above 500 mm). From November to April most of the country is blue, 200 to 400 mm. From June to September Java, Bali and Nusa Tenggara turn pale yellow and green, under 100 mm, while Maluku and parts of Papua stay dark blue.\"": "#| fig-alt: \"Dua belas peta Indonesia, satu per bulan dari Januari sampai Desember, diwarnai menurut curah hujan bulanan rata-rata 1991-2020 dalam sembilan kelas dari kuning pucat (0-20 mm) melalui hijau sampai biru tua (di atas 500 mm). Dari November sampai April sebagian besar negeri berwarna biru, 200 sampai 400 mm. Dari Juni sampai September Jawa, Bali dan Nusa Tenggara menjadi kuning pucat dan hijau, di bawah 100 mm, sedangkan Maluku dan sebagian Papua tetap biru tua.\""
+  "fk.show_reasons(\"monsoon-twelve-maps\")": "fk.show_reasons(\"monsoon-twelve-maps\", lang=\"id\")"
+cells:
+  - n: 0
+    en: "f1b3a07ecd77"
+    id: |-
+      ---
+      title: "Bab 6: Monsun dalam dua belas peta"
+      glance:
+        build: "dua belas peta curah hujan bulanan rata-rata di Indonesia, 1991-2020, sebagai small multiples dengan satu legenda"
+        needs: "Bab 1 sampai 5; cartopy, xarray dan netCDF4 (lihat environment.yml); file netCDF di data/, sudah ada di repositori"
+        time: "kurang dari satu menit saat diuji (Windows 11); eksekusi pertama juga mengunduh garis pantai Natural Earth, beberapa MB"
+        level: "menengah"
+        principles: "D3, D23, D24, D25, D27, D28, D31, D39"
+      ---
+  - n: 1
+    en: "f202773f1feb"
+    id: |-
+      # Bab 6: Monsun dalam dua belas peta
+
+      Bab 4 menggambar musim hujan di satu tempat, Jakarta. Bab ini menggambarnya di seluruh Indonesia sekaligus: curah
+      hujan rata-rata setiap bulan, dipetakan dua belas kali. Peta menambahkan pilihan-pilihan yang tidak dimiliki
+      grafik. Bumi yang bulat harus dibentangkan datar, yaitu proyeksi; curah hujan harus menjadi warna, yaitu peta warna
+      dan, di sini, sekumpulan kelas; dan pembaca harus diberi tahu di mana arah utara, seberapa jauh satu sentimeter,
+      dan dari mana datanya berasal. Setiap pilihan di bawah mendapat alasannya, dan alasan-alasan itu akhirnya masuk ke
+      file alasan gambar.
+  - n: 2
+    en: "cb578d501f5e"
+    id: |-
+      **Tujuan pembelajaran.** Di akhir bab ini Anda akan dapat:
+
+      - mengukur seberapa besar sebuah proyeksi mendistorsi skala dan luas di atas Indonesia, dan memilih proyeksi sesuai
+        tujuan peta;
+      - memilih batas kelas untuk serangkaian peta, dan menjelaskan mengapa rangkaian itu berbagi satu legenda;
+      - menggambar sekumpulan small multiples dengan garis pantai, skala batang dan panah utara, lalu memeriksanya.
+  - n: 3
+    en: "fcf332d3b4b0"
+    id: |-
+      **Sebelum menjalankan** bab ini, jalankan Bab 2 sekali dan pasang paket-paket di `environment.yml`
+      (cartopy, xarray, netCDF4). File curah hujan sudah ada di repositori. Saat pertama kali menggambar garis pantai,
+      cartopy mengunduh garis pantai dan batas negara dari Natural Earth, beberapa MB, dan menyimpannya untuk eksekusi
+      berikutnya.
+  - n: 5
+    en: "7c5e1b8d34b2"
+    id: |-
+      ## 1. Datanya: sebuah klimatologi
+
+      File ini memuat curah hujan rata-rata setiap bulan kalender selama 1991-2020, dari CHIRPS v3 (ledger L89). Tiga
+      puluh tahun adalah panjang sebuah normal iklim, dan 1991-2020 adalah periode yang ditetapkan World Meteorological
+      Organization untuk menggambarkan iklim masa kini (ledger L77); peta rata-rata harus menyebutkan tiga puluh tahun
+      mana yang dirata-ratakannya, dan peta ini menyebutkannya di legendanya. Skrip `data/make_chirps3_idn.py` membuat
+      file ini dari data CHIRPS dasarian global: skrip itu menjumlahkan tiga dasarian setiap bulan, merata-ratakan 30
+      bulan Januari, 30 bulan Februari dan seterusnya, dan merata-ratakan blok empat sel 0,05 derajat menjadi satu sel
+      0,1 derajat. Mengapa lebih kasar dari aslinya dibahas di bagian 5.
+  - n: 7
+    en: "274e0caf0c8b"
+    id: |-
+      CHIRPS hanya mencakup daratan, sehingga sebagian besar kotak kosong: itu laut. Kotak ini juga memuat Malaysia,
+      Brunei, Timor-Leste, sebagian Papua Nugini dan Filipina bagian selatan. Untuk pernyataan tentang Indonesia,
+      pengukuran di bawah hanya mempertahankan sel di dalam batas Indonesia dari Natural Earth, dataset peta berdomain publik
+      (ledger L96). Peta-petanya menampilkan seluruh kotak, karena hujan tidak berhenti di perbatasan.
+  - n: 9
+    en: "2adbf8d6ec57"
+    id: |-
+      ## 2. Membentangkan Indonesia: proyeksi
+
+      Setiap peta datar meregangkan bola bumi di suatu tempat. Seberapa besar, dan ke arah mana, diukur dengan faktor
+      skala: 1 di tempat peta benar menurut skala, 1,02 di tempat satu kilometer digambar 2% terlalu panjang. Pada
+      Mercator faktor skala adalah sekan lintang, sama ke segala arah, sehingga luas membesar sebanding dengan kuadratnya
+      (ledger L66). Proyeksi lain menukar secara berbeda: proyeksi luas-sama mempertahankan luas dan mengorbankan bentuk,
+      dan grid lintang-bujur biasa, Plate Carrée, mempertahankan jarak utara-selatan dan meregangkan jarak timur-barat.
+
+      PROJ, pustaka di bawah cartopy dan pyproj, menghitung faktor-faktor ini untuk proyeksi apa pun. Indonesia terletak
+      di antara sekitar 11 derajat lintang selatan dan 6 derajat lintang utara; kotak data membentang dari 12 LS sampai
+      7 LU.
+  - n: 11
+    en: "54aa679e21a1"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Di tepi selatan kotak, 12 LS, Mercator menggambar jarak 2,2% terlalu panjang ke
+      segala arah dan luas 4,5% terlalu besar; Plate Carrée menggambar jarak timur-barat 2,2% terlalu panjang dan
+      mempertahankan jarak utara-selatan; proyeksi luas-sama mempertahankan luas dengan memendekkan jarak utara-selatan
+      sebesar 2,2%. Dekat khatulistiwa setiap proyeksi silinder hampir benar, karena ketiganya benar di sepanjang
+      khatulistiwa itu sendiri.
+
+      Aturannya adalah memilih proyeksi menurut sifat yang dibutuhkan peta: luas-sama bila pembaca membandingkan total
+      atau kepadatan menurut luas, konformal (mempertahankan bentuk) bila mereka membaca bentuk dan arah (D27). Di sini
+      tidak ada pilihan yang menggeser apa pun lebih dari 4,5%, sehingga alasan lain yang menentukan: data berada pada grid
+      lintang-bujur, dan pada Plate Carrée setiap sel digambar sebagai persegi sebagaimana adanya, tanpa pencuplikan ulang.
+      Peta-peta di bawah memakai Plate Carrée, dan menyebutkannya di keterangan gambar.
+
+      ## 3. Kelas atau gradasi kontinu
+
+      Peta dapat mewarnai curah hujan secara kontinu, setiap nilai dengan coraknya sendiri, atau dalam kelas, beberapa
+      pita yang masing-masing satu warna. Peta kontinu menyimpan semua detail; peta berkelas memungkinkan pembaca mencari
+      sebuah nilai di legenda, yang tidak dapat dilakukan dengan presisi apa pun pada corak-corak di sepanjang gradasi
+      (D23). Tobler berpendapat pada 1973 bahwa begitu mesin dapat menggambar corak apa pun, kelas tidak lagi diperlukan
+      (ledger L59); alasan untuk kelas datang dari pembaca, bukan dari pencetak. Peta curah hujan dibaca untuk menjawab
+      "seberapa basah di sini pada bulan Agustus?", yaitu pencarian nilai, sehingga peta-peta ini berkelas.
+
+      Lalu batas kelasnya. Tiga pilihan yang umum:
+
+      - **ambang yang sudah dikenal pembaca.** BMKG, badan meteorologi Indonesia, menerbitkan peta curah hujan bulanannya
+        dalam sembilan kelas: 0-20, 20-50, 50-100, 100-150, 150-200, 200-300, 300-400, 400-500 dan di atas 500 mm
+        (ledger L55). Pembaca buletin cuaca Indonesia melihat pita-pita ini setiap bulan.
+      - **kuantil**, yang menempatkan jumlah sel yang sama di setiap kelas. Dalam uji tujuh metode pada peta mortalitas,
+        kuantil termasuk yang paling akurat bagi pembaca (ledger L62).
+      - **natural breaks (Jenks)**, yang menempatkan batas di tempat data memiliki celah; dalam uji yang sama metode ini
+        mencapai kurang dari 70% akurasi kuantil (ledger L62).
+
+      Untuk dua belas peta yang dibandingkan satu sama lain ada batasan tambahan: semuanya harus berbagi satu set batas
+      kelas, sehingga satu warna berarti satu jumlah di setiap panel. Legenda yang seragam di sepanjang rangkaian
+      meningkatkan akurasi sekitar 28% dalam studi yang sama (ledger L62; D25). Kuantil yang dihitung bulan demi bulan
+      melanggar aturan itu, seperti yang ditunjukkan sel berikutnya.
+  - n: 13
+    en: "7183db1b05aa"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Batas kuantil Januari berkisar dari 184 sampai 368 mm dan batas kuantil Agustus
+      dari 62 sampai 289 mm: warna yang sama akan berarti 184 mm pada Januari dan 62 mm pada Agustus. Kuantil dari kedua
+      belas bulan yang digabung memberi satu set, tetapi batas terendahnya 115 mm, sehingga bulan musim kemarau dengan
+      18 mm dan bulan dengan 100 mm mendapat warna yang sama. Batas kelas BMKG tetap, dikenal pembaca, dan memisahkan
+      ujung kering dengan halus (20, 50, 100 mm), tempat musim kemarau terlihat. Konsekuensinya terlihat di tabel berikutnya:
+      pada bulan-bulan basah sebagian besar Indonesia jatuh di satu kelas, 200-300 mm.
+  - n: 15
+    en: "378966ea1b4b"
+    id: |-
+      Setiap baris adalah persentase sel daratan Indonesia di setiap kelas. Dari Januari sampai April, dan lagi pada
+      November dan Desember, 37% sampai 48% sel jatuh di kelas 200-300 mm. Peta ini mengorbankan sebagian detail pada
+      bulan-bulan terbasah demi legenda yang sama sepanjang tahun dan sudah dikenal pembacanya; file alasan mencatat
+      pertukaran itu. Di atas 500 mm tidak pernah ada lebih dari 2% sel, sehingga kelas teratas dibiarkan terbuka alih-alih
+      dipecah.
+
+      ## 4. Warna: skema sekuensial dengan sembilan kelas
+
+      Curah hujan adalah jumlah yang berurutan dari nol ke atas, sehingga skema warnanya sekuensial (D15), bergerak dari terang untuk sedikit sampai gelap untuk banyak, urutan yang diasumsikan pembaca pada latar terang (D16). ColorBrewer
+      menawarkan skema sekuensial dengan sampai sembilan kelas (D22), dan menandai mana yang aman untuk defisiensi
+      penglihatan warna (D18). YlGnBu, dari kuning melalui hijau ke biru, adalah salah satu yang ditandai aman pada setiap
+      jumlah kelas (ledger L47). Sembilan warnanya terdaftar di `figures/figkit/palettes.py` sebagai `cb-YlGnBu-9`, satu
+      warna per kelas, sehingga tidak ada warna yang dicuplik ulang. Sel berikutnya mengukur kecerahannya dan langkah
+      antara kelas-kelas yang bertetangga dalam setiap tampilan simulasi.
+  - n: 17
+    en: "8ed1e3de363d"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Kecerahan turun di setiap langkah, dari 99 sampai 13, sehingga kelas-kelas tetap
+      berurutan dalam skala abu-abu dan dalam setiap simulasi defisiensi. Kelas-kelas yang bertetangga berbeda sedikitnya
+      11 satuan CIE76 pada penglihatan normal, protan dan deutan. Pada simulasi tritan (defisiensi biru-kuning, jenis yang
+      paling jarang) dua kelas terkering mendekat sampai 4,4 satuan, perbedaan yang sulit dilihat. Kelas 0-20 mm memuat
+      paling banyak 4% sel Indonesia pada bulan mana pun (tabel di bagian 3), sehingga kerancuan itu hanya menyentuh sedikit
+      sel, tetapi itu adalah keterbatasan skema yang diketahui.
+
+      Kelas paling terang hampir putih, seperti laut. Garis pantai, yang digambar dengan abu-abu gelap, memisahkan
+      keduanya.
+
+      ## 5. Dua belas peta, satu legenda
+
+      Dua belas panel berdampingan memungkinkan mata membandingkan bulan secara langsung. Untuk analisis, small multiples
+      statis lebih akurat daripada animasi dari data yang sama (ledger L19; D3). Panel-panel berbagi satu proyeksi, satu
+      cakupan, satu set batas kelas dan satu legenda (D25). Gambar selebar 180 mm dalam tiga kolom memberi setiap peta
+      sekitar 55 mm untuk 48 derajat bujur, sehingga satu sel 0,1 derajat lebarnya sekitar 0,12 mm, tiga piksel pada
+      600 dpi. Grid asli 0,05 derajat akan memasukkan empat kali lebih banyak sel ke dalam PDF yang, pada 0,1 derajat,
+      sudah memakai lebih dari separuh batas 2 MB (pemeriksaan di bawah mencetak ukurannya).
+
+      Elemen-elemen peta berasal dari `figures/figkit/maps.py`. Sebuah peta menunjukkan skalanya, arah utara, sistem
+      koordinatnya, sumber-sumbernya dan legendanya (D31). Hanya panel pertama yang memuat skala batang dan panah utara,
+      karena setiap panel memiliki skala dan orientasi yang sama. Pada Plate Carrée skala timur-barat berubah menurut
+      lintang sebesar faktor yang diukur di bagian 2, paling banyak 2,2% di dalam kotak, sehingga satu batang berlaku
+      untuk seluruh peta.
+  - n: 19
+    en: "9cced3504cc0"
+    id: |-
+      ## 6. Membaca peta-peta
+
+      Dari November sampai April sebagian besar Indonesia berada di kelas-kelas biru. Dari Juni sampai September bagian
+      tenggara mengering: Jawa, Bali dan Nusa Tenggara menjadi pucat, sedangkan Maluku dan sebagian Papua tetap biru tua.
+      Sel-sel di bawah memberi angka pada apa yang dilihat mata, untuk tiga kotak sel daratan di Indonesia: Jawa
+      (105-115 BT, 9-5,5 LS), Nusa Tenggara (115-127 BT, 11-7,5 LS) dan daerah sekitar Ambon (127,5-129 BT, 4-2,5 LS).
+  - n: 22
+    en: "eefb9188a458"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Jawa menerima sekitar 380 mm pada Januari dan 64 mm pada Agustus; Nusa Tenggara
+      turun dari sekitar 300 mm menjadi 18 mm. Daerah Ambon berpola sebaliknya: bulan terbasahnya Juni, sekitar 310 mm,
+      dan bulan terkeringnya November, sekitar 140 mm. Di seluruh Indonesia, Desember adalah bulan terbasah bagi 24% sel
+      dan Agustus bulan terkering bagi 35%, tetapi 15% sel paling basah antara Mei dan Agustus, dan sel-sel itu berpusat
+      di Maluku, dekat 129 BT, 2 LS. Satu siklus musiman, seperti siklus Jakarta di Bab 4, menggambarkan sebagian besar
+      negeri ini tetapi tidak seluruhnya, dan itulah yang dapat ditunjukkan dua belas peta dan tidak dapat ditunjukkan
+      satu grafik.
+  - n: 24
+    en: "c7e0638de6b6"
+    id: |-
+      Alasan-alasan di balik gambar ini:
+  - n: 26
+    en: "ef2437434376"
+    id: |-
+      ## Titik periksa
+
+      Sel di bawah berhenti dengan galat jika data atau gambarnya berubah.
+  - n: 28
+    en: "0c615dadb085"
+    id: |-
+      ## Pemecahan masalah
+
+      | Gejala | Penyebab | Perbaikan |
+      |---|---|---|
+      | `ModuleNotFoundError: cartopy` | cartopy belum terpasang | Pasang paket-paket di `environment.yml` |
+      | Galat unduhan pada peta pertama | cartopy tidak dapat menjangkau Natural Earth | Jalankan sekali dengan koneksi jaringan; file-filenya kemudian disimpan |
+      | Jumlah sel sedikit berbeda | Versi Natural Earth yang lain menggeser batas negara | Bandingkan persentasenya, yang hanya sedikit berubah |
+  - n: 29
+    en: "fd7e7876b74c"
+    id: |-
+      ## Berikutnya
+
+      Peta-peta ini menunjukkan tahun rata-rata. Tidak ada tahun yang rata-rata: pada sebagian tahun, musim kemarau datang
+      lebih awal dan bertahan lama, pada tahun lain hampir tidak datang. Bab 7 menggambar dua indeks yang paling sering
+      dipakai untuk menjelaskan sebabnya, ENSO di Pasifik dan Dipol Samudra Hindia, dan menanyakan cara menampilkan dua
+      deret waktu bersama-sama tanpa sumbu y kedua.

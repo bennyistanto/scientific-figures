@@ -1,0 +1,185 @@
+# Bab 19, edisi Bahasa Indonesia. Build: python tools/i18n.py build 19
+# Review: edit the `id` text; the English of each entry is in i18n/en/ch19.yml under the same n.
+# `en` is the sha1[:12] of the English block; build stops when it no longer matches.
+chapter: 19
+source: en/19-java-between-a-shallow-sea-and-a-deep-trench.ipynb
+code:
+  "java = z.sel(lon=slice(105.0, 114.4), lat=slice(-9.0, -5.5))           # Java's longitudes, Bali left out": "java = z.sel(lon=slice(105.0, 114.4), lat=slice(-9.0, -5.5))           # bujur Jawa, tanpa Bali"
+  "zn = zm.values[::-1]                                   # row 0 is now the north edge": "zn = zm.values[::-1]                                   # baris 0 sekarang tepi utara"
+  "nnw = LightSource(azdeg=337.5, altdeg=45)              # azimuth clockwise from north": "nnw = LightSource(azdeg=337.5, altdeg=45)              # azimut searah jarum jam dari utara"
+  "#| fig-alt: \"Three map panels. a: shaded relief of Java and the surrounding sea floor from 104.5 to 116 E and 11.8 to 5 S; land in nine classes from pale yellow at the coast to dark brown above 2500 m, with a row of volcano peaks along the island; the sea in nine classes from very pale blue near the coast to dark blue below 5500 m; the Java Sea to the north is almost white, very shallow; to the south the sea floor drops through bands of blue to a dark band, labelled Java Trench, running parallel to the island about 230 to 290 km offshore; a box over central Java marks the close-up; two colour bars at the right, height from 0 to 3500 m and depth from 0 to 7500 m; latitude and longitude labels, a 100 km scale bar and a north arrow. b and c: the same area of central Java from 109.4 to 111.4 E in grey shading only, b lit from the north-north-west, c from the south-south-east; the volcano cones are lit on their upper left in b and on their lower right in c.\"": "#| fig-alt: \"Tiga panel peta. a: relief berbayang Jawa dan dasar laut di sekitarnya dari 104,5 sampai 116 BT dan 11,8 sampai 5 LS; daratan dalam sembilan kelas dari kuning pucat di pesisir sampai cokelat tua di atas 2.500 m, dengan deretan puncak gunung api di sepanjang pulau; laut dalam sembilan kelas dari biru sangat pucat di dekat pesisir sampai biru tua di bawah 5.500 m; Laut Jawa di utara hampir putih, sangat dangkal; di selatan dasar laut turun melalui pita-pita biru sampai pita gelap, berlabel Java Trench, yang sejajar dengan pulau sekitar 230 sampai 290 km dari pantai; sebuah kotak di Jawa Tengah menandai gambar dekat; dua batang warna di kanan, tinggi dari 0 sampai 3.500 m dan kedalaman dari 0 sampai 7.500 m; label lintang dan bujur, skala batang 100 km, dan panah utara. b dan c: wilayah Jawa Tengah yang sama dari 109,4 sampai 111,4 BT hanya dengan bayangan abu-abu, b disinari dari utara-barat laut, c dari selatan-tenggara; kerucut gunung api terang di sisi kiri atas pada b dan di sisi kanan bawah pada c.\""
+  "half = 1 / 120                                         # half a cell: image edges sit on cell edges": "half = 1 / 120                                         # setengah sel: tepi citra berada di tepi sel"
+  "fig.set_layout_engine(\"none\")                          # positions set by hand below": "fig.set_layout_engine(\"none\")                          # posisi diatur manual di bawah"
+  "cax_sea.invert_yaxis()                                 # depth grows downward, as on the map's slope": "cax_sea.invert_yaxis()                                 # kedalaman bertambah ke bawah"
+  "fk.show_reasons(\"java-relief\")": "fk.show_reasons(\"java-relief\", lang=\"id\")"
+cells:
+  - n: 0
+    en: "f9725c59b266"
+    id: |-
+      ---
+      title: "Bab 19: Jawa di antara laut dangkal dan palung dalam"
+      glance:
+        build: "peta relief berbayang daratan dan dasar laut Jawa dari ETOPO1, dengan satu gradasi warna untuk tinggi dan satu lagi untuk kedalaman yang bertemu di muka laut, cahaya dari utara-barat laut, dan gunung-gunung api yang sama disinari dari dua arah berdampingan"
+        needs: "Bab 1 sampai 18; data/etopo1-java.nc, sudah ada di repositori"
+        time: "kurang dari 30 detik saat diuji (Windows 11)"
+        level: "menengah"
+        principles: "D13, D16, D17, D29"
+      ---
+  - n: 1
+    en: "b18a4b748d70"
+    id: |-
+      # Bab 19: Jawa di antara laut dangkal dan palung dalam
+
+      Bagian VII beralih dari hujan ke tanah tempat hujan itu jatuh. Dilihat dari atas, Jawa adalah deretan gunung api di
+      antara dua laut yang sangat berbeda: di utara laut paparan sedalam beberapa puluh meter, di selatan lereng yang turun
+      ke palung lebih dari 7 km di bawah muka laut. Peta seperti itu memerlukan dua hal sekaligus: warna untuk menyatakan
+      seberapa tinggi atau dalam setiap tempat, dan bayangan untuk menunjukkan bentuk daratan dan dasar laut.
+
+      Keduanya melibatkan pilihan desain dengan alasan di baliknya. Tinggi dan kedalaman bertemu di muka laut, nilai yang
+      bermakna, sehingga keduanya mendapat dua gradasi warna yang bertemu di sana. Bayangan meniru cahaya yang jatuh pada
+      permukaan bumi, dan arah cahaya itu mengubah apa yang dilihat pembaca: bila disinari dari sisi yang salah, bukit dapat
+      tampak seperti cekungan.
+  - n: 2
+    en: "1b95870f6f57"
+    id: |-
+      **Tujuan pembelajaran.** Di akhir bab ini Anda akan dapat:
+
+      - mewarnai daratan dan dasar laut dengan dua gradasi yang bertemu di muka laut, dengan batas kelas yang mengikuti
+        sebaran ketinggian;
+      - menghitung hillshade pada grid lintang-bujur, dengan ukuran sel dalam meter dan eksagerasi vertikal yang
+        dinyatakan;
+      - memilih arah cahaya, dan menunjukkan mengapa hal itu penting.
+  - n: 3
+    en: "298167142c59"
+    id: |-
+      **Sebelum menjalankan** bab ini, jalankan Bab 2 sekali. Satu file diperlukan, di `data/`:
+
+      - `etopo1-java.nc`, dibuat oleh `data/make_relief_java.py`: ETOPO1, grid global tinggi daratan dan kedalaman laut
+        pada resolusi 1 menit busur, dipotong ke 104-117 BT dan 13-4 LS (ledger L133). Tinggi dalam meter di atas muka
+        laut rata-rata, negatif di bawahnya, pada sel selebar sekitar 1,8 km (ledger L134). ETOPO1 boleh dipakai dan
+        disebarluaskan secara gratis, dan tidak dimaksudkan untuk keperluan hukum (ledger L134).
+
+      NOAA kini mencantumkan ETOPO1 sebagai usang, dengan ETOPO 2022 sebagai versi terkini dengan resolusi sampai 15 detik
+      busur (ledger L133). Bab ini tetap memakai ETOPO1 karena cukup kecil untuk repositori dan metodenya sama untuk kedua
+      grid. Grid dengan sel 1,8 km menghaluskan daratan: sel tertinggi di sini lebih rendah daripada puncak-puncak yang
+      dimuatnya.
+  - n: 5
+    en: "c5bca8849e5e"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Grid membentang dari 7.239 m di bawah muka laut, pada 10,35 LS, 110,35 BT di selatan
+      Jawa Tengah, sampai 3.180 m di atasnya, di Lombok di tepi timur. Sel tertinggi di Jawa adalah 3.063 m, pada 8,10 LS,
+      112,92 BT di timur. Setiap nilai mewakili sel selebar sekitar 1,8 km, sehingga puncak yang sempit dirata-ratakan
+      dengan lerengnya.
+
+      ## 1. Dua gradasi yang bertemu di muka laut
+
+      Tinggi dan kedalaman adalah satu besaran, tetapi muka laut membaginya menjadi dua jenis tempat. Skema warna divergen
+      dibuat tepat untuk ini: dua gradasi, masing-masing makin gelap saat menjauh dari nilai tengah yang bermakna, di sini
+      0 m (D17). Kedua gradasi adalah skema sekuensial dari ColorBrewer, keduanya ditandai aman bagi buta warna pada setiap
+      jumlah kelas: YlOrBr untuk daratan, dari kuning pucat sampai cokelat tua, dan Blues untuk laut, dari biru pucat
+      sampai biru tua (ledger L47, L135). Lebih gelap berarti lebih tinggi di darat dan lebih dalam di laut (D16).
+
+      Di mana batas kelasnya diletakkan? Sel di bawah mengukur sebaran ketinggian.
+  - n: 7
+    en: "a33c93864a2e"
+    id: |-
+      Separuh daratan lebih rendah daripada sekitar 120 m, dan seperempatnya lebih rendah daripada 35 m: dataran pesisir
+      dan dataran rendah. Kelas yang sama lebar, misalnya 400 m, akan memasukkan sebagian besar Jawa ke kelas pertama.
+      Karena itu batas kelas daratan dimulai sempit, pada 50 dan 100 m, lalu melebar ke atas, kira-kira berlipat dua sampai
+      1.000 m. Laut dibagi sebaliknya: seperempat sel laut lebih dangkal daripada 50 m (Laut Jawa), separuhnya lebih dalam
+      daripada sekitar 2.900 m. Kelas-kelas sempit di dekat 0 menampilkan paparan, dan kelas terdalam, di bawah 5.500 m,
+      disisakan untuk palung dan dasar samudra terdalam.
+
+      Ini angka bulat yang dapat dipakai pembaca (D24), dipilih dari sebaran di atas, bukan oleh algoritme.
+
+      Sel di bawah mencari palung di sepanjang meridian: sel terdalam antara 12 LS dan 8,5 LS pada setiap meridian.
+  - n: 9
+    en: "533229db3c49"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Dari 106 sampai 115 BT sel terdalam terletak sekitar 230 sampai 290 km di selatan
+      pantai, lebih dalam dari 5.600 m pada setiap meridian, lebih dalam dari 6.000 m pada sembilan dari sepuluh, dan lebih
+      dalam dari 7.000 m di selatan Jawa Tengah. Di utara pulau, Laut Jawa memiliki kedalaman median sekitar 40 m dan tidak
+      pernah mencapai 140 m. Konversi 111 km per derajat hanya perkiraan, tetapi kontrasnya tidak: dalam jarak 300 km dasar
+      laut turun lebih dari 5,6 km di satu sisi Jawa dan kurang dari 0,14 km di sisi lain.
+
+      ## 2. Cahaya pada grid derajat
+
+      Hillshade adalah kecerahan setiap sel di bawah cahaya yang jauh: terang di lereng yang menghadap cahaya, gelap di
+      lereng yang membelakanginya. `LightSource` dari Matplotlib menghitungnya dari kemiringan, sehingga memerlukan ukuran
+      sel dalam satuan yang sama dengan tinggi. Sel 1 menit busur tidak persegi dalam meter, dan sel di bawah mengukurnya
+      pada elipsoid WGS 84 di tengah peta.
+
+      `LightSource` juga menganggap baris pertama larik adalah bagian atas gambar, yaitu utara. Dalam file ini lintang tersusun dari selatan ke utara, sehingga larik dibalik dulu. Tanpa pembalikan itu bayangan akan dihitung untuk
+      permukaan yang tercermin.
+  - n: 11
+    en: "f1f5e5a50797"
+    id: |-
+      Pada skala sebenarnya bayangan daratan hanya sedikit bervariasi: pada sel selebar 1,8 km sebagian besar lereng
+      landai, karena bagian yang curam dirata-ratakan dengan yang datar. Dengan eksagerasi vertikal 10 rentangnya melebar,
+      dan bentuk gunung api serta dasar laut menjadi terbaca. Eksagerasi adalah pilihan desain, dan keterangan gambar
+      menyatakannya.
+
+      Matplotlib mengukur azimut cahaya searah jarum jam dari utara, sehingga 337,5 derajat adalah utara-barat laut.
+      Konvensi kartografi menyinari relief dari barat laut, 315 derajat (ledger L69). Biland dan Çöltekin mendapati bahwa
+      cahaya dari 337,5 derajat memberi penilaian bentuk lahan yang lebih akurat daripada 315 derajat (ledger L68), dan
+      replikasi di Afrika Selatan secara umum menegaskannya (ledger L69). Galat yang mereka ukur adalah efek inversi relief:
+      bentuk cembung dan cekung terlihat terbalik bila bayangan menjadi petunjuk kedalaman yang utama, paling kuat bila
+      cahaya datang dari selatan, berlawanan dengan anggapan pengamat bahwa cahaya datang dari atas (ledger L69).
+
+      ## 3. Gambar
+
+      **Dua gradasi yang bertemu di muka laut.** Panel a mewarnai daratan dengan sembilan kelas YlOrBr dari ColorBrewer dan
+      laut dengan sembilan kelas Blues, keduanya makin gelap menjauhi muka laut (D16, D17), keduanya lebih terang di
+      pesisir, tempat garis pantai digambar karena dua kelas paling terang sama-sama hampir putih. Setiap gradasi bersifat
+      sekuensial dan melangkah merata dalam kecerahan (D13), dan keduanya ditandai aman bagi buta warna (D19). Legendanya
+      adalah dua batang warna dengan kelas sama lebar, sehingga setiap kelas dapat ditemukan berapa pun rentangnya dalam
+      meter.
+
+      **Cahaya dari utara-barat laut.** Bayangan memakai cahaya dari 337,5 derajat pada 45 derajat di atas cakrawala (D29),
+      dengan eksagerasi vertikal 10, dan dibaurkan secara lembut ke dalam warna agar setiap kelas tetap dapat dikenali.
+      Bayangan tetap mencerahkan dan menggelapkan warna, itulah sebabnya batang warna menampilkan kelas tanpa bayangan.
+
+      **Alasannya, ditampilkan.** Panel b dan c menampilkan gunung-gunung api yang sama di Jawa Tengah, berbayang abu-abu,
+      disinari dari utara-barat laut dan dari selatan-tenggara. Pembaca dapat membandingkan keduanya langsung. Kotak di
+      panel a menandai wilayahnya.
+
+      **Elemen peta.** Lintang dan bujur, skala batang, dan panah utara (D31), pada proyeksi plate carrée seperti peta-peta
+      sebelumnya, yang distorsinya pada lintang ini diukur di Bab 6 sebesar beberapa persen (D27, D28).
+  - n: 13
+    en: "b25e54b32067"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Di panel a gunung-gunung api Jawa berdiri sebagai puncak cokelat tua di sepanjang
+      pulau, dan sebagian besar wilayah Jawa berada di kelas dataran rendah yang pucat. Di utara pantai Laut Jawa hampir
+      putih, kedalamannya di dalam dua kelas pertama. Di selatan pantai dasar laut turun melalui setiap kelas biru sampai
+      pita palung yang gelap, yang sejajar dengan pulau. Bandingkan panel b dan c: pada b kerucut-kerucut terang di sisi
+      kiri atas, sesuai anggapan bahwa cahaya datang dari atas (ledger L69); pada c kerucut yang sama terang di sisi kanan
+      bawah, dan kerucut serta lembah dapat tampak terbalik.
+  - n: 14
+    en: "c7e0638de6b6"
+    id: |-
+      Alasan-alasan di balik gambar ini:
+  - n: 16
+    en: "ef2437434376"
+    id: |-
+      ## Titik periksa
+
+      Sel di bawah berhenti dengan galat jika data atau gambarnya berubah.
+  - n: 18
+    en: "a6ef2903081b"
+    id: |-
+      ## Pemecahan masalah
+
+      | Gejala | Penyebab | Perbaikan |
+      |---|---|---|
+      | Lembah tampak seperti punggungan di mana-mana | Larik tidak dibalik, sehingga utara dan selatan tertukar dan cahaya datang dari selatan | Letakkan baris utara di depan, seperti `zm.values[::-1]` di sini |
+      | Bayangan hampir datar | Tinggi dalam meter, ukuran sel dibiarkan pada nilai bawaan 1 | Berikan `dx` dan `dy` dalam meter, serta eksagerasi vertikal |
+      | Garis pantai menghilang | Kelas daratan dan laut yang paling terang sama-sama hampir putih | Gambar garis pantai di atas citra |
+      | Laut menjadi sian atau dataran rendah menjadi putih | Mode pembauran yang keras seperti `overlay` | Pakai `blend_mode="soft"`, atau turunkan eksagerasinya |
+      | Warna di peta tidak persis sama dengan batang warna | Bayangan mencerahkan dan menggelapkan setiap kelas | Wajar; batang warna menampilkan kelas tanpa bayangan |
+  - n: 19
+    en: "6888c122a64d"
+    id: |-
+      ## Berikutnya
+
+      Palung adalah tempat dasar laut turun; bab berikutnya mengikutinya lebih ke bawah, dengan gempa bumi di bawah Jawa
+      yang digambar dalam penampang melintang palung.

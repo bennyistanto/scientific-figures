@@ -1,0 +1,163 @@
+# Bab 14, edisi Bahasa Indonesia. Build: python tools/i18n.py build 14
+# Review: edit the `id` text; the English of each entry is in i18n/en/ch14.yml under the same n.
+# `en` is the sha1[:12] of the English block; build stops when it no longer matches.
+chapter: 14
+source: en/14-the-calendar-is-a-circle.ipynb
+code:
+  "P = ds.rain.sel(time=slice(\"1991\", \"2020\")).groupby(\"time.month\").mean().values      # 12 x lat x lon": "P = ds.rain.sel(time=slice(\"1991\", \"2020\")).groupby(\"time.month\").mean().values      # 12 x lintang x bujur"
+  "centre = np.degrees(np.angle(z1)) % 360 / 30 + 0.5          # month value in [0.5, 12.5); 1.0 = mid-January": "centre = np.degrees(np.angle(z1)) % 360 / 30 + 0.5          # nilai bulan dalam [0.5, 12.5); 1.0 = pertengahan Januari"
+  "month_class = (np.floor(centre - 0.5).astype(int) % 12) + 1  # 1 = January ... 12 = December": "month_class = (np.floor(centre - 0.5).astype(int) % 12) + 1  # 1 = Januari ... 12 = Desember"
+  "nov_feb = np.isin(np.arange(1, 13), [11, 12, 1, 2]).astype(float)   # equal rain in four months, none otherwise": "nov_feb = np.isin(np.arange(1, 13), [11, 12, 1, 2]).astype(float)   # hujan sama banyak di empat bulan, tidak ada di bulan lain"
+  "#| fig-alt: \"Two maps of Indonesia, 94 E to 142 E and 12 S to 7 N. Top: the month at the centre of the wet season, coloured with a cyclic scheme that runs from light grey in December and January through blue from February to May, dark purple in June and July, red from August to October and light brown in November, with a ring legend of the twelve months at the right. Java, Nusa Tenggara, southern Sumatra and most of Kalimantan are light grey to pale blue, January to February; the west coast of northern Sumatra and north-west Kalimantan are red to brown, October to December; Sulawesi is blue, March to May; parts of Maluku and the Papua highlands are dark, June to July. Small black dots, where R is below 0.1, cluster in the Papua highlands, north-west Kalimantan and northern Sumatra. Bottom: R in nine blues from below 0.05 to above 0.5, darkest along Java, Bali and Nusa Tenggara and palest in Papua, Kalimantan and northern Sumatra.\"": "#| fig-alt: \"Dua peta Indonesia, 94 BT sampai 142 BT dan 12 LS sampai 7 LU. Atas: bulan pusat musim hujan, diwarnai dengan skema siklik yang bergerak dari abu-abu muda di Desember dan Januari melalui biru dari Februari sampai Mei, ungu tua di Juni dan Juli, merah dari Agustus sampai Oktober, dan cokelat muda di November, dengan legenda cincin dua belas bulan di sebelah kanan. Jawa, Nusa Tenggara, Sumatra bagian selatan, dan sebagian besar Kalimantan berwarna abu-abu muda sampai biru pucat, Januari sampai Februari; pantai barat Sumatra bagian utara dan Kalimantan barat laut merah sampai cokelat, Oktober sampai Desember; Sulawesi biru, Maret sampai Mei; sebagian Maluku dan pegunungan Papua gelap, Juni sampai Juli. Titik hitam kecil, di tempat R di bawah 0,1, berkumpul di pegunungan Papua, Kalimantan barat laut, dan Sumatra bagian utara. Bawah: R dalam sembilan warna biru dari di bawah 0,05 sampai di atas 0,5, paling gelap di sepanjang Jawa, Bali, dan Nusa Tenggara dan paling pucat di Papua, Kalimantan, dan Sumatra bagian utara.\""
+  "shown = np.where(np.isfinite(R), month_class, np.nan)      # one class per month": "shown = np.where(np.isfinite(R), month_class, np.nan)      # satu kelas per bulan"
+  "norm_m = mpl.colors.Normalize(0.5, 12.5)                    # month m gets the colour at the middle of its twelfth": "norm_m = mpl.colors.Normalize(0.5, 12.5)                    # bulan m mendapat warna di tengah seperduabelasnya"
+  "fk.show_reasons(\"wet-season-timing\")": "fk.show_reasons(\"wet-season-timing\", lang=\"id\")"
+cells:
+  - n: 0
+    en: "3ac41328fe09"
+    id: |-
+      ---
+      title: "Bab 14: Kalender adalah lingkaran"
+      glance:
+        build: "dua peta Indonesia: kapan pusat musim hujan, sebagai rata-rata sirkular bulan yang diwarnai dengan skema siklik dan cincin sebagai legenda, dan seberapa terpusat hujan dalam waktu"
+        needs: "Bab 1 sampai 13; file netCDF di data/, sudah ada di repositori"
+        time: "kurang dari 15 detik saat diuji (Windows 11)"
+        level: "menengah"
+        principles: "D13, D15, D19, D31, D40"
+      ---
+  - n: 1
+    en: "054ed187decf"
+    id: |-
+      # Bab 14: Kalender adalah lingkaran
+
+      Bab 6 menanyakan seberapa banyak hujan turun di setiap bulan. Bab ini menanyakan kapan bagian basah dalam setahun
+      jatuh, sebagai satu angka per tempat, dan seberapa kuat hujan terkumpul di dalamnya. Kedua pertanyaan itu menemui
+      fakta yang sama dengan yang ditemui MJO di Bab 12: kalender berputar balik. Desember bersebelahan dengan Januari, dan
+      rata-rata yang melupakan hal ini akan menaruh musim hujan sebuah tempat yang basah dari November sampai Februari di
+      bulan Juni.
+  - n: 2
+    en: "31f241c90589"
+    id: |-
+      **Tujuan pembelajaran.** Di akhir bab ini Anda akan dapat:
+
+      - menghitung pusat musim hujan sebagai rata-rata sirkular bulan yang diberi bobot curah hujan, beserta panjang
+        resultannya R;
+      - memilih skema warna siklik untuk besaran sirkular, mengukurnya, dan menggambar legendanya sebagai cincin;
+      - menunjukkan di mana arah rata-rata kurang bermakna, alih-alih mewarnainya seperti tempat lain.
+  - n: 3
+    en: "732c66de15e0"
+    id: |-
+      **Sebelum menjalankan** bab ini, jalankan Bab 2 sekali. File bulanan CHIRPS v3 pada 0,25 derajat dari Bab 9,
+      `data/chirps3-idn-monthly-1981-2025-025.nc`, adalah satu-satunya yang diperlukan.
+  - n: 5
+    en: "0db32eac7839"
+    id: |-
+      ## 1. Pusat musim hujan
+
+      Setiap bulan menjadi sebuah sudut: setahun adalah lingkaran 360 derajat dan bulan *m* terletak di tengah
+      seperduabelasnya, (*m* - 0,5) × 30 derajat. Bulan-bulan dianggap sama panjang, penyederhanaan paling banyak tiga
+      hari. Setiap bulan lalu menjadi vektor yang menunjuk ke sudutnya, sepanjang rata-rata curah hujannya untuk
+      1991-2020. Rata-rata vektor-vektor itu, dibagi totalnya, memberi dua angka (ledger L111):
+
+      - **arah rata-rata**, dibaca kembali sebagai bulan: pusat musim hujan;
+      - **panjang resultan R**, antara 0 dan 1: 1 jika seluruh hujan jatuh dalam satu bulan, mendekati 0 jika hujan
+        tersebar merata sepanjang tahun.
+
+      Berens (2009) menambahkan peringatan yang penting di sini: R yang mendekati 0 tidak berarti hujan tersebar merata.
+      Dua musim hujan yang berjarak setengah tahun juga saling meniadakan (ledger L111). Harmonik kedua, rata-rata yang sama
+      dengan setiap sudut dikalikan dua, menangkap kasus itu: nilainya besar bila hujan memiliki dua puncak yang berjarak
+      enam bulan.
+  - n: 7
+    en: "6fe1073002ab"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Baris terakhir adalah alasan lingkaran: tempat yang hujannya hanya dari November
+      sampai Februari memiliki bulan rata-rata aritmetika 6,5, tengah musim kemarau, dan rata-rata sirkular 12,5,
+      pergantian tahun, tempat hujannya berada.
+
+      Di seluruh Indonesia pusat musim hujan jatuh di Januari untuk 30% sel dan di Februari untuk 28%; Desember, Maret,
+      dan bulan-bulan dari April sampai November berbagi sisanya. R kecil hampir di mana-mana: mediannya 0,16, dan hanya 9%
+      sel mencapai 0,4, hampir semuanya di Jawa dan Nusa Tenggara, di sekitar 120 BT, 8 LS, tempat Bab 6 menunjukkan musim
+      kemarau yang panjang. Satu dari lima sel memiliki R di bawah 0,1, sebagian besar di Indonesia timur, di sekitar
+      126 BT, 1 LS; pada sekitar separuhnya harmonik kedua lebih kuat, jadi tempat-tempat ini sering kali memiliki dua musim
+      hujan, bukan tanpa musim hujan. Aldrian dan Susanto (2003) menemukan variabilitas setengah tahunan di dua dari tiga
+      wilayah curah hujan mereka (ledger L107).
+
+      Bab 6 menghitung Desember sebagai bulan tunggal terbasah untuk 24% sel; di sini Januari dan Februari yang memimpin.
+      Kedua ukuran itu berbeda: bulan terbasah adalah puncaknya, rata-rata sirkular adalah pusat massa seluruh tahun, yang
+      tertarik ke arah bulan-bulan di kedua sisinya.
+
+      ## 2. Skema warna yang berputar balik
+
+      Pusat musim hujan adalah besaran sirkular, sehingga skema warnanya harus berputar balik: Desember harus bersebelahan
+      dengan Januari dalam warna sebagaimana dalam waktu, dan skema itu tidak boleh memiliki ujung (D15, D40). Peta warna
+      siklik dimulai dan diakhiri dengan warna yang sama (ledger L114). `twilight` milik matplotlib adalah salah satunya:
+      warnanya berubah dari abu-abu muda melalui biru ke gelap lalu naik kembali melalui merah, sehingga kecerahannya naik
+      dan turun satu kali. Pemeriksaan di bawah mengukurnya, dengan sampel di tengah setiap bulan.
+  - n: 9
+    en: "6f9e3e38e613"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Kedua ujung `twilight` cocok dalam 0,3 satuan CIE76 di setiap tampilan: skema ini
+      berputar balik. Kecerahannya turun dari 85 di Januari sampai sekitar 15 di Juni dan Juli lalu naik lagi ke 84 di
+      Desember. Ada dua konsekuensi yang menyertai setiap skema dengan bentuk seperti ini, dan keduanya diukur di atas:
+
+      - **Bulan-bulan dengan kecerahan sama** terletak di sisi berlawanan dari bagian tengah yang gelap (Januari dan
+        November, Februari dan Oktober, dan seterusnya) dan hanya dibedakan oleh rona: biru lawan merah. Bulan-bulan itu
+        tetap berjarak sedikitnya 23,5 satuan CIE76 di setiap tampilan simulasi, jadi konsekuensi ini kecil.
+      - **Bulan yang bertetangga** berjarak sekitar 11 satuan CIE76 pada penglihatan normal, tepat di atas batas minimum
+        10 untuk kelas yang dipakai di sini, dan di bawahnya pada simulasi protan (9,7) dan tritan (7,6). Dua belas kelas
+        dalam satu putaran kecerahan sudah mendekati batas yang dapat dipisahkan sebuah skema.
+
+      Karena itu peta memakai dua belas kelas bulan, tetapi legendanya membantu pembaca: sebuah cincin, bulan-bulan
+      mengelilingi lingkaran sesuai urutan kalender, dengan warna yang sama. Bilah warna yang lurus akan memotong lingkaran
+      di Desember dan menaruh Januari dan Desember di ujung yang berlawanan.
+
+      ## 3. Menyatakan di mana rata-rata kurang bermakna
+
+      Di tempat R kecil, arah rata-rata bertumpu pada selisih kecil antara vektor-vektor besar yang saling berlawanan, dan
+      di tempat dengan dua musim hujan arahnya menunjuk ke antara keduanya, bukan ke salah satunya. Mewarnai sel-sel itu
+      seperti sel lainnya akan mengklaim musim hujan yang tidak ada. Peta menandai setiap sel dengan R di bawah 0,1 dengan
+      titik hitam kecil, seperti Bab 9 menandai korelasi yang gagal dalam ujinya, dan panel kedua memetakan R itu sendiri,
+      dengan Blues sembilan kelas dari ColorBrewer, sekuensial, lebih gelap untuk musim yang lebih terpusat (D13, D15).
+  - n: 11
+    en: "a971326e938b"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Peta atas membelah kepulauan. Di Jawa, Nusa Tenggara, Sumatra bagian selatan,
+      dan sebagian besar Kalimantan pusat musim hujan jatuh di Januari atau Februari, warna-warna paling terang. Di
+      sepanjang pantai barat Sumatra bagian utara dan di Kalimantan barat laut pusatnya jatuh dari Oktober sampai Desember,
+      merah dan cokelat; di Sulawesi dari Maret sampai Mei, biru; dan di sebagian Maluku dan pegunungan Papua di Juni atau
+      Juli, yang paling gelap. Banyak dari sel-sel itu bertitik, dan peta bawah menunjukkan sebabnya: di pegunungan Papua,
+      Kalimantan barat laut, dan Sumatra bagian utara R sebagian besar sekitar atau di bawah 0,15, jadi hujan tersebar di
+      sebagian besar tahun dan pusatnya adalah pernyataan yang lemah. Biru paling gelap di peta bawah, di sepanjang Jawa,
+      Bali, dan Nusa Tenggara, adalah tempat satu musim mendominasi, sebagaimana ditunjukkan dua belas peta di Bab 6 dengan
+      musim kemarau yang panjang dan pucat.
+
+      Tidak satu pun peta dapat dibaca tanpa yang lain. Itulah pelajaran umum rata-rata sirkular: laporkan R-nya, atau
+      arahnya mengklaim lebih dari yang dimuat data.
+  - n: 12
+    en: "c7e0638de6b6"
+    id: |-
+      Alasan-alasan di balik gambar ini:
+  - n: 14
+    en: "ef2437434376"
+    id: |-
+      ## Titik periksa
+
+      Sel di bawah berhenti dengan galat jika data atau gambarnya berubah.
+  - n: 16
+    en: "322a2faac064"
+    id: |-
+      ## Pemecahan masalah
+
+      | Gejala | Penyebab | Perbaikan |
+      |---|---|---|
+      | Legenda cincin berputar berlawanan arah jarum jam atau dimulai di kanan | Sumbu polar dimulai di arah jam 3 dan berputar berlawanan arah jarum jam | `set_theta_zero_location("N")` dan `set_theta_direction(-1)` |
+      | Desember dan Januari mendapat warna yang sangat berbeda | Skema sekuensial dipakai untuk besaran sirkular | Pakai skema siklik seperti `twilight` |
+      | RuntimeWarning tentang pembagian di sel-sel pertama | Sel laut tidak memiliki data hujan, jadi 0/0 | Wajar; sel-sel itu tetap kosong |
+  - n: 17
+    en: "609d7fdbc6bf"
+    id: |-
+      ## Berikutnya
+
+      Bagian V beralih dari hujan ke sungai. Hujan menyebabkan aliran sungai, tetapi dengan penundaan dan peredaman yang
+      bergantung pada daerah aliran sungainya. Bab berikutnya menggambar hidrograf dengan hujan di atasnya, berbagi satu
+      sumbu waktu, tanpa sumbu y kedua.

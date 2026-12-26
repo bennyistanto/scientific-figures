@@ -1,0 +1,167 @@
+# Bab 16, edisi Bahasa Indonesia. Build: python tools/i18n.py build 16
+# Review: edit the `id` text; the English of each entry is in i18n/en/ch16.yml under the same n.
+# `en` is the sha1[:12] of the English block; build stops when it no longer matches.
+chapter: 16
+source: en/16-how-fast-javas-rivers-answer.ipynb
+code:
+  ? "#| fig-alt: \"Three panels. a: a map of Java from 105.5 to 115 E with the level-7 river basin units outlined; fifteen units are filled in four classes from pale lilac to dark purple by the lag between rain and discharge, 0, 1, 2 and 3 days, the largest units in east Java at 2 days, one large unit in west Java at 3 days, most smaller units in the south at 1 day and one at 0 days; seventeen units are hatched grey and labelled in the legend as GloFAS returned another river; latitude and longitude labels, a 100 km scale bar and a north arrow. b: GloFAS mean discharge against HydroRIVERS mean discharge, both on logarithmic axes from 0.5 to 1000 cubic metres per second, with a line of equality and a shaded band of a factor of 2; fifteen filled dark purple circles inside the band, fourteen open grey circles far below it, between about 1 and 12 cubic metres per second, and two above it. c: lag in days, 0 to 3, against upstream area on a logarithmic axis from 300 to 20 000 square kilometres; small basins at 1 day, large ones at 2 and one at 3.\""
+  : "#| fig-alt: \"Tiga panel. a: peta Jawa dari 105,5 sampai 115 BT dengan batas unit DAS level 7; lima belas unit diisi dalam empat kelas dari ungu muda sampai ungu tua menurut jeda antara hujan dan debit, 0, 1, 2, dan 3 hari, unit-unit terbesar di Jawa Timur pada 2 hari, satu unit besar di Jawa Barat pada 3 hari, sebagian besar unit yang lebih kecil di selatan pada 1 hari dan satu pada 0 hari; tujuh belas unit diarsir abu-abu dan diberi label di legenda sebagai GloFAS memberikan sungai lain; label lintang dan bujur, skala batang 100 km, dan panah utara. b: debit rata-rata GloFAS terhadap debit rata-rata HydroRIVERS, keduanya pada sumbu logaritmik dari 0,5 sampai 1.000 meter kubik per detik, dengan garis kesamaan dan pita berarsir faktor 2; lima belas lingkaran ungu tua penuh di dalam pita, empat belas lingkaran abu-abu terbuka jauh di bawahnya, antara sekitar 1 dan 12 meter kubik per detik, dan dua di atasnya. c: jeda dalam hari, 0 sampai 3, terhadap luas hulu pada sumbu logaritmik dari 300 sampai 20.000 kilometer persegi; DAS kecil pada 1 hari, yang besar pada 2 dan satu pada 3.\""
+  "a.set_ylabel(\"\")                                   # geopandas adds axis titles the map does not need": "a.set_ylabel(\"\")                                   # geopandas menambahkan judul sumbu yang tidak diperlukan peta"
+  "fk.show_reasons(\"java-basin-lag\")": "fk.show_reasons(\"java-basin-lag\", lang=\"id\")"
+cells:
+  - n: 0
+    en: "fd1a2ae7589c"
+    id: |-
+      ---
+      title: "Bab 16: Seberapa cepat sungai-sungai Jawa menjawab"
+      glance:
+        build: "peta DAS di Jawa yang diwarnai menurut jeda antara hujan dan debit sungai, dengan pemeriksaan apakah sungai yang dimodelkan memang sungai yang dimaksud, dan jeda itu diplot terhadap ukuran DAS"
+        needs: "Bab 1 sampai 15; data/java-basins-lev07.geojson dan data/java-basins-daily-2010-2019.nc, sudah ada di repositori"
+        time: "kurang dari 30 detik saat diuji (Windows 11)"
+        level: "menengah"
+        principles: "D11, D15, D20, D22"
+      ---
+  - n: 1
+    en: "2b720221ec75"
+    id: |-
+      # Bab 16: Seberapa cepat sungai-sungai Jawa menjawab
+
+      Bab 15 mengukur berapa lama satu sungai, Bengawan Solo, menjawab hujan di hulunya: sekitar dua hari. Bab ini
+      mengajukan pertanyaan yang sama untuk setiap DAS besar di Jawa sekaligus dan menggambar jawabannya sebagai peta.
+
+      Peta banyak DAS memerlukan satu angka per DAS, dan satu pemeriksaan per DAS. Debit di sini dimodelkan, bukan diukur,
+      dan berasal dari layanan yang memilihkan sungainya untuk Anda. Sebelum memetakan apa pun, bab ini menguji apakah
+      sungai yang didapat adalah sungai yang diminta. Uji itu menyisihkan sekitar separuh DAS, dan peta menampilkannya
+      sebagai disisihkan, bukan menyembunyikannya.
+  - n: 2
+    en: "e0b42fbbc923"
+    id: |-
+      **Tujuan pembelajaran.** Di akhir bab ini Anda akan dapat:
+
+      - menguji deret sungai hasil model terhadap estimasi yang independen sebelum memakainya;
+      - mengukur jeda untuk banyak DAS sekaligus, dan menghubungkannya dengan ukuran DAS pada sumbu logaritmik;
+      - memetakan sedikit kelas berurutan, dan menandai unit yang gagal pemeriksaan dengan arsiran, bukan membiarkannya
+        kosong.
+  - n: 3
+    en: "b21682b69230"
+    id: |-
+      **Sebelum menjalankan** bab ini, jalankan Bab 2 sekali. Dua file diperlukan, keduanya di `data/`, keduanya
+      dibuat oleh `data/make_java_basins.py`:
+
+      - `java-basins-lev07.geojson`: sub-DAS level 7 dari HydroBASINS yang pusatnya terletak di Jawa, tanpa jalur pesisir
+        (ledger L118). Setiap unit memuat luas hulunya, ruas outlet dari HydroRIVERS dengan debit rata-rata jangka
+        panjangnya (ledger L119), serta sel dan debit rata-rata yang diberikan GloFAS. Batasnya disederhanakan, dan menyertakan pemberitahuan WWF, di `data/hydrosheds-notice.txt`.
+      - `java-basins-daily-2010-2019.nc`: hujan harian CHIRPS v3 yang dirata-ratakan atas seluruh wilayah hulu setiap unit
+        (ledger L89, L91), dan debit harian GloFAS v4 dari Open-Meteo Flood API (ledger L115, L116).
+
+      Periodenya 2010-2019, separuh periode Bab 15, karena Open-Meteo menghitung setiap dua minggu data di satu titik
+      sebagai satu panggilan, terhadap batas gratis 10.000 panggilan sehari (ledger L117): dua puluh tahun untuk setiap DAS
+      tidak akan muat dalam sehari.
+  - n: 5
+    en: "31024cce1359"
+    id: |-
+      **Lihat dulu sebelum lanjut.** 32 unit, dari 435 sampai hampir 16.000 km² luas hulu, sepuluh tahun hari. Satu
+      unit tidak memiliki debit sama sekali: API memberikan deret kosong untuknya.
+
+      ## 1. Apakah model menemukan sungainya?
+
+      Flood API memberikan debit sungai terbesar dalam jarak sekitar 5 km dari titik yang diminta, dan memperingatkan
+      bahwa sungai yang dipilihnya mungkin bukan yang dimaksud (ledger L116). Skrip meminta di ujung hulu ruas utama
+      setiap unit. HydroRIVERS memberikan estimasi independen untuk debit rata-rata ruas yang sama, dari model yang
+      berbeda (WaterGAP) dan periode yang berbeda (1971-2000, ledger L119). Keduanya tidak harus sama persis, tetapi
+      sungai yang salah pilih berbeda jauh lebih besar daripada perbedaan dua model. Sel di bawah membandingkannya.
+  - n: 7
+    en: "0fcdd500619a"
+    id: |-
+      Lima belas unit cocok dalam faktor 2. Empat belas mendapat antara 0,4% dan 6% dari debit yang diharapkan: API
+      memberikan anak sungai kecil di dekat titik itu, bukan sungai utamanya. Satu mendapat delapan kali terlalu banyak,
+      sungai yang lebih besar di dekatnya; satu mendapat 2,2 kali; satu tidak mendapat apa-apa. Kegagalannya bukan hanya
+      pada DAS kecil: termasuk unit lebih dari 3.000 km².
+
+      Meminta ulang di ujung hilir ruas, atau dengan opsi API untuk memilih sel daratan, memberikan sel GloFAS yang sama
+      untuk kasus-kasus yang dicoba saat data dibuat (`data/make_java_basins.py`). Tanpa cara untuk mengarahkan layanan
+      itu, sisa bab ini memakai 15 unit yang lolos dan menampilkan 17 lainnya sebagai gagal.
+
+      Faktor 2 adalah uji yang kasar. Uji ini menangkap sungai yang salah, yang meleset dengan faktor sekitar 8 atau lebih
+      pada 16 dari 17 kegagalan. Uji ini tidak menangkap model yang menyimulasikan sungai yang benar dengan buruk, dan
+      unit dengan 2,2 kali mungkin kasus seperti itu, bukan sungai lain.
+
+      ## 2. Jeda, DAS demi DAS
+
+      Seperti pada Bab 15, siklus musiman dihilangkan dulu, dengan mengurangkan rata-rata sepuluh tahun setiap hari
+      kalender dari hujan dan debit, sehingga korelasi mengukur kejadian dari hari ke hari, bukan musim basah dan kering
+      yang sama-sama dialami. Untuk setiap unit yang cocok, sel di bawah mencari jeda, dari 0 sampai 10 hari, ketika hujan
+      dan debit sesudahnya paling berkorelasi.
+  - n: 9
+    en: "58e52453d687"
+    id: |-
+      Setiap unit yang cocok menjawab dalam tiga hari. Dari sembilan unit sampai sekitar 2.200 km², enam menjawab sesudah
+      satu hari, dua sesudah dua hari, dan satu pada hari yang sama; dari enam unit di atas 3.000 km², lima menjawab sesudah
+      dua hari dan satu sesudah tiga hari. Korelasi peringkat antara jeda dan luas hulu adalah 0,66 atas 15 unit, kecil
+      kemungkinannya muncul dari kebetulan saja (p di bawah 0,01), meskipun dengan unit sesedikit ini dan jeda yang
+      dihitung dalam hari bulat, kecenderungannya kasar. Air dari DAS yang lebih besar harus menempuh jarak lebih jauh ke
+      outlet, yang akan memberi pola ini; data ini menunjukkan polanya, bukan perjalanan airnya.
+
+      Korelasi terbaiknya sedang, 0,29 sampai 0,43: hujan sehari yang dirata-ratakan atas satu DAS menjelaskan sebagian
+      kecil debit hari-hari berikutnya, seperti pada Bab 15.
+
+      ## 3. Gambar
+
+      **Petakan kelasnya, tandai kegagalannya.** Panel a mewarnai setiap unit yang cocok menurut jedanya. Hanya ada empat
+      nilai, 0 sampai 3 hari, sehingga menjadi empat kelas Purples sekuensial dari ColorBrewer, terang untuk jawaban cepat
+      dan gelap untuk jawaban lambat (D15, D18, D22). Bukan YlGnBu, yang dipakai Bab 6 untuk curah hujan: jeda bukan jumlah
+      hujan, dan dalam satu rangkaian gambar sebuah skema warna sebaiknya mempertahankan satu makna (D25; Bab 22 memeriksa
+      hal ini di seluruh tutorial). Ke-17 unit yang gagal pemeriksaan tidak dibiarkan putih, yang akan
+      dibaca pembaca sebagai "tidak ada sungai" atau jawaban cepat: unit itu mendapat arsiran abu-abu dan entri legendanya
+      sendiri (D20).
+
+      **Pemeriksaannya, digambar.** Panel b memplot debit rata-rata GloFAS terhadap HydroRIVERS pada sumbu logaritmik
+      (D11), dengan garis kesamaan dan pita faktor 2 di kedua sisinya. Unit yang cocok berada di dalam pita sebagai
+      lingkaran penuh; yang gagal sebagai lingkaran abu-abu terbuka jauh di bawah atau di atasnya. Pembaca dapat melihat
+      mengapa separuh peta diarsir.
+
+      **Polanya.** Panel c memplot jeda terhadap luas hulu, lagi-lagi pada sumbu logaritmik karena luasnya membentang
+      lebih dari faktor 30. Titik dengan jeda yang sama dan luas yang mirip saling menumpuk, sehingga masing-masing
+      digambar terbuka.
+
+      **Elemen peta.** Panel a memiliki lintang dan bujur, skala batang, dan panah utara (D31), pada proyeksi plate carrée
+      yang sama dengan peta-peta Jawa sebelumnya, yang distorsinya pada lintang ini diukur di Bab 6 sebesar beberapa persen
+      (D27, D28). Unit bersarang diwarnai menurut outletnya sendiri: unit di hilir mencerminkan jeda semua air yang sampai
+      kepadanya, bukan hanya dari wilayahnya sendiri.
+  - n: 11
+    en: "c1c8d6ac2b2c"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Di panel a unit-unit cocok terbesar, di Jawa Timur antara sekitar 111,5 dan
+      113 BT, menjawab sesudah dua hari, satu unit besar di Jawa Barat sesudah tiga hari, dan sebagian besar unit yang
+      lebih kecil di selatan sesudah satu hari. Separuh peta diarsir, dan panel b menunjukkan mengapa: empat belas unit itu
+      mendapat debit sekitar 17 sampai 250 kali lebih kecil daripada yang diharapkan HydroRIVERS, dua mendapat lebih, dan
+      satu tidak mendapat apa-apa. Panel c menunjukkan kecenderungan dengan ukuran dan betapa sedikit unit yang
+      mendukungnya.
+  - n: 12
+    en: "c7e0638de6b6"
+    id: |-
+      Alasan-alasan di balik gambar ini:
+  - n: 14
+    en: "ef2437434376"
+    id: |-
+      ## Titik periksa
+
+      Sel di bawah berhenti dengan galat jika data atau gambarnya berubah.
+  - n: 16
+    en: "c928662617dd"
+    id: |-
+      ## Pemecahan masalah
+
+      | Gejala | Penyebab | Perbaikan |
+      |---|---|---|
+      | Debit sebuah DAS mendekati nol sepanjang tahun | API memberikan anak sungai kecil di dekat titik itu | Bandingkan dengan HydroRIVERS, seperti pada bagian 1, dan tandai DAS itu |
+      | Setiap DAS memiliki jeda yang sama | Siklus musiman tidak dihilangkan | Kurangkan dulu rata-rata setiap hari kalender |
+      | Arsiran tidak tampak di PDF | Warna arsiran mengikuti warna tepi, yang disetel none | Beri unit yang gagal warna tepi, seperti di sini |
+      | Open-Meteo menjawab dengan HTTP 429 | Batas per menit, per jam, atau per hari tercapai | Skrip data menunggu dan melanjutkan dari cache-nya |
+  - n: 17
+    en: "d42b82dbc0c1"
+    id: |-
+      ## Berikutnya
+
+      Hujan yang menaikkan sungai juga dapat meruntuhkan lereng. Bab berikutnya beralih dari debit ke longsor, dan
+      bertanya berapa banyak hujan, selama berapa lama, yang mendahului longsor di Jawa.

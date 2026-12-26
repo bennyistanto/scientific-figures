@@ -1,0 +1,157 @@
+# Bab 11, edisi Bahasa Indonesia. Build: python tools/i18n.py build 11
+# Review: edit the `id` text; the English of each entry is in i18n/en/ch11.yml under the same n.
+# `en` is the sha1[:12] of the English block; build stops when it no longer matches.
+chapter: 11
+source: en/11-a-temperature-section-from-argo.ipynb
+code:
+  "#| fig-alt: \"Three panels. Left: a map from 103 E to 117 E and 26 S to 5 S with the coast of Java and Nusa Tenggara at the top and north-west Australia at the lower right, and 4570 small blue dots inside a box from 105 to 115 E and 25 to 8 S, dense in the south and thinning towards Java. Middle and right: temperature sections for December-February and July-September, latitude 25 S to 8 S across with Java to the right and pressure 0 to 400 dbar downwards, with bars above each giving the number of profiles per 1-degree band (13 to 140). Colours run from pale yellow below 14 C at depth to dark red above 28 C at the surface. A black line marks the 20 C isotherm: in December-February it lies between about 110 and 170 dbar; in July-September it lies near 150-185 dbar in the south and rises to about 90 dbar near Java. The surface is darker red in December-February.\"": "#| fig-alt: \"Tiga panel. Kiri: peta dari 103 BT sampai 117 BT dan 26 LS sampai 5 LS dengan pantai Jawa dan Nusa Tenggara di bagian atas dan Australia barat laut di kanan bawah, serta 4.570 titik biru kecil di dalam kotak dari 105 sampai 115 BT dan 25 sampai 8 LS, rapat di selatan dan menipis ke arah Jawa. Tengah dan kanan: penampang suhu untuk Desember-Februari dan Juli-September, lintang 25 LS sampai 8 LS mendatar dengan Jawa di kanan dan tekanan 0 sampai 400 dbar ke bawah, dengan batang di atas masing-masing yang memberi jumlah profil per pita 1 derajat (13 sampai 140). Warna berubah dari kuning pucat di bawah 14 C di kedalaman sampai merah tua di atas 28 C di permukaan. Garis hitam menandai isoterm 20 C: pada Desember-Februari terletak antara sekitar 110 dan 170 dbar; pada Juli-September terletak sekitar 150-185 dbar di selatan dan naik sampai sekitar 90 dbar dekat Jawa. Permukaan lebih merah tua pada Desember-Februari.\""
+  "km_across = 17 * 111.32                                   # 17 degrees of latitude": "km_across = 17 * 111.32                                   # 17 derajat lintang"
+  "exaggeration = (h_mm / 0.4) / (w_mm / km_across)          # mm per km down / mm per km across, 400 dbar ~ 0.4 km": "exaggeration = (h_mm / 0.4) / (w_mm / km_across)          # mm per km ke bawah / mm per km mendatar, 400 dbar ~ 0.4 km"
+  "fk.show_reasons(\"argo-java-section\")": "fk.show_reasons(\"argo-java-section\", lang=\"id\")"
+cells:
+  - n: 0
+    en: "f487c37de27a"
+    id: |-
+      ---
+      title: "Bab 11: Penampang suhu dari pelampung Argo"
+      glance:
+        build: "penampang suhu laut di selatan Jawa, lintang mendatar dan tekanan ke bawah, dari 4.570 profil Argo, untuk musim hujan dan musim kemarau, dengan jumlah sampel ditampilkan di sampingnya"
+        needs: "Bab 1 sampai 10; file netCDF di data/, sudah ada di repositori"
+        time: "kurang dari 15 detik saat diuji (Windows 11)"
+        level: "menengah"
+        principles: "D8, D9, D13, D15, D25, D31"
+      ---
+  - n: 1
+    en: "3ec538a91d11"
+    id: |-
+      # Bab 11: Penampang suhu dari pelampung Argo
+
+      Bab 10 menggambar permukaan laut. Sebagian besar panas lautan, dan struktur yang memindahkannya, berada di bawah
+      permukaan. Di lepas pantai selatan Jawa, Samudra Hindia menerima air yang telah melintasi kepulauan, dan
+      lapisan-lapisannya berubah mengikuti monsun. Bab ini menggambarnya sebagai penampang: irisan melalui lautan dengan
+      jarak mendatar di halaman dan tekanan ke bawah.
+
+      Datanya berasal dari Argo, program internasional pelampung pemrofil yang datanya bebas dipakai tanpa batasan
+      (ledger L108). Sebuah pelampung mengukur profil suhu terhadap tekanan; beberapa ribu profil, dari banyak pelampung
+      dan tanggal, tersebar di laut, harus menjadi satu gambar. Melakukannya dengan jujur adalah pokok bab ini.
+  - n: 2
+    en: "a7281e39e830"
+    id: |-
+      **Tujuan pembelajaran.** Di akhir bab ini Anda akan dapat:
+
+      - mengubah profil yang tersebar menjadi penampang bergrid, serta memilih ukuran kelompok dan ringkasannya dari data;
+      - menunjukkan berapa profil yang mendasari setiap kolom, agar pembaca dapat menilainya;
+      - menggambar penampang dengan tekanan yang bertambah ke bawah dan menyatakan pembesaran vertikalnya.
+  - n: 3
+    en: "fb35e066b8b6"
+    id: |-
+      **Sebelum menjalankan** bab ini, jalankan Bab 2 sekali. File `data/argo-java-profiles-2020-2024.nc` dibuat oleh
+      `data/make_argo_java_section.py`, yang meminta profil di kotak 105-115 BT, 25-5 LS, 2020-2024, dari server data
+      Argo milik Ifremer, dan hanya mempertahankan nilai terkoreksi (adjusted) yang ditandai baik (sekitar 16 MB diunduh,
+      0,8 MB disimpan). Setiap profil diinterpolasi ke 10, 20, ..., 500 dbar, dan sebuah level dibiarkan kosong alih-alih
+      menjembatani celah yang lebih lebar dari 25 dbar.
+  - n: 5
+    en: "6e40f9c48609"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Ada 4.570 profil dari 80 pelampung. Setiap bulan kalender memiliki antara 352 dan
+      402 profil, sehingga musim-musim dapat dibandingkan secara adil. Tahun-tahunnya tidak: jumlahnya turun dari 1.357
+      pada 2020 menjadi 576 pada 2024. File ini hanya mempertahankan nilai terkoreksi yang ditandai baik, dan kami belum
+      memeriksa mengapa tahun-tahun belakangan lebih sedikit; penampang dari kelima tahun bersama-sama lebih berbobot
+      pada tahun-tahun awal, dan keterangan gambar harus menyebutkannya. Tidak ada pelampung yang lebih dekat ke Jawa
+      daripada sekitar 7,2 LS, dan hanya 6 profil yang terletak di utara 8 LS: penampang berakhir di sana.
+
+      ## 1. Tekanan, bukan kedalaman
+
+      Pelampung mengukur tekanan, dalam desibar. Mengubahnya menjadi kedalaman memerlukan densitas air di atasnya, dan
+      paket yang melakukannya dengan benar (`gsw`, TEOS-10) tidak terpasang di sini. Keseimbangan hidrostatik memberi
+      besarnya perbedaan: dengan densitas 1.025 kg/m³, nilai yang diasumsikan untuk air laut, 1 dbar (10⁴ Pa) adalah berat
+      10⁴ / (1.025 × 9,81) = 0,99 m air. Sumbu mempertahankan apa yang diukur dan menyatakannya: tekanan dalam dbar, yang di
+      lautan atas ini berbeda sekitar satu persen dari kedalaman dalam meter menurut asumsi kita.
+
+      ## 2. Dari profil yang tersebar ke penampang
+
+      Penampang memerlukan kolom. Profil-profil dikelompokkan ke dalam pita selebar 1 derajat lintang, dari 25 LS sampai
+      8 LS, meliputi seluruh 10 derajat bujur, dan setiap pita mendapat satu suhu per level. Dua pilihan berasal dari data:
+
+      - **Ukuran kelompok.** 4.570 profil yang tersebar di 17 pita memberi sekitar 270 per pita untuk satu tahun dan
+        sekitar 70 per pita untuk satu musim tiga bulan. Pita yang lebih sempit akan menyisakan segelintir profil saja
+        di pita-pita yang paling dekat dengan Jawa.
+      - **Ringkasannya.** Median, bukan rata-rata: satu pelampung dengan sensor rusak akan menggeser rata-rata, dan
+        tanda mutu menangkap sebagian besar kasus seperti itu, tetapi belum tentu semuanya.
+
+      Pita dengan kurang dari 10 profil dibiarkan kosong alih-alih diisi dari tetangganya. Jumlah profil di setiap pita
+      digambar di atas penampang (D8): itu bagian dari bukti, bukan catatan kaki.
+  - n: 7
+    en: "64b392538243"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Setiap pita memiliki sedikitnya 13 profil di setiap musim, jadi tidak ada yang
+      kosong. Isoterm 20 C, penanda yang umum dipakai untuk puncak termoklin, adalah garis yang perlu diikuti. Di pita
+      yang paling dekat dengan Jawa, 8-10 LS, isoterm ini terletak pada 128-130 dbar pada Desember-Februari dan pada
+      86-92 dbar pada Juli-September, sekitar 40 dbar lebih dangkal. Lebih ke selatan, pada 17-21 LS, isoterm ini lebih
+      dalam pada Juli-September daripada Desember-Februari (172-185 dibanding 158-169 dbar), sehingga pada
+      Juli-September isoterm naik ke arah Jawa sekitar 100 dbar sepanjang 8 derajat lintang, dibanding sekitar 40 dbar
+      pada Desember-Februari. Air permukaan lebih dingin pada Juli-September di sepanjang penampang, sekitar 2 C di lepas
+      Jawa dan sekitar 2,3 C pada 24 LS, jadi pendinginan di permukaan tidak khas pantai; naiknya isoterm itulah yang khas.
+
+      Juli-September adalah musim kemarau di Jawa; Hendon (2003) mendapati musim kemarau Indonesia mencapai puncaknya
+      pada bulan Agustus (ledger L106). Air yang naik ke arah pantai adalah pola yang akan dihasilkan oleh upwelling
+      pantai, tetapi bab ini mengukur polanya, bukan penyebabnya: angin dan arus tidak ada dalam data.
+
+      ## 3. Menggambar penampang
+
+      **Tekanan bertambah ke bawah.** Dengan begitu halaman sesuai dengan air: permukaan di atas, laut dalam di bawah,
+      dan lapisan yang naik ke arah pantai juga naik di halaman. Label sumbu menyatakannya.
+
+      **Warna.** Suhu adalah variabel yang sama dengan panel kiri Bab 10, sehingga penampang memakai skema yang sama,
+      YlOrRd dari ColorBrewer, sekuensial, gelap untuk yang hangat (D13, D15). Kelasnya selebar 2 C, dari 14 sampai 28 C,
+      dengan kelas terbuka di bawah 14 dan di atas 28: sembilan warna, jumlah terbanyak yang ditawarkan skema itu. Di
+      bawah sekitar 300 dbar semuanya masuk kelas terendah; penampang ini tentang lautan atas, dan detail di kedalaman
+      sengaja dilepaskan.
+
+      **Kedua musim berbagi satu legenda dan satu set kelas**, sehingga warna yang sama berarti suhu yang sama di kedua
+      panel (D25). Isoterm 20 C digambar sebagai garis dan diberi label pada panel, sehingga perbandingan yang dibuat teks
+      dapat dibuat pada gambar.
+
+      **Peta lokasi** menunjukkan letak profil, sebagai titik, beserta kotak tempat profil-profil itu dipilih. Peta ini
+      bagian dari bukti penampang: pembaca melihat bahwa pelampung meliput bagian selatan kotak dengan baik dan jalur di
+      lepas Jawa hanya tipis. Pada peta, skala dan koordinat berasal dari graticule berlabel (D31).
+  - n: 9
+    en: "4a14b8e511ab"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Panel-panel menunjukkan apa yang dikatakan angka-angka: pada Juli-September
+      lapisan hangat lebih tipis di lepas Jawa dan garis 20 C naik ke arah pantai. Batang di atasnya mengingatkan pembaca
+      bahwa pita-pita yang paling dekat dengan Jawa hanya bertumpu pada beberapa puluh profil masing-masing, sedangkan
+      bagian tengah penampang pada lebih dari seratus.
+
+      Baris terakhir yang dicetak mudah terlupakan. Setiap panel lebarnya sekitar 1.900 km dan dalamnya 0,4 km, digambar
+      dalam sekitar 50 kali 60 mm, sehingga arah vertikal diregangkan hampir 6.000 kali. Kemiringan yang tampak curam di
+      halaman, 100 dbar sepanjang 8 derajat, adalah kenaikan sekitar 1 m dalam 9 km. Penampang selalu membesar-besarkan;
+      keterangan gambar harus menyebutkan seberapa besar.
+  - n: 10
+    en: "c7e0638de6b6"
+    id: |-
+      Alasan-alasan di balik gambar ini:
+  - n: 12
+    en: "ef2437434376"
+    id: |-
+      ## Titik periksa
+
+      Sel di bawah berhenti dengan galat jika data atau gambarnya berubah.
+  - n: 14
+    en: "47b1d43626bf"
+    id: |-
+      ## Pemecahan masalah
+
+      | Gejala | Penyebab | Perbaikan |
+      |---|---|---|
+      | `make_argo_java_section.py` mengembalikan HTTP 503 atau kehabisan waktu | Server ERDDAP sedang sibuk; skrip mencoba ulang tiga kali | Pakai file di `data/`, atau coba lagi nanti |
+      | Eksekusi baru memberi profil sedikit lebih banyak atau lebih sedikit | Data Argo direvisi seiring kendali mutu mode tunda berjalan | Wajar; titik periksa berlaku untuk file di `data/` |
+      | Garis `contour` membuat pemeriksaan melaporkan peta warna tanpa nama | `contour(colors=...)` membuat peta warna tanpa nama | Gambar satu isoterm sebagai garis, seperti di bagian 2 |
+  - n: 15
+    en: "d96e1e31dfbe"
+    id: |-
+      ## Berikutnya
+
+      Bagian IV kembali ke atmosfer dan ke skala waktu yang lebih pendek dari satu musim. Osilasi Madden-Julian membawa
+      periode cuaca basah dan kering melintasi Indonesia setiap satu atau dua bulan, dan dijelaskan oleh sebuah fase yang
+      berputar dalam lingkaran. Bab berikutnya menggambar lingkaran itu.

@@ -1,0 +1,195 @@
+# Bab 21, edisi Bahasa Indonesia. Build: python tools/i18n.py build 21
+# Review: edit the `id` text; the English of each entry is in i18n/en/ch21.yml under the same n.
+# `en` is the sha1[:12] of the English block; build stops when it no longer matches.
+chapter: 21
+source: en/21-is-the-third-dimension-worth-it.ipynb
+code:
+  "# the trench line and the section coordinates of Chapter 20": "# garis palung dan koordinat penampang dari Bab 20"
+  "    \"\"\"Along the trench (km, towards the east-south-east) and across it (km, towards Java).\"\"\"": "    \"\"\"Di sepanjang palung (km, ke arah timur-tenggara) dan melintanginya (km, ke arah Jawa).\"\"\""
+  "    lines[i] = -slab.interp(lon=xr.DataArray(lo), lat=xr.DataArray(la)).values      # km, positive down": "    lines[i] = -slab.interp(lon=xr.DataArray(lo), lat=xr.DataArray(la)).values      # km, positif ke bawah"
+  "#| fig-alt: \"Two 3D views of the same box of earthquakes beneath Java, 1400 km along the trench, 800 km across and 700 km deep, drawn with orthographic projection. a: seen from above the south-west corner at 25 degrees elevation; pale yellow shallow earthquakes form a band that tilts down from the trench side towards Java, orange intermediate ones lie below it, and red deep earthquakes float in clusters near 600 km; grey dots on the floor of the box are the epicentres. The three axes are drawn at different lengths for the same distance. b: the same box seen almost along the trench at 15 degrees elevation; the across-trench axis is squeezed to a narrow strip, the shallow earthquakes form a band near the top, and the deep red clusters lie in a row near 600 km.\"": "#| fig-alt: \"Dua tampilan 3D dari kotak gempa yang sama di bawah Jawa, 1.400 km di sepanjang palung, 800 km melintanginya dan 700 km dalamnya, digambar dengan proyeksi ortografis. a: dilihat dari atas sudut barat daya pada elevasi 25 derajat; gempa dangkal kuning pucat membentuk pita yang miring turun dari sisi palung ke arah Jawa, gempa menengah jingga berada di bawahnya, dan gempa dalam merah melayang berkelompok di dekat 600 km; titik-titik abu-abu di dasar kotak adalah episentrumnya. Ketiga sumbu digambar dengan panjang berbeda untuk jarak yang sama. b: kotak yang sama dilihat hampir di sepanjang palung pada elevasi 15 derajat; sumbu yang melintangi palung terjepit menjadi jalur sempit, gempa dangkal membentuk pita di dekat puncak, dan kelompok gempa dalam merah berbaris di dekat 600 km.\""
+  "SIZES = [2, 7, 22]                                     # marker area in points squared": "SIZES = [2, 7, 22]                                     # luas penanda dalam poin kuadrat"
+  "VIEWS = [(25, -60), (15, -100)]                        # elevation and azimuth, degrees": "VIEWS = [(25, -60), (15, -100)]                        # elevasi dan azimut, derajat"
+  "    ax.set_box_aspect((A1 - A0, X1 - X0, 700), zoom=1.1)          # true proportions": "    ax.set_box_aspect((A1 - A0, X1 - X0, 700), zoom=1.1)          # proporsi sebenarnya"
+  "    else:                                              # in this view matplotlib hides the axis labels behind the box": "    else:                                              # pada tampilan ini matplotlib menyembunyikan label sumbu di balik kotak"
+  "fig3.text(0.515, 0.76, \"Depth (km)\", ha=\"left\", va=\"bottom\")   # panel b: above its depth ticks, placed by eye": "fig3.text(0.515, 0.76, \"Depth (km)\", ha=\"left\", va=\"bottom\")   # panel b: di atas tanda kedalamannya, ditempatkan secara visual"
+  "fk.show_reasons(\"java-slab-3d\")": "fk.show_reasons(\"java-slab-3d\", lang=\"id\")"
+  "#| fig-alt: \"Eight panels in two rows. a: a key map of Java from 103.5 to 117.5 E with seven strips, b to h, each 200 km wide, crossing the island from the trench to the Java Sea, west to east. b to h: seven true-scale sections, distance from the trench from -100 to 700 km against depth from 0 to 700 km, with the earthquakes of each strip coloured by depth zone, pale yellow shallow, orange intermediate and red deep, open circles for default depths, and the black Slab2 line under the strip's centre. In b, the westernmost, the slab dips more gently and reaches 300 km about 500 km from the trench; intermediate earthquakes stop near 250 km and there is one deep event. In c to h the slab is steeper. The deep clusters near 500 to 650 km are largest in e and f, under central and east-central Java, small in d and g, and present in c and h.\"": "#| fig-alt: \"Delapan panel dalam dua baris. a: peta kunci Jawa dari 103,5 sampai 117,5 BT dengan tujuh jalur, b sampai h, masing-masing selebar 200 km, yang melintasi pulau dari palung ke Laut Jawa, dari barat ke timur. b sampai h: tujuh penampang berskala sebenarnya, jarak dari palung dari -100 sampai 700 km terhadap kedalaman dari 0 sampai 700 km, dengan gempa setiap jalur diwarnai menurut zona kedalaman, kuning pucat dangkal, jingga menengah dan merah dalam, lingkaran kosong untuk kedalaman bawaan, dan garis hitam Slab2 di bawah bagian tengah jalur. Di b, yang paling barat, lempeng lebih landai dan mencapai 300 km sekitar 500 km dari palung; gempa menengah berhenti di dekat 250 km dan hanya ada satu gempa dalam. Di c sampai h lempeng lebih curam. Kelompok gempa dalam di dekat 500 sampai 650 km paling besar di e dan f, di bawah Jawa Tengah dan bagian tengah-timur Jawa, kecil di d dan g, dan ada di c dan h.\""
+  "fig.set_layout_engine(\"none\")                          # every panel placed in mm below": "fig.set_layout_engine(\"none\")                          # setiap panel ditempatkan dalam mm di bawah"
+  "def box_mm(x, y, w, h, **kw):                          # x, y of the lower left corner, mm": "def box_mm(x, y, w, h, **kw):                          # x, y sudut kiri bawah, mm"
+  "PH = PW * 700 / (X1 - X0)                              # true scale: 700 km of depth over 800 km of distance": "PH = PW * 700 / (X1 - X0)                              # skala sebenarnya: 700 km kedalaman atas 800 km jarak"
+  "COLS = [13.0, 57.0, 98.5, 140.0]                       # left edge of each column, mm": "COLS = [13.0, 57.0, 98.5, 140.0]                       # tepi kiri setiap kolom, mm"
+  "        t = np.linspace(0, 1, 30)                      # many points per side: straight in km, curved in degrees": "        t = np.linspace(0, 1, 30)                      # banyak titik per sisi: lurus dalam km, melengkung dalam derajat"
+  "fk.show_reasons(\"java-slab-sections\")": "fk.show_reasons(\"java-slab-sections\", lang=\"id\")"
+cells:
+  - n: 0
+    en: "26927293ab2e"
+    id: |-
+      ---
+      title: "Bab 21: Apakah dimensi ketiga sepadan?"
+      glance:
+        build: "tampilan 3D gempa-gempa di bawah Jawa, diukur untuk melihat apa yang dilakukannya pada jarak dan kedalaman, dan tujuh penampang berskala sebenarnya di sepanjang palung yang menggantikannya"
+        needs: "Bab 1 sampai 20; data/usgs-quakes-java.csv, data/slab2-java.nc dan data/etopo1-java.nc, sudah ada di repositori"
+        time: "kurang dari satu menit saat diuji (Windows 11)"
+        level: "menengah"
+        principles: "D30, D44, D37"
+      ---
+  - n: 1
+    en: "906c00922cd9"
+    id: |-
+      # Bab 21: Apakah dimensi ketiga sepadan?
+
+      Bab 20 memotong satu irisan melalui gempa-gempa di bawah Jawa: jalur selebar 300 km di bawah bagian tengah pulau.
+      Lempeng tidak berhenti di tepi jalur itu. Lempeng membentang sepanjang Jawa, dan gempa-gempa di dalamnya adalah titik
+      dengan tiga koordinat: di mana di sepanjang palung, seberapa jauh darinya, dan seberapa dalam. Tampilan 3D menjanjikan
+      untuk menunjukkan semuanya sekaligus.
+
+      Banyak pustaka grafik menggambar tampilan seperti itu dalam beberapa baris, dan hasilnya tampak seperti Bumi. Bab ini
+      menanyakan apakah tampilan itu juga terbaca seperti Bumi. Bab ini membangun tampilan 3D statis terbaik yang dijelaskan
+      literatur, mengukur apa yang dilakukannya pada jarak dan kedalaman di halaman, dan mempertahankannya hanya jika ia
+      menunjukkan sesuatu yang tidak dapat ditunjukkan panel 2D (D30).
+  - n: 2
+    en: "543c152fa7e5"
+    id: |-
+      **Tujuan pembelajaran.** Di akhir bab ini Anda akan dapat:
+
+      - menggambar tampilan 3D data titik dengan matplotlib, dengan proyeksi ortografis dan bayangan di dasar kotak;
+      - mengukur apa yang dilakukan tampilan 3D pada panjang di setiap arah, dan berapa banyak titik yang diletakkannya di
+        atas titik dengan kedalaman yang sangat berbeda;
+      - mengganti tampilan 3D dengan rangkaian kecil penampang 2D yang mempertahankan skala sebenarnya;
+      - menyatakan kapan tampilan 3D masih menjadi pilihan yang tepat.
+  - n: 3
+    en: "35eb6446316e"
+    id: |-
+      **Sebelum menjalankan** bab ini, jalankan Bab 2 sekali. Bab ini memakai tiga file yang sama dengan Bab 20, di
+      `data/`: katalog gempa USGS yang dipotong untuk Jawa (ledger L137), grid kedalaman Slab2 (ledger L140, L141) dan
+      ETOPO1 (ledger L133). Dua yang pertama berada dalam domain publik Amerika Serikat, dengan kredit "U.S. Geological
+      Survey" (ledger L136).
+  - n: 5
+    en: "c478cb98ea90"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Arah palung adalah 102,7 derajat seperti di Bab 20. Blok ini menjangkau 700 km di
+      sepanjang palung di kedua sisi penampang Bab 20, dari sekitar 104 sampai 116 BT, dan dari 100 km ke arah laut dari
+      palung sampai 700 km ke daratan: 3.652 gempa yang memiliki kedalaman.
+
+      ## 1. Lempeng di sepanjang pulau
+
+      Sebelum menggambar apa pun, sel di bawah memotong blok menjadi tujuh jalur selebar 200 km, dari barat ke timur, dan
+      mengajukan dua pertanyaan untuk setiap jalur: berapa banyak gempa di setiap zona kedalaman, dan di mana permukaan
+      Slab2 di bawah bagian tengah jalur mencapai kedalaman 100 dan 300 km. Jika jawabannya sama di setiap jalur,
+      penampang tunggal Bab 20 sudah menceritakan semuanya dan tidak diperlukan tampilan seluruh blok.
+  - n: 7
+    en: "a88f96190e96"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Jalur-jalur itu berbeda. Di bawah jalur paling barat (b, berpusat di 104,7 BT di
+      palung) lempeng mencapai kedalaman 100 km pada jarak 370 km dari palung; di bawah Jawa Tengah (e) kedalaman itu dicapai
+      pada 255 km, dan lebih ke timur pada 280 sampai 305 km. Gempa dalam juga tidak merata: jalur e dan f, di bawah Jawa
+      Tengah dan bagian tengah-timur Jawa, memuat 104 dari 163 gempa yang lebih dalam dari 300 km, dan jalur b hanya satu.
+      Kedalaman Slab2 diambil setiap 5 km di sepanjang setiap garis, sehingga jarak-jarak ini teliti sampai sekitar 5 km.
+
+      Inilah alasan untuk menampilkan seluruh blok: lempeng berubah di sepanjang pulau, dan satu penampang tidak dapat
+      menunjukkannya. Pertanyaannya adalah tampilan yang mana.
+
+      ## 2. Satu tampilan untuk semuanya
+
+      Sel di bawah menggambar seluruh blok dalam 3D dua kali, dari dua arah, dan memberi tampilan itu setiap keunggulan yang
+      dijelaskan literatur. Tinjauan Shepherd tentang visualisasi geografis 3D menyebut proyeksi ortogonal (ortografis)
+      sebagai cara untuk membuat ukuran dapat dibandingkan di seluruh adegan, karena perspektif mengecilkan yang jauh
+      (ledger L73, hlm. 7 dan 10), dan ia menampilkan gempa di bawah Hawaii dalam 3D dengan bayangannya diproyeksikan ke
+      bidang dasar agar posisi petanya terbaca (hlm. 13). Keduanya dipakai di sini: `proj_type="ortho"`, dan setiap
+      episentrum digambar sebagai bayangan abu-abu di dasar pada 700 km. Kedalaman memakai warna dan kelas Bab 20, dan kotak
+      mempertahankan proporsi sebenarnya, 1.400 kali 800 kali 700 km.
+
+      Lalu sel itu mengukur dua hal di halaman itu sendiri. Pertama, seberapa panjang 100 km di setiap arah dari ketiga arah,
+      dalam mm. Kedua, untuk setiap gempa, apakah ada gempa lain dalam jarak 1 mm darinya di halaman tetapi berselisih lebih
+      dari 100 km kedalamannya: pasangan yang tidak dapat dipisahkan pembaca dari posisinya.
+  - n: 9
+    en: "2cde561428b9"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Panel a menunjukkan sesuatu yang nyata: pita dangkal miring turun ke arah Jawa, dan
+      gempa dalam bergantung berkelompok di dekat dasar. Sebagai gambaran umum bentuknya, tampilan ini berhasil. Tetapi coba
+      membacanya. 100 km digambar 4,1 mm di sepanjang palung, 2,9 mm melintanginya dan 4,2 mm dalam kedalaman, sehingga tidak
+      ada jarak atau kemiringan yang dapat dibaca dari halaman, dan 42% gempa berada dalam jarak 1 mm dari gempa lain yang
+      berselisih lebih dari 100 km kedalamannya. Warna membedakan zona kedalaman; di dalam satu zona, posisi di halaman tidak
+      menyatakan seberapa dalam sebuah titik.
+
+      Panel b menghilangkan hampir seluruh ambiguitas itu, tinggal 4% gempa, tetapi hanya dengan melihat di sepanjang palung:
+      100 km yang melintangi palung kini hanya 1,4 mm, sepertiga dari dua arah lainnya. Tampilan itu telah berubah menjadi
+      penampang yang dilihat miring. Di antara keduanya tidak ada tampilan yang mempertahankan keduanya, karena halaman
+      memiliki dua dimensi dan kotak memiliki tiga; memutar kotak menukar satu distorsi dengan distorsi lain.
+
+      Inilah yang dijelaskan Shepherd. Pemendekan perspektif menyulitkan perbandingan di dalam adegan 3D, kedalaman
+      diperkirakan terlalu kecil, dan orang mempersepsikan ketiga arah secara terpisah (ledger L73, hlm. 7); oklusi tetap ada
+      di sebagian besar tampilan 3D, dan tidak satu pun perbaikan yang ditinjaunya sepenuhnya memuaskan (hlm. 10). Proyeksi
+      ortografis menghilangkan satu masalah, perubahan skala menurut jarak, dan pengukuran menunjukkan bahwa dua masalah lain
+      tetap ada. Bukti untuk diagram mengarah ke arah yang sama: dalam eksperimen Siegrist, diagram pai 3D dibaca kurang
+      akurat dan diagram batang 3D lebih lambat daripada versi 2D-nya (ledger L71, hlm. 98-99).
+
+      **Di layar berbeda.** Memutar adegan 3D adalah keunggulan utama 3D interaktif dibanding 3D cetak: gerakan memungkinkan
+      mata memulihkan kedalaman (efek kedalaman kinetik) dan membuka titik yang tersembunyi (ledger L73, hlm. 12). Tampilan
+      yang berputar dapat layak dipakai dalam presentasi atau di halaman web. Gambar jurnal tidak bergerak, sehingga
+      perbandingan di sini berlaku untuk cetak dan PDF.
+
+      Gambar ini disimpan beserta alasannya seperti gambar lain, termasuk mengapa ia bukan jawaban bab ini:
+  - n: 11
+    en: "f700ecb62e33"
+    id: |-
+      ## 3. Tujuh penampang sebagai gantinya
+
+      Jalur-jalur di bagian 1 memberi alternatifnya: satu penampang berskala sebenarnya per jalur, berdampingan, dengan peta
+      kunci yang menunjukkan letak setiap jalur. Setiap panel adalah gambar 2D tempat posisi berarti satu hal, sehingga tidak
+      ada yang runtuh. Posisi di sepanjang palung, yang dikorbankan sebuah penampang, kini ditunjukkan oleh urutan panel.
+
+      **Rangkaian kecil pada satu skala.** Tujuh penampang dengan sumbu yang sama, aspek yang sama dan jendela 800 km kali
+      700 km yang sama, sehingga perbedaan antarpanel adalah perbedaan pada lempeng, bukan pada gambarnya (D3). Setiap
+      penampang pada eksagerasi vertikal 1, seperti di Bab 20, sehingga kemiringan dapat dibandingkan (D44, ledger L143).
+
+      **Pengodean yang sama dengan Bab 20.** YlOrRd dalam tiga zona kedalaman USGS, lingkaran kosong untuk kedalaman bawaan
+      10 dan 33 km (D37, ledger L139), kelas ukuran untuk magnitudo, dan Slab2 di bawah bagian tengah jalur sebagai garis
+      hitam yang berhenti di tempat model berhenti (ledger L140).
+
+      **Peta kunci dengan huruf yang sama.** Jalur-jalur di peta memuat huruf panel, sehingga peta dibaca sekali lalu
+      setiap panel menurut hurufnya (D25).
+  - n: 13
+    en: "a864b71abbbc"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Bacalah panel dari b sampai h. Di b, di ujung barat, lempeng miring landai dan
+      gempanya berhenti di dekat 250 km, dengan satu gempa dalam; dari c ke timur lempeng lebih curam, dan kelompok gempa dalam
+      di dekat 500 sampai 650 km tumbuh paling besar di e dan f sebelum menipis di g dan muncul lagi di h. Tidak satu pun dari
+      itu memerlukan tampilan 3D, dan semuanya dapat diukur: dalam sebuah penampang, dua titik yang berjarak 1 mm di halaman
+      berselisih paling banyak 22 km kedalamannya, dibandingkan lebih dari 100 km untuk 42% gempa di panel a gambar 3D.
+
+      Yang dikorbankan penampang-penampang ini adalah gambar tunggal: pembaca menyusun lempeng dari tujuh panel. Itulah
+      pertukarannya, dan untuk gambar yang harus dibaca, bukan sekadar dilihat, pertukaran itu layak. Pertanyaan penutup
+      Shepherd sendiri adalah apakah pola-pola akan lebih tampak dengan metode 2D (ledger L73, hlm. 18); di sini memang
+      demikian.
+  - n: 14
+    en: "c7e0638de6b6"
+    id: |-
+      Alasan-alasan di balik gambar ini:
+  - n: 16
+    en: "4a1e81a6faba"
+    id: |-
+      ## Titik periksa
+
+      Sel di bawah berhenti dengan galat jika data, pengukuran, atau gambar berubah.
+  - n: 18
+    en: "00225df9911c"
+    id: |-
+      ## Pemecahan masalah
+
+      | Gejala | Penyebab | Perbaikan |
+      |---|---|---|
+      | Kotak 3D tampak seperti kubus | `set_box_aspect` tidak diatur: matplotlib menggambar setiap sumbu sama panjang | `ax.set_box_aspect((1400, 800, 700))`, rentang dalam km |
+      | Titik yang jauh tampak lebih kecil daripada yang dekat | Proyeksi perspektif, bawaannya | `projection="3d", proj_type="ortho"` |
+      | Gempa dalam tampak pudar di tampilan 3D | `depthshade` membuat penanda yang jauh lebih pucat, sehingga warna kedalaman berubah | `depthshade=False` |
+      | Pemeriksaan melaporkan garis lebih tipis dari 0,5 pt | Garis grid 3D atau tepi penanda pada nilai bawaannya | Atur `linewidth=0.5` untuk grid dan `linewidths=0.5` untuk penanda, seperti di sini |
+      | Ketujuh penampang memiliki skala berbeda | Ukuran panel diatur terpisah, atau `set_aspect` tidak ada | Satu lebar dan tinggi untuk setiap panel, `set_aspect("equal")` |
+  - n: 19
+    en: "e3e5c38e65f4"
+    id: |-
+      ## Berikutnya
+
+      Bagian VII berakhir di sini: relief dari atas, lempeng dari samping, dan tampilan 3D yang diukur lalu dikesampingkan
+      untuk cetak. Bagian VIII menyatukan gambar-gambar tutorial ini, seperti yang dilakukan sebuah makalah, dan menanyakan
+      apa yang harus tetap sama di seluruh rangkaian: huruf, ukuran, label panel dan warna untuk setiap variabel.

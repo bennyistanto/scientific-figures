@@ -1,0 +1,164 @@
+# Bab 2, edisi Bahasa Indonesia. Build: python tools/i18n.py build 2
+# Review: edit the `id` text; the English of each entry is in i18n/en/ch02.yml under the same n.
+# `en` is the sha1[:12] of the English block; build stops when it no longer matches.
+chapter: 2
+source: en/02-environment-and-style-file.ipynb
+code:
+  "#| fig-alt: \"Test card: a single sine curve over one year, with labelled axes and the panel label a, drawn 80 mm wide to test the style file.\"": "#| fig-alt: \"Kartu uji: satu kurva sinus selama satu tahun, dengan sumbu berlabel dan label panel a, digambar selebar 80 mm untuk menguji file gaya.\""
+  "# matplotlib 3.11 could not write Arial's minus sign as a Type 3 glyph on the machine this was tested on,": "# matplotlib 3.11 tidak dapat menulis tanda minus Arial sebagai glyph Type 3 di mesin tempat ini diuji,"
+  "# so this copy uses a plain hyphen on its axis": "# sehingga salinan ini memakai tanda hubung biasa pada sumbunya"
+  "#| fig-alt: \"Two test cards side by side, the left one labelled a in bold for the house style and Nature, the right one labelled (a) in the Copernicus style.\"": "#| fig-alt: \"Dua kartu uji berdampingan, yang kiri berlabel a tebal untuk gaya house dan Nature, yang kanan berlabel (a) dalam gaya Copernicus.\""
+cells:
+  - n: 0
+    en: "528f9c712d17"
+    id: |-
+      ---
+      title: "Bab 2: Lingkungan Python dan file gaya"
+      glance:
+        build: "file gaya matplotlib untuk profil baku, dan gambar uji selebar tepat 80 mm dengan fon tertanam"
+        needs: "Bab 1; lingkungan di environment.yml"
+        time: "kurang dari 10 detik saat diuji (Windows 11)"
+        level: "menengah"
+        principles: "D12, D34, D35, D41"
+      ---
+  - n: 1
+    en: "e9e94cb9ca44"
+    id: |-
+      # Bab 2: Lingkungan Python dan file gaya
+
+      Bab 1 menurunkan profil baku: lebar 80 atau 180 mm, semua teks 7 pt, tidak ada garis yang lebih tipis dari
+      0,5 pt. Bab ini mengukur seberapa jauh setelan bawaan matplotlib dari profil itu, menulis file gaya yang
+      menutup selisihnya, dan menyimpan gambar uji untuk membuktikan bahwa apa yang keluar dari file sesuai dengan yang
+      diminta: lebar yang benar, huruf yang benar, dan fon yang tertanam dalam PDF.
+  - n: 2
+    en: "8d838d9b113a"
+    id: |-
+      **Tujuan pembelajaran.** Di akhir bab ini Anda akan dapat:
+
+      - menyiapkan lingkungan Python yang dipakai untuk menguji tutorial ini;
+      - membaca setelan bawaan matplotlib dalam satuan yang dipakai jurnal, milimeter dan poin;
+      - memakai file gaya, dan menjelaskan kegunaan setiap setelannya;
+      - menyimpan gambar yang lebar, fon dan labelnya dapat diukur dari file itu sendiri.
+  - n: 3
+    en: "dd6c40e475cd"
+    id: |-
+      **Sebelum menjalankan** bab ini, buat lingkungan dari `environment.yml` di repositori, dengan conda, mamba atau
+      micromamba, dan pilih kernelnya untuk notebook ini:
+
+      ```bash
+      mamba env create -f environment.yml
+      ```
+
+      Bab ini menulis file-file ujinya ke `figures/out/`, yang tidak disimpan di repositori.
+  - n: 4
+    en: "2d3ec4297a68"
+    id: |-
+      ## 1. Lingkungan
+
+      Sel di bawah mencetak versi yang dipakai saat bab ini dijalankan. Gambar dibuat dengan matplotlib; numpy dan
+      pyyaml mendukungnya. Bagian-bagian selanjutnya menambahkan cartopy, xarray dan PyGMT.
+  - n: 6
+    en: "9901227be212"
+    id: |-
+      ## 2. Setelan bawaan matplotlib, dalam milimeter dan poin
+
+      matplotlib menyatakan ukuran dalam inci dan poin. Sel di bawah membaca setelan bawaannya dan mengubahnya ke satuan
+      tabel Bab 1.
+  - n: 8
+    en: "55ab6c681f90"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Gambar bawaan lebarnya dua kali lebar satu kolom, dan teksnya 10 pt; Bab 1
+      menunjukkan bahwa teks itu menyusut menjadi 4,9 pt saat dicetak. Tipe fon PDF-nya 3. Panduan gambar Nature meminta
+      fon yang tertanam sebagai TrueType, Type 2 atau 42, dan meminta pengguna matplotlib mengatur `pdf.fonttype` ke 42
+      (ledger L4); Elsevier dan Copernicus meminta fon tertanam (ledger L7, L9).
+  - n: 9
+    en: "3616e312428d"
+    id: |-
+      ## 3. File gaya
+
+      `figures/paper.mplstyle` menggantikan setelan bawaan itu. Isinya cukup pendek untuk dibaca seluruhnya:
+  - n: 11
+    en: "4afa5d2778bd"
+    id: |-
+      Setiap kelompok setelan menjawab satu persyaratan, dan masing-masing menyebutkan prinsipnya (Lampiran A):
+
+      - **Huruf (D33).** Satu keluarga sans-serif, Arial atau Helvetica sebagaimana dicantumkan jurnal-jurnal (ledger
+        L3, L7, L9), dengan cadangan untuk sistem yang tidak memiliki keduanya. Semua teks 7 pt.
+      - **Garis (D41).** Sumbu, tanda tik dan grid 0,5 pt, data 1 pt.
+      - **Tinta (D12).** Tanpa garis bingkai atas dan kanan, tanpa kotak di sekeliling legenda. Membuang tinta yang tidak memuat informasi adalah pilihan bawaan, bukan hukum: dalam satu studi, grafik yang dihias dibaca sama
+        akuratnya dengan grafik polos dan diingat lebih baik beberapa minggu kemudian (ledger L34). Dua garis yang
+        dibuang di sini tidak menyampaikan apa pun, karena sumbu bawah dan kiri sudah memberi kedua skala.
+      - **Warna (D13, D20).** Peta warna bawaan yang seragam secara perseptual, dan delapan warna yang direkomendasikan
+        Nature untuk kategori (ledger L4). Bab 3 mengukur keduanya, dan menemukan satu jebakan pada paletnya.
+      - **Keluaran (D32, D34).** Gambar mempertahankan ukuran saat dibuat: tanpa kotak pembatas ketat (tight bounding
+        box), yang akan memangkasnya. Fon ditanam sebagai TrueType (Type 42). Keluaran raster 600 dpi.
+
+      `fk.use_style()` menerapkan file itu. `fk.new_figure()` membuat gambar dalam milimeter: `"single"` dan
+      `"double"` adalah lebar profil baku.
+  - n: 12
+    en: "0572b9eb96b6"
+    id: |-
+      ## 4. Gambar uji
+
+      Gambar di bawah adalah kartu uji, bukan gambar dari studi: sebuah kurva, label sumbu dan label panel, digambar
+      hanya agar file yang disimpan dapat diukur. Gambar ini tidak menampilkan data, sehingga tidak memiliki file
+      alasan.
+  - n: 14
+    en: "73801a948fb6"
+    id: |-
+      `fk.save_figure()` menulis `figures/out/test-card.pdf`, sebuah PNG pada 600 dpi, dan sebuah audit: catatan setiap
+      ukuran teks dan tebal garis yang digambar oleh gambar itu. Sel di bawah membaca kembali ukurannya dari PDF itu
+      sendiri, dari kotak halamannya, serta ukuran teks dan tebal garis dari audit.
+  - n: 16
+    en: "c9816106a2ab"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Halamannya 80,0 kali 50,0 mm, ukuran yang diminta. Teksnya 7 pt, dengan label
+      panel 8 pt, dan garis tertipis 0,5 pt. Fon yang dipakai bergantung pada sistem Anda: Arial di Windows dan macOS,
+      Liberation Sans atau DejaVu Sans di banyak sistem Linux.
+  - n: 17
+    en: "5f1b17b0d01d"
+    id: |-
+      ## 5. Apa yang dicegah oleh file gaya
+
+      Dua setelan dalam file gaya mudah dibatalkan tanpa sengaja. Sel di bawah menyimpan kartu uji dua kali lagi:
+      sekali dengan tipe fon bawaan matplotlib, dan sekali dengan kotak pembatas ketat, opsi yang umum dipakai untuk
+      membuang ruang kosong.
+  - n: 19
+    en: "c2b4431a228b"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Dengan tipe fon 3, fon disimpan sebagai Type 3, yang bukan salah satu tipe yang
+      diminta Nature (ledger L4). Dengan kotak pembatas ketat, halamannya tidak lagi selebar 80 mm: ruang kosong yang
+      dipangkas menjauhkan gambar dari lebar kolom yang menjadi dasar rancangannya, dan jurnal yang menyesuaikannya
+      kembali dengan kolom ikut mengubah ukuran teksnya (Bab 1, bagian 4).
+  - n: 20
+    en: "a5f2c6af8b50"
+    id: |-
+      ## 6. Label panel sesuai gaya jurnal
+
+      Jurnal memberi label panel dengan cara berbeda: "a" tebal di Nature (ledger L3), "a" di AGU (ledger L10), "(a)" di
+      jurnal-jurnal Copernicus (ledger L9). `fk.panel_labels()` mengambil gaya jurnal dari `journals.yml`, sehingga
+      format label menjadi sebuah setelan, bukan sesuatu yang disunting manual di setiap gambar (prinsip D35).
+  - n: 22
+    en: "3b82f7d3c1d9"
+    id: |-
+      ## Titik periksa
+
+      Sel di bawah berhenti dengan galat jika gambar uji yang disimpan tidak berukuran seperti yang diminta, atau fonnya
+      tidak tertanam sebagai TrueType.
+  - n: 24
+    en: "ef4b39804a50"
+    id: |-
+      ## Pemecahan masalah
+
+      | Gejala | Penyebab | Perbaikan |
+      |---|---|---|
+      | `findfont: Font family 'Arial' not found` | Arial tidak terpasang (umum di Linux) | Tidak perlu tindakan: gaya ini beralih ke Liberation Sans atau DejaVu Sans; pasang Liberation Sans agar metriknya sama dengan Arial |
+      | Halaman tidak selebar 80 mm | `bbox_inches="tight"` diberikan ke `savefig`, atau ukuran gambar diubah setelah dibuat | Simpan dengan `fk.save_figure()`, yang mempertahankan ukurannya |
+      | Titik periksa melaporkan fon Type 3 | `pdf.fonttype` diubah setelah `fk.use_style()` | Panggil `fk.use_style()` lagi sebelum menggambar |
+  - n: 25
+    en: "dea2957da58b"
+    id: |-
+      ## Berikutnya
+
+      [Bab 3](03-figure-check-and-reasons.ipynb) membangun sisa pemeriksaan: peta warna diukur dalam kecerahan CIELAB,
+      defisiensi penglihatan warna disimulasikan, dan file alasan yang wajib dimiliki setiap gambar.

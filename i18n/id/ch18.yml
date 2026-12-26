@@ -1,0 +1,150 @@
+# Bab 18, edisi Bahasa Indonesia. Build: python tools/i18n.py build 18
+# Review: edit the `id` text; the English of each entry is in i18n/en/ch18.yml under the same n.
+# `en` is the sha1[:12] of the English block; build stops when it no longer matches.
+chapter: 18
+source: en/18-landslide-days-among-all-days.ipynb
+code:
+  "daily = ds.daily.to_pandas()[cells]                     # local day x cell, mm": "daily = ds.daily.to_pandas()[cells]                     # hari lokal x sel, mm"
+  "#| fig-alt: \"Two panels. a: bars of reported landslides per thousand cell-days for six classes of the day's rain, less than 1, 1-5, 5-10, 10-20, 20-50 and 50 mm or more: about 0.08, 0.2, 0.32, 0.47, 0.92 and 2.2, rising steadily, with the number of landslide cell-days over each bar, 18, 20, 21, 33, 52 and 18. b: the rain of the day from 0 to 150 mm on the horizontal axis against the rain of the 7 days before from 0 to 500 mm on the vertical axis; the background is a grid of boxes shaded from very light to dark grey by the number of cell-days, darkest near the origin and fading outward; 162 orange dots with dark edges mark the landslide cell-days, spread widely, many beyond 20 mm on the day or beyond 100 mm in the week before, and some near the origin.\"": "#| fig-alt: \"Dua panel. a: batang longsor yang dilaporkan per seribu sel-hari untuk enam kelas hujan harian, kurang dari 1, 1-5, 5-10, 10-20, 20-50, dan 50 mm atau lebih: sekitar 0,08, 0,2, 0,32, 0,47, 0,92, dan 2,2, naik terus, dengan jumlah sel-hari longsor di atas setiap batang, 18, 20, 21, 33, 52, dan 18. b: hujan pada hari itu dari 0 sampai 150 mm pada sumbu mendatar terhadap hujan 7 hari sebelumnya dari 0 sampai 500 mm pada sumbu tegak; latarnya grid kotak yang diwarnai dari abu-abu sangat muda sampai abu-abu tua menurut jumlah sel-hari, paling gelap di dekat titik asal dan memudar ke luar; 162 titik jingga bertepi gelap menandai sel-hari longsor, tersebar luas, banyak yang melewati 20 mm pada hari itu atau 100 mm pada minggu sebelumnya, dan sebagian di dekat titik asal.\""
+  "fk.show_reasons(\"landslide-days-among-all-days\")": "fk.show_reasons(\"landslide-days-among-all-days\", lang=\"id\")"
+cells:
+  - n: 0
+    en: "18d84b61e2a0"
+    id: |-
+      ---
+      title: "Bab 18: Hari longsor di antara semua hari"
+      glance:
+        build: "laju longsor yang dilaporkan di Jawa menurut hujan pada hari itu, dan hari-hari longsor yang ditempatkan pada latar semua hari di tempat yang sama, menurut hujan pada hari itu dan pada minggu sebelumnya"
+        needs: "Bab 1 sampai 17; data/landslide-imerg-java-2007-2018.nc, sudah ada di repositori"
+        time: "kurang dari 30 detik saat diuji (Windows 11)"
+        level: "menengah"
+        principles: "D8, D9, D15, D24"
+      ---
+  - n: 1
+    en: "54ab86f9b180"
+    id: |-
+      # Bab 18: Hari longsor di antara semua hari
+
+      Ambang pada Bab 17 digambar dari hari-hari longsor saja. Ambang itu mengatakan seberapa sedikit hujan yang pernah
+      diikuti longsor, tetapi tidak seberapa sering hujan yang sama turun tanpa terjadi apa-apa. Untuk menjawabnya,
+      hari-hari longsor harus ditempatkan di antara semua hari lain di tempat yang sama. Leonarduzzi dan Molnar (2020)
+      menganjurkan hal ini, dengan memakai hujan yang tidak memicu longsor maupun yang memicu, dan mendapati bahwa hujan
+      pada hari-hari sebelumnya juga membantu, sebagai pengganti seberapa basah tanahnya (ledger L123).
+
+      Bab ini memakai total harian dari file IMERG yang sama: setiap hari lokal dari 2007 sampai 2018 di setiap sel yang
+      memuat laporan longsor.
+  - n: 2
+    en: "ae8b2f981178"
+    id: |-
+      **Tujuan pembelajaran.** Di akhir bab ini Anda akan dapat:
+
+      - mengubah laporan longsor dan rekaman hujan harian menjadi laju: longsor per seribu hari, menurut kelas hujan;
+      - menampilkan kejadian langka pada latar semua kejadian, sehingga pembaca melihat seberapa langka kejadian itu dan di
+        mana letaknya;
+      - mengukur seberapa baik hujan pada hari itu, dan pada hari-hari sebelumnya, memisahkan hari longsor dari yang lain.
+  - n: 3
+    en: "5d39b28ac9d4"
+    id: |-
+      **Sebelum menjalankan** bab ini, jalankan Bab 2 sekali. File-nya sama dengan Bab 17,
+      `data/landslide-imerg-java-2007-2018.nc` (ledger L120, L129). Variabel `daily`-nya memuat hujan setiap hari lokal
+      (17.00 sampai 17.00 UTC, ledger L130) di sel IMERG setiap laporan, dari 2007 sampai 2018.
+
+      Laju di bawah adalah laju longsor yang *dilaporkan*. Katalog disusun terutama dari berita berbahasa Inggris
+      (ledger L128), sehingga hari tanpa laporan bukan bukti hari tanpa longsor, dan laju sebenarnya lebih tinggi dengan
+      selisih yang tidak dapat diberikan oleh data ini.
+  - n: 5
+    en: "f451db0a3daa"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Ke-174 laporan yang dipertahankan pada Bab 17 jatuh pada 162 sel-hari yang berbeda:
+      sebagian laporan berbagi sel dan hari. Di hadapannya ada lebih dari setengah juta sel-hari di 118 sel yang sama.
+      Satu sel-hari longsor kira-kira satu dari tiga ribu.
+
+      ## 1. Laju untuk setiap kelas hujan
+
+      Sel di bawah menempatkan setiap sel-hari dalam satu kelas hujan harian dan menghitung, di setiap kelas, berapa
+      sel-hari yang memiliki laporan longsor. Batas kelasnya adalah angka bulat yang dapat dipakai pembaca: 1, 5, 10, 20,
+      dan 50 mm.
+  - n: 7
+    en: "1134bb4f3bad"
+    id: |-
+      Laju naik terus seiring hujan pada hari itu: dari 0,08 longsor yang dilaporkan per seribu sel-hari di bawah 1 mm
+      sampai sekitar 2,2 per seribu pada 50 mm atau lebih, lebih dari dua puluh lima kali lebih tinggi. Namun bahkan pada
+      kelas terbasah, lebih dari 99,7% sel-hari tidak memiliki laporan longsor. Hujan lebat meningkatkan peluang laporan longsor secara drastis, meski tetap jarang terjadi. Itulah yang tidak dapat ditunjukkan oleh ambang yang digambar dari
+      hari-hari longsor saja.
+
+      Median sel-hari longsor mendapat hujan 16,5 mm, dibandingkan 2,3 mm untuk semua sel-hari, dan 18 sel-hari longsor
+      mendapat kurang dari 1 mm. Bab 17 menemui kasus yang sama: longsor tanpa kejadian pemicu 1 mm atau lebih.
+
+      ## 2. Hari-hari sebelumnya
+
+      Hujan pada hari-hari sebelum longsor membasahi tanah, sehingga badai yang sama di tanah basah dapat berdampak lebih
+      besar daripada di tanah kering (ledger L123). Sel di bawah mengukur seberapa baik setiap ukuran memisahkan sel-hari
+      longsor dari yang lain dengan luas di bawah kurva ROC (AUC): peluang bahwa sel-hari longsor yang dipilih acak
+      memiliki nilai lebih besar daripada sel-hari lain yang dipilih acak. 0,5 tidak lebih baik daripada untung-untungan,
+      1 adalah pemisahan sempurna.
+  - n: 9
+    en: "93a11d90f0c2"
+    id: |-
+      Hujan pada hari itu saja memberi AUC 0,75. Hujan 3 sampai 14 hari sebelumnya sama baiknya bila berdiri sendiri,
+      dan menambahkannya pada hujan hari itu menaikkan AUC sedikit, paling besar dengan 7 hari (0,775). Tiga puluh hari
+      lebih buruk: total sebulan lebih banyak bercerita tentang musim daripada tentang minggu itu. AUC ini diukur pada data
+      yang sama dengan yang memilih jendelanya, sehingga yang terbaik sedikit menyanjung dirinya sendiri, dan sel-hari pada
+      tanggal yang sama berbagi cuaca sehingga bukan sampel yang saling bebas.
+
+      Gambar memakai hujan pada hari itu dan 7 hari sebelumnya.
+
+      ## 3. Gambar
+
+      **Laju sebagai batang.** Panel a menunjukkan laju longsor yang dilaporkan per seribu sel-hari untuk setiap kelas
+      hujan. Laju adalah jumlah, sehingga batangnya dimulai dari nol (D9). Jumlah sel-hari longsor dicetak di atas setiap
+      batang: laju itu bertumpu pada 18 sampai 52 kasus, dan pembaca perlu tahu betapa sedikitnya (D8).
+
+      **Batas kelas dipilih sesuai tujuan.** Batas 1, 5, 10, 20, dan 50 mm adalah jumlah bulat yang mudah diingat pembaca
+      dan dapat dibandingkan dengan penakar hujan, dipilih sebelum melihat lajunya, bukan dicocokkan dengan data (D24).
+      Batang-batangnya berurutan menurut kelas tetapi sama lebar: batang itu kelas, bukan sumbu kontinu.
+
+      **Kejadian langka pada latarnya.** Panel b menempatkan setiap sel-hari menurut hujannya dan hujan 7 hari
+      sebelumnya. Latarnya menghitung sel-hari dalam kotak 5 kali 10 mm, dengan skema sekuensial Greys dari ColorBrewer
+      (D15, D18) yang kelasnya tumbuh dengan faktor sepuluh, karena hitungannya berkisar dari 1 sampai sekitar 130.000 per
+      kotak. Abu-abu, bukan biru: di Bab 15 dan 17 biru berarti hujan, dan di sini kotak tergelap adalah hari dengan hujan
+      paling sedikit, sehingga latar biru akan mengatakan kebalikan dari yang ditunjukkannya (D25). Ke-162 sel-hari longsor
+      digambar di atasnya sebagai titik jingga bertepi gelap, sehingga menonjol dari setiap kelas latar; jingga berarti
+      longsor di bab-bab ini dan tidak yang lain.
+  - n: 11
+    en: "9c8d8356235b"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Di panel a laju naik melalui setiap kelas. Di panel b latarnya paling gelap di
+      dekat titik asal: sebagian besar sel-hari mendapat sedikit hujan pada hari itu dan sedikit pada minggu sebelumnya.
+      Titik-titik longsor menyebar jauh dari sudut itu, ke kanan (hari yang basah), ke atas (minggu yang basah), atau
+      keduanya, tetapi sebagian berada di sudut gelap itu sendiri, pada hari-hari dengan sedikit hujan menurut kedua ukuran.
+      Dan di setiap titik ada banyak sel-hari latar dengan hujan serupa tanpa laporan longsor. Ke-49 sel-hari di luar
+      sumbu tidak memuat satu pun hari longsor.
+  - n: 12
+    en: "c7e0638de6b6"
+    id: |-
+      Alasan-alasan di balik gambar ini:
+  - n: 14
+    en: "ef2437434376"
+    id: |-
+      ## Titik periksa
+
+      Sel di bawah berhenti dengan galat jika data atau gambarnya berubah.
+  - n: 16
+    en: "eb3be377a5df"
+    id: |-
+      ## Pemecahan masalah
+
+      | Gejala | Penyebab | Perbaikan |
+      |---|---|---|
+      | Latar di panel b hanya satu warna | Skala warna linear pada hitungan dari 1 sampai sekitar 130.000 | Pakai batas kelas yang tumbuh dengan faktor tertentu, seperti di sini |
+      | Dua laporan pada hari dan sel yang sama terhitung dua kali | Laporan belum diringkas menjadi sel-hari | `drop_duplicates()` pada sel dan hari sebelum menghitung |
+      | AUC hari-hari sebelumnya lebih tinggi daripada hari itu sendiri | Jendelanya mencakup hari longsor | Geser satu hari sebelum jumlah bergulir, seperti pada bagian 2 |
+      | Laju berbeda dari titik periksa beberapa longsor | Laporan dengan ketelitian lokasi yang buruk ikut terhitung | Pertahankan saringan 10 km dari Bab 17 |
+  - n: 17
+    en: "0b5670d37451"
+    id: |-
+      ## Berikutnya
+
+      Bagian VI berakhir di sini, dan bersamanya bab-bab tentang hujan. Bagian V dan VI telah menampilkan hujan yang
+      menaikkan sungai dan meruntuhkan lereng pada peta, hidrograf, ambang, dan laju, masing-masing dengan alasan di balik
+      desainnya dan sumber di balik datanya.

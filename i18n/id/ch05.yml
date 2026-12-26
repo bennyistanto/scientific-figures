@@ -1,0 +1,174 @@
+# Bab 5, edisi Bahasa Indonesia. Build: python tools/i18n.py build 5
+# Review: edit the `id` text; the English of each entry is in i18n/en/ch05.yml under the same n.
+# `en` is the sha1[:12] of the English block; build stops when it no longer matches.
+chapter: 5
+source: en/05-meet-the-rainfall-data.ipynb
+code:
+  "#| fig-alt: \"Scatter plot of monthly rainfall at Jakarta from AgERA5 against CHIRPS v3, 540 months, with a line of equal totals. Most dots lie near the line; below about 300 mm per month more lie above it, and the wettest CHIRPS months, above about 500 mm, lie well below it.\"": "#| fig-alt: \"Diagram pencar curah hujan bulanan di Jakarta dari AgERA5 terhadap CHIRPS v3, 540 bulan, dengan garis total yang sama. Sebagian besar titik terletak dekat garis; di bawah sekitar 300 mm per bulan lebih banyak titik yang terletak di atasnya, dan bulan-bulan CHIRPS yang paling basah, di atas sekitar 500 mm, terletak jauh di bawahnya.\""
+  "#| fig-alt: \"Three histograms of daily rainfall on wet days at Jakarta. With 10 default bins of 10.3 mm, nearly all days fall in the first bar and the shape is lost. With Scott's 62 bins of 1.7 mm and Freedman-Diaconis's 116 bins of 0.9 mm, the histograms show a peak at the lightest rain, a steep fall to about 20 mm and a long thin tail to about 100 mm.\"": "#| fig-alt: \"Tiga histogram curah hujan harian pada hari hujan di Jakarta. Dengan 10 kelas bawaan selebar 10,3 mm, hampir semua hari jatuh di batang pertama dan bentuknya hilang. Dengan 62 kelas Scott selebar 1,7 mm dan 116 kelas Freedman-Diaconis selebar 0,9 mm, histogram menunjukkan puncak pada hujan paling ringan, penurunan tajam sampai sekitar 20 mm dan ekor tipis yang panjang sampai sekitar 100 mm.\""
+  "fk.show_reasons(\"chirps-agera5-monthly\")": "fk.show_reasons(\"chirps-agera5-monthly\", lang=\"id\")"
+  "fk.show_reasons(\"daily-rain-bins\")": "fk.show_reasons(\"daily-rain-bins\", lang=\"id\")"
+cells:
+  - n: 0
+    en: "a00b8ac7204d"
+    id: |-
+      ---
+      title: "Bab 5: Mengenal data curah hujan"
+      glance:
+        build: "perbandingan CHIRPS v3 dengan estimasi kedua, AgERA5, di Jakarta, dan histogram curah hujan harian yang lebar kelasnya ditentukan dari data"
+        needs: "Bab 1 sampai 4; file CSV di data/, sudah ada di repositori"
+        time: "kurang dari 10 detik saat diuji (Windows 11)"
+        level: "menengah"
+        principles: "D26"
+      ---
+  - n: 1
+    en: "ee98e3056721"
+    id: |-
+      # Bab 5: Mengenal data curah hujan
+
+      Bagian II mengikuti hujan sepanjang tahun di Indonesia: monsun, dan apa yang dilakukan El Niño dan Dipol Samudra
+      Hindia terhadapnya. Setiap peta dan grafik di dalamnya bertumpu pada sebuah dataset curah hujan, dan sebuah gambar
+      tidak dapat lebih baik daripada datanya. Bab ini melihat data sebelum menggambar apa pun darinya: apa yang diukur
+      CHIRPS dan bagaimana caranya, apa kata estimasi kedua yang independen tentang tempat yang sama, dan seperti apa
+      curah hujan harian sebagai sebuah distribusi.
+  - n: 2
+    en: "64aff5185dd9"
+    id: |-
+      **Tujuan pembelajaran.** Di akhir bab ini Anda akan dapat:
+
+      - menjelaskan apa yang diestimasi oleh produk satelit-penakar dan oleh reanalisis, dan mengapa keduanya bisa berbeda;
+      - membandingkan dua estimasi dari besaran yang sama pada diagram pencar dengan garis kesamaan;
+      - menentukan lebar kelas histogram dari data, dan menjelaskan apa yang disembunyikan oleh nilai bawaannya.
+  - n: 3
+    en: "206fd4288dc7"
+    id: |-
+      **Sebelum menjalankan** bab ini, jalankan Bab 2 sekali. File-file data sudah ada di repositori; tidak ada yang
+      diunduh.
+  - n: 5
+    en: "2b673890f91d"
+    id: |-
+      ## 1. Dua cara mengestimasi curah hujan
+
+      Tidak ada yang mengukur hujan di mana-mana. Penakar hujan mengukurnya di titik-titik, dan di sebagian besar
+      Indonesia titik-titik itu berjauhan. Dataset bergrid mengisi celahnya, dengan salah satu dari dua cara besar.
+
+      **CHIRPS** (Climate Hazards Center, UC Santa Barbara) berangkat dari langit. Satelit geostasioner melihat berapa
+      lama puncak awan tetap lebih dingin dari 235 K, yang menandai awan tebal pembawa hujan; CHIRPS mengubah jam-jam itu
+      menjadi curah hujan dengan klimatologi jangka panjang, lalu memadukan data penakar hujan, sekitar 21.500 stasiun di
+      seluruh dunia pada 2024, pada grid 0,05 derajat di atas daratan (ledger L89). Versi 3, yang dipakai di sini, tersedia sejak 1981. Para penyusunnya mengujinya terhadap jaringan penakar yang rapat di Amerika, Eropa, Iran dan Australia;
+      tidak satu pun wilayah uji berada di Asia Tenggara (ledger L89). Data hariannya bukan estimasi tersendiri: setiap
+      total lima harian dipecah menjadi hari-hari, pada varian yang dipakai di sini (rnl) menurut pola harian ERA5
+      (ledger L91).
+
+      **ERA5** (ECMWF, untuk Copernicus Climate Change Service) berangkat dari fisika: ERA5 adalah reanalisis, sebuah
+      model cuaca yang dijalankan melalui masa lalu dan dijaga tetap dekat dengan pengamatan melalui asimilasi data, pada
+      grid sekitar 31 km. Curah hujannya bukan pengamatan yang diasimilasi: curah hujan itu adalah medan prakiraan dari
+      model (ledger L93). **AgERA5** adalah ERA5 yang disiapkan untuk pertanian: nilai harian pada grid 0,1 derajat,
+      diagregasi menurut hari lokal dan dikoreksi ke arah topografi yang lebih halus (ledger L92).
+  - n: 7
+    en: "150d195c7f2f"
+    id: |-
+      Keduanya hampir independen pada skala bulanan: total bulanan CHIRPS berasal dari satelit dan penakar, total
+      bulanan AgERA5 dari sebuah model. Di dalam satu bulan keduanya tidak independen: CHIRPS rnl menentukan hari mana yang
+      basah sebagian dari ERA5. Ingat hal ini di bagian 3.
+
+      Data untuk bab ini adalah satu sel grid dari masing-masing dataset, di Jakarta, tempat yang sama dengan Bab 4.
+      File-filenya dibuat oleh `data/make_chirps3_point.py` dan `data/make_daily_points.py`.
+  - n: 9
+    en: "a936d35cfc33"
+    id: |-
+      **Lihat dulu sebelum lanjut.** File bulanan mencakup 1981 sampai 2025, masing-masing 540 bulan, tanpa ada yang
+      hilang. File harian CHIRPS mencakup 22 tahun: ekspor yang dipakai di sini tidak memuat 2020 sampai 2022, sehingga
+      file harian AgERA5 dipotong ke 22 tahun yang sama.
+  - n: 10
+    en: "fc69228fa78e"
+    id: |-
+      ## 2. Pendapat kedua, bulan demi bulan
+
+      Dua estimasi untuk bulan yang sama seharusnya sesuai jika keduanya benar. Diagram pencar yang satu terhadap yang
+      lain, dengan garis tempat keduanya sama, menunjukkan seberapa dekat keduanya dan di mana keduanya berpisah.
+  - n: 13
+    en: "e030deb41e9a"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Kedua estimasi saling mengikuti, dengan korelasi 0,84, dan mediannya bersesuaian
+      dalam selisih 4% pada Januari dan Februari, bulan-bulan terbasah. Tetapi keduanya berpisah dalam dua hal. Pada
+      bulan-bulan yang oleh CHIRPS ditempatkan di bawah 200 mm, AgERA5 lebih basah hampir tiga dari empat kali, dan pada
+      Maret, April, Juni dan September sampai Desember mediannya 22 sampai 51% lebih tinggi. Pada 31 bulan yang oleh
+      CHIRPS ditempatkan di atas 400 mm, AgERA5 lebih rendah pada empat dari setiap lima bulan, dan bulan terbasahnya,
+      540 mm, jauh di bawah 779 mm milik CHIRPS. Tidak satu pun dataset adalah kebenaran; keduanya paling berbeda
+      tentang musim kemarau dan tentang bulan-bulan terbasah, dan di situlah gambar yang dibangun dari salah satunya harus
+      dibaca dengan hati-hati.
+  - n: 14
+    en: "deec61f03f4c"
+    id: |-
+      ## 3. Hari hujan
+
+      Sebuah hari dihitung sebagai hari hujan bila sedikitnya 1 mm hujan turun; indeks perubahan iklim dari tim ahli WMO
+      (ETCCDI) memakai ambang itu untuk statistik hari hujan (ledger L94).
+  - n: 17
+    en: "9b10eb466288"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Kedua dataset menyebut sebagian besar hari di Jakarta sebagai hari hujan: 62% di
+      CHIRPS, 69% di AgERA5, dan AgERA5 memiliki hari tanpa hujan sama sekali hanya 3% dari waktu. Jangan membaca angka
+      CHIRPS sebagai konfirmasi yang independen. Nilai hariannya berjumlah tepat sama dengan total bulanannya, yang berasal
+      dari satelit dan penakar, tetapi cara setiap total lima harian dibagi ke hari-hari berasal dari ERA5 (ledger L91),
+      model yang sama di balik AgERA5. Untuk jumlah hari hujan, keduanya bukan dua pendapat. Curah hujan harian muncul
+      kembali di Bagian IV, dengan produk harian yang hari-harinya berasal dari satelit.
+  - n: 18
+    en: "30e523c17b8f"
+    id: |-
+      ## 4. Bagaimana curah hujan terdistribusi: memilih lebar kelas
+
+      Histogram menghitung nilai di dalam kelas-kelas, dan bentuknya bergantung pada seberapa lebar kelasnya. Terlalu
+      lebar, dan bentuknya hilang; terlalu sempit, dan setiap kelas hanya berisi derau. matplotlib, seperti NumPy, memakai
+      10 kelas kecuali diminta lain (ledger L63), apa pun datanya.
+
+      Dua aturan menentukan lebarnya dari data (ledger L63). **Aturan Scott**, h = σ (24√π / n)^(1/3), memakai simpangan
+      baku dan diturunkan untuk data yang mendekati distribusi normal (ledger L65). **Aturan Freedman-Diaconis**,
+      h = 2 IQR n^(-1/3), memakai jangkauan antarkuartil, yang menurut dokumentasi NumPy sangat tahan terhadap pencilan,
+      sedangkan simpangan baku tidak (ledger L63). Curah hujan harian jauh dari normal: sebagian besar hari hujan ringan
+      dan sedikit sekali yang sangat lebat.
+  - n: 20
+    en: "b2aaef3f2e0e"
+    id: |-
+      Lebar dari rumus-rumus itu sama dengan lebar dari NumPy, yang membulatkan ke jumlah kelas bulat. Gambar ini
+      menunjukkan 5.001 hari hujan yang sama dengan masing-masing lebar. Tinggi batang adalah jumlah hari per milimeter
+      curah hujan, bukan jumlah hari per kelas: kelas yang dua kali lebih lebar menangkap sekitar dua kali lebih banyak
+      hari, dan menghitung per kelas akan membuat panel-panelnya berbeda hanya karena alasan itu.
+  - n: 22
+    en: "c0a6e15e7518"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Dengan sepuluh kelas, empat dari lima hari hujan jatuh di batang pertama, dan
+      histogram itu hampir tidak mengatakan apa-apa selain "sebagian besar hari hujannya ringan". Kedua aturan menunjukkan
+      bentuknya: hari hujan paling ringan, 1 sampai 2 mm, adalah yang paling sering, jumlahnya turun tajam sampai sekitar
+      20 mm, dan ekor tipis memanjang sampai hari terbasah, sedikit di atas 100 mm. Kelas Scott di sini hampir dua kali
+      lebih lebar daripada kelas Freedman-Diaconis, karena hari-hari lebat memperbesar simpangan baku lebih banyak daripada
+      jangkauan antarkuartil; kelas yang lebih sempit menunjukkan lebih banyak derau di bagian ekor. Kedua aturan adalah
+      titik awal yang dapat dipertanggungjawabkan, dan pilihannya dicatat di file alasan. Yang tidak dapat
+      dipertanggungjawabkan adalah lebar yang tidak dipilih oleh siapa pun.
+  - n: 24
+    en: "421717568592"
+    id: |-
+      Alasan-alasan di balik kedua gambar:
+  - n: 27
+    en: "62885fd7f80a"
+    id: |-
+      ## Titik periksa
+
+      Sel di bawah berhenti dengan galat jika data atau gambar-gambarnya berubah.
+  - n: 29
+    en: "ac09ef222a0a"
+    id: |-
+      ## Pemecahan masalah
+
+      | Gejala | Penyebab | Perbaikan |
+      |---|---|---|
+      | `FileNotFoundError` untuk file di `data/` | Notebook dijalankan di luar repositori | Jalankan Jupyter di folder repositori atau di `id/` |
+      | Lebar kelas sedikit berbeda dari yang dicetak di sini | Versi NumPy lain membulatkan jumlah kelas secara berbeda | Bandingkan lebar dari rumus, yang tidak bergantung pada NumPy |
+  - n: 30
+    en: "4525558ea4e9"
+    id: |-
+      ## Berikutnya
+
+      Bab 6 memetakan monsun: dua belas bulan curah hujan di Indonesia sebagai small multiples, dan bersamanya
+      pilihan-pilihan yang dibuat setiap peta, tentang proyeksi, warna dan kelas.

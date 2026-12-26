@@ -1,0 +1,220 @@
+# Bab 20, edisi Bahasa Indonesia. Build: python tools/i18n.py build 20
+# Review: edit the `id` text; the English of each entry is in i18n/en/ch20.yml under the same n.
+# `en` is the sha1[:12] of the English block; build stops when it no longer matches.
+chapter: 20
+source: en/20-the-slab-beneath-java.ipynb
+code:
+  "    \"\"\"Along the trench (km, towards the east-south-east) and across it (km, towards Java).\"\"\"": "    \"\"\"Di sepanjang palung (km, ke arah timur-tenggara) dan melintanginya (km, ke arah Jawa).\"\"\""
+  "sd = -slab.interp(lon=xr.DataArray(plon), lat=xr.DataArray(plat)).values        # km, positive down": "sd = -slab.interp(lon=xr.DataArray(plon), lat=xr.DataArray(plat)).values        # km, positif ke bawah"
+  ? "#| fig-alt: \"Three panels. a: a map of Java and the surrounding sea from 105 to 115.5 E and 12 to 2 S in grey shaded relief, with about 3900 earthquake epicentres as circles; pale yellow circles (shallow, 0 to 70 km) fill a broad band from the trench south of Java to the island; orange circles (70 to 300 km) lie under the island; red circles (300 to 700 km) form a narrow line along the north coast and in the Java Sea; open grey circles mark events at 10 or 33 km. Slab2 depth contours from 100 to 600 km run parallel to the island, close together in the north. A dashed box 300 km wide crosses central Java from the trench to the Java Sea at about 110 to 111 E, with the section line marked 0 to 600 km. b: the section, distance from the trench from -100 to 600 km against depth from 0 to 700 km at true scale; above it a thin relief strip, exaggerated 15 times, with the Java Trench at 0, the island near 300 km and the Java Sea beyond. Earthquakes follow the black Slab2 line, which dips gently near the trench and steeply below 300 km down to about 640 km at 540 km; open circles form two horizontal lines at 10 and 33 km; orange events cluster between 70 and 200 km deep at 150 to 300 km from the trench; a cluster of red events lies 480 to 660 km deep at about 460 to 530 km from the trench, with large circles for the strongest. c: a histogram of depth from 0 to 150 km in 1 km bins, with spikes at 10 km (about 600 events), 33 km (about 720) and 35 km (about 190), and a black outline of 5.5 km bins in which the 33 and 35 km spikes merge.\""
+  : "#| fig-alt: \"Tiga panel. a: peta Jawa dan laut di sekitarnya dari 105 sampai 115,5 BT dan 12 sampai 2 LS dalam relief berbayang abu-abu, dengan sekitar 3.900 episentrum gempa sebagai lingkaran; lingkaran kuning pucat (dangkal, 0 sampai 70 km) memenuhi pita lebar dari palung di selatan Jawa sampai ke pulau; lingkaran jingga (70 sampai 300 km) berada di bawah pulau; lingkaran merah (300 sampai 700 km) membentuk garis sempit di sepanjang pantai utara dan di Laut Jawa; lingkaran kosong abu-abu menandai gempa pada 10 atau 33 km. Kontur kedalaman Slab2 dari 100 sampai 600 km sejajar dengan pulau, rapat di utara. Sebuah kotak putus-putus selebar 300 km melintasi Jawa Tengah dari palung ke Laut Jawa di sekitar 110 sampai 111 BT, dengan garis penampang bertanda 0 sampai 600 km. b: penampang, jarak dari palung dari -100 sampai 600 km terhadap kedalaman dari 0 sampai 700 km pada skala sebenarnya; di atasnya pita relief tipis, dilebihkan 15 kali, dengan Java Trench di 0, pulau di dekat 300 km, dan Laut Jawa sesudahnya. Gempa-gempa mengikuti garis hitam Slab2, yang landai di dekat palung dan curam di bawah 300 km sampai sekitar 640 km pada jarak 540 km; lingkaran kosong membentuk dua garis datar pada 10 dan 33 km; gempa jingga mengelompok pada kedalaman 70 sampai 200 km, 150 sampai 300 km dari palung; sekelompok gempa merah berada 480 sampai 660 km di bawah permukaan, sekitar 460 sampai 530 km dari palung, dengan lingkaran besar untuk yang terkuat. c: histogram kedalaman dari 0 sampai 150 km dalam kelas 1 km, dengan lonjakan pada 10 km (sekitar 600 gempa), 33 km (sekitar 720) dan 35 km (sekitar 190), serta garis tepi hitam kelas 5,5 km tempat lonjakan 33 dan 35 km menyatu.\""
+  "SIZES = [3, 12, 40]                                    # marker area in points squared": "SIZES = [3, 12, 40]                                    # luas penanda dalam poin kuadrat"
+  "fig.set_layout_engine(\"none\")                          # every panel placed in mm below": "fig.set_layout_engine(\"none\")                          # setiap panel ditempatkan dalam mm di bawah"
+  "def box_mm(x, y, w, h, **kw):                          # x, y of the lower left corner, mm": "def box_mm(x, y, w, h, **kw):                          # x, y sudut kiri bawah, mm"
+  "sec_h = 74.0 * 700 / (X1 - X0)                         # true scale: 700 km of depth over 700 km of distance": "sec_h = 74.0 * 700 / (X1 - X0)                         # skala sebenarnya: 700 km kedalaman atas 700 km jarak"
+  "# a: the map": "# a: peta"
+  "gen = contourpy.contour_generator(slab.lon.values, slab.lat.values, -slab.values)   # contours as plain lines": "gen = contourpy.contour_generator(slab.lon.values, slab.lat.values, -slab.values)   # kontur sebagai garis biasa"
+  "    lon_l = 113.8 if v <= 300 else 106.8               # label where the contours are far apart": "    lon_l = 113.8 if v <= 300 else 106.8               # label di tempat kontur berjauhan"
+  "order = q.sort_values(\"depth\", ascending=False)        # deep events first, so shallow ones are not hidden": "order = q.sort_values(\"depth\", ascending=False)        # gempa dalam lebih dulu, agar yang dangkal tidak tertutup"
+  "    s = np.linspace(0, 1, 50)                          # many points per side: straight in km, curved in degrees": "    s = np.linspace(0, 1, 50)                          # banyak titik per sisi: lurus dalam km, melengkung dalam derajat"
+  "# b: relief strip and section": "# b: pita relief dan penampang"
+  "# c: depth histogram": "# c: histogram kedalaman"
+  "ah.stairs(n / FD, edges, color=\"black\", lw=0.75, baseline=None)       # events per km, as the bars": "ah.stairs(n / FD, edges, color=\"black\", lw=0.75, baseline=None)       # gempa per km, seperti batangnya"
+  "fk.show_reasons(\"java-trench-section\")": "fk.show_reasons(\"java-trench-section\", lang=\"id\")"
+cells:
+  - n: 0
+    en: "c6a76648a6c3"
+    id: |-
+      ---
+      title: "Bab 20: Lempeng di bawah Jawa"
+      glance:
+        build: "peta dan penampang berskala sebenarnya dari gempa-gempa di bawah Jawa, dari katalog gempa USGS dan model Slab2 untuk lempeng yang menunjam, dengan kedalaman yang ditetapkan program penentu lokasi digambar terpisah dari yang terukur"
+        needs: "Bab 1 sampai 19; data/usgs-quakes-java.csv, data/slab2-java.nc dan data/etopo1-java.nc, sudah ada di repositori"
+        time: "kurang dari satu menit saat diuji (Windows 11)"
+        level: "menengah"
+        principles: "D2, D26, D37, D44"
+      ---
+  - n: 1
+    en: "1cc0e70c7e91"
+    id: |-
+      # Bab 20: Lempeng di bawah Jawa
+
+      Bab 19 berakhir di palung, tempat dasar laut di selatan Jawa turun. Bab ini mengikutinya lebih jauh ke bawah.
+      Slab2, model USGS untuk zona-zona subduksi dunia, memiliki sebuah lempeng di sini yang berawal di palung dan turun di
+      bawah Jawa (ledger L141), dan USGS menempatkan semua gempa yang lebih dalam dari 70 km di dalam lempeng-lempeng yang
+      menunjam seperti itu (ledger L138). Di peta, gempa-gempa itu tampak sebagai awan titik. Pada penampang yang melintasi
+      palung, dengan kedalaman pada satu sumbu dan jarak dari palung pada sumbu lainnya, gempa-gempa itu berbaris di
+      sepanjang lereng yang mencapai lebih dari 600 km ke bawah.
+
+      Tiga pertanyaan desain menyertai penampang itu. Di peta kedalaman ditampilkan sebagai warna, tetapi di penampang
+      kedalaman adalah posisi, jadi apa yang harus dilakukan warna di sana? Haruskah penampang direntangkan secara vertikal,
+      seperti banyak penampang, padahal sudut lempeng adalah bagian dari pesannya? Dan bagaimana dengan gempa yang
+      kedalamannya tidak pernah diukur, melainkan ditetapkan ke nilai bawaan?
+  - n: 2
+    en: "a57c9d6a83e1"
+    id: |-
+      **Tujuan pembelajaran.** Di akhir bab ini Anda akan dapat:
+
+      - mengubah bujur dan lintang menjadi jarak dari palung dan di sepanjangnya, pada proyeksi yang dipilih untuk itu;
+      - menggambar penampang kedalaman pada skala sebenarnya, dan menyatakan apa yang akan dilakukan eksagerasi terhadap
+        sudut-sudut di dalamnya;
+      - memilih variabel visual untuk kedalaman di peta dan variabel lain untuk kedalaman di penampang;
+      - menemukan nilai yang ditetapkan oleh program, bukan diukur, dan menampilkannya sebagai demikian.
+  - n: 3
+    en: "57b0ce6e9757"
+    id: |-
+      **Sebelum menjalankan** bab ini, jalankan Bab 2 sekali. Tiga file diperlukan, di `data/`:
+
+      - `usgs-quakes-java.csv`, dibuat oleh `data/make_java_quakes.py`: baris-baris katalog gempa USGS (ComCat) untuk
+        104-117 BT dan 13-2 LS, magnitudo 4,5 ke atas, 1903 sampai 2025, dengan setiap kolom seperti yang ditulis layanan
+        USGS (ledger L137).
+      - `slab2-java.nc`, dibuat oleh skrip yang sama: kedalaman lempeng Sumatra-Jawa dari Slab2, model USGS untuk zona-zona
+        subduksi dunia, setiap 0,05 derajat (ledger L140, L141).
+      - `etopo1-java.nc` dari Bab 19, untuk relief.
+
+      Kedua produk USGS itu berada dalam domain publik Amerika Serikat; kredit yang diminta adalah "U.S. Geological
+      Survey" (ledger L136). Kedua file dipotong dari salinan yang dibuat untuk tutorial OSGeo ID lain, *Earthquake
+      expressions*, pada 15 Desember 2026; katalog berubah ketika gempa direvisi, sehingga unduhan baru akan berbeda pada
+      beberapa baris.
+  - n: 5
+    en: "0023250a86c9"
+    id: |-
+      **Lihat dulu sebelum lanjut.** File ini memuat 3.914 gempa, sebagian besar dengan magnitudo `mb`. Satu gempa tidak
+      memiliki kedalaman. Yang terdalam sekitar 660 km di bawah permukaan, dan Slab2 mencapai hampir sedalam itu: 669 km.
+
+      ## 1. Kedalaman yang tidak diukur
+
+      Kedalaman adalah bagian yang paling tidak pasti dari lokasi sebuah gempa. Ketika rekaman tidak dapat menentukannya,
+      program penentu lokasi menetapkannya ke nilai bawaan: USGS menyebut 33 km sebagai nilai bawaan yang umum untuk gempa
+      dangkal, dan 5 atau 10 km di wilayah tengah benua dan di punggungan tengah samudra (ledger L139). Jika nilai seperti itu
+      sering muncul, nilai itu akan tampak sebagai lonjakan dalam sebaran kedalaman. Sel di bawah menghitung kedalaman yang
+      paling sering.
+  - n: 7
+    en: "8780a301f4bd"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Tiga nilai menonjol: 33 km (718 gempa), 10 km (607) dan 35 km (191). Tidak ada
+      kedalaman lain yang memiliki lebih dari 35 gempa. Hampir setiap gempa pada 33 km tidak memiliki galat kedalaman,
+      seperti yang diharapkan dari nilai yang tidak dihitung; pada 10 km sekitar separuhnya tidak memilikinya. Katalog tidak
+      memiliki kolom yang menyatakan "ditetapkan", sehingga bab ini memakai dua nilai bawaan yang disebut USGS, 10 dan 33 km,
+      dan memperlakukan kedalaman itu sebagai ditetapkan, bukan diukur. Lonjakan pada 35 km itu nyata, tetapi halaman USGS
+      tidak menyebut 35 km sebagai nilai bawaan, sehingga gempa-gempa itu digambar seperti yang lain dan histogram menunjukkan
+      lonjakannya.
+
+      Aturan Freedman-Diaconis, lebar kelas berbasis data dari Bab 5 (D26), memberi kelas sekitar 5,5 km. Lebar itu wajar
+      untuk bentuk sebaran, tetapi akan menggabungkan 33 dan 35 km dalam satu kelas dan menyembunyikan bahwa keduanya adalah
+      nilai tunggal. Pertanyaan di sini menyangkut nilai tunggal, sehingga histogram dalam gambar memakai kelas 1 km dan
+      menggambar kelas 5,5 km di atasnya sebagai pembanding.
+
+      ## 2. Garis yang melintasi palung
+
+      Sebuah penampang memerlukan dua koordinat untuk setiap gempa: jaraknya dari palung, diukur melintang, dan posisinya di
+      sepanjang palung. Palung di selatan Jawa hampir lurus, sehingga sel di bawah mencocokkan garis lurus melalui titik
+      terdalam setiap meridian berjarak setengah derajat dalam grid ETOPO1, dari 105,5 sampai 115,5 BT, lalu mengukur
+      arahnya.
+
+      Koordinat diambil dari proyeksi azimutal ekuidistan yang berpusat di titik garis itu memotong 110 BT: pada proyeksi
+      ini setiap jarak dari pusat adalah benar. Memutar sumbu x dan y-nya ke arah palung memberi jarak di sepanjang palung
+      dan melintanginya, dalam km.
+  - n: 9
+    en: "ffaf55dc284e"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Palung membentang sekitar 103 derajat dari utara, sedikit ke selatan dari arah
+      timur, sehingga penampang mengarah 12,7 derajat ke timur dari utara, dari palung melintasi Jawa Tengah ke Laut Jawa.
+      Tidak ada titik palung yang berjarak lebih dari sekitar 50 km dari garis lurus itu. Jalur selebar 300 km memuat 460
+      gempa, 118 di antaranya pada 10 atau 33 km. Zona kedalaman yang dipakai adalah zona USGS: dangkal di atas 70 km,
+      menengah dari 70 sampai 300 km, dalam dari 300 sampai 700 km; USGS menambahkan bahwa semua gempa yang lebih dalam dari
+      70 km terletak di dalam lempeng litosfer yang tenggelam ke dalam mantel (ledger L138). Empat gempa mencapai magnitudo
+      7: tiga gempa dangkal pada 1921, 1926 dan 1943, dan satu pada 2023 di kedalaman 597 km.
+
+      ## 3. Lempeng, dan sudut tempat ia digambar
+
+      Slab2 memberi kedalaman lempeng di setiap simpul. Dokumentasinya menjelaskan bahwa gempa-gempa yang terletak di dalam
+      lempeng dipindahkan ke "the slab's inferred surface" (permukaan lempeng yang disimpulkan) selama model dibangun (ledger
+      L142), sehingga grid itu adalah sebuah permukaan, dan gempa di dalam lempeng diharapkan berada di bawahnya. Sel di
+      bawah mengambil nilainya di sepanjang garis penampang, mengukur kemiringannya per 100 km, dan membandingkan kedalaman
+      setiap gempa dengan lempeng di bawah episentrumnya sendiri.
+  - n: 11
+    en: "105ed9410d34"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Di bawah garis, lempeng berawal pada 7 km di palung dan makin curam ketika turun:
+      sekitar 7 derajat pada 100 km pertama, 24 pada 100 km berikutnya, lalu 38, 50 dan 66 derajat. Lempeng berakhir 540 km
+      dari palung pada kedalaman 638 km, tempat mask pemotongan model berhenti (ledger L140). Gempa menengah berada dengan
+      median 33 km di bawah permukaan lempeng di bawah episentrumnya, dan gempa dalam 74 km di bawahnya, dengan sebaran yang
+      lebih lebar.
+
+      Sel kedua di atas adalah alasan penampang ini digambar pada skala sebenarnya. Merentangkan kedalaman dengan faktor E
+      mengubah kemiringan sebenarnya d menjadi atan(E tan d) di halaman (ledger L143). Kemiringan lempeng 45 derajat antara
+      200 dan 400 km akan digambar pada 63 derajat dengan E = 2, dan pada 79 dengan E = 5: lempeng yang miring sedang akan
+      tampak hampir tegak. Eksagerasi membantu penampang yang jauh lebih lebar daripada dalamnya; penampang ini selebar 700 km
+      dan sedalam 700 km, sehingga tidak memerlukannya (D44). Pita relief tipis di atas penampang dilebihkan 15 kali, dan
+      menyatakannya.
+
+      ## 4. Gambar
+
+      **Peta dan penampang yang saling menunjuk.** Panel a adalah peta: episentrum di atas relief abu-abu, kontur Slab2
+      setiap 100 km, serta jalur dengan garis penampang, bertanda setiap 100 km. Panel b adalah penampang di sepanjang garis
+      itu, dengan jarak yang sama pada sumbu mendatarnya, sehingga pembaca dapat menelusuri sebuah posisi dari satu panel ke panel lain.
+
+      **Kedalaman sebagai kecerahan di peta, sebagai posisi di penampang.** Di peta, kedua dimensi bidang sudah dipakai oleh
+      geografi, sehingga kedalaman memerlukan variabel dari tanda itu sendiri. Analisis Bertin menyatakan yang mana: nilai
+      (kecerahan) berurutan, rona tidak (ledger L16), sehingga kedalaman ditampilkan dengan YlOrRd dari ColorBrewer dalam tiga
+      kelas, makin gelap makin dalam (D2, D16). Kelas-kelasnya adalah tiga zona kedalaman yang dipakai USGS (D21, D24;
+      ledger L138). Di penampang kedalaman sudah menjadi posisi vertikal, sehingga warna yang sama diulang di sana hanya untuk
+      menghubungkan kedua panel: titik merah tua di peta adalah titik merah tua di dekat dasar penampang. Satu legenda
+      melayani keduanya (D25).
+
+      **Ukuran untuk magnitudo.** Ukuran adalah satu-satunya variabel retinal yang menurut Bertin kuantitatif (ledger L16).
+      Magnitudo digambar dalam tiga kelas ukuran agar sedikit gempa besar dapat ditemukan, tanpa meminta pembaca membaca
+      magnitudo dari luas (D2, D22).
+
+      **Yang tidak diukur, digambar terpisah.** Gempa pada 10 atau 33 km digambar sebagai lingkaran kosong (D37, ledger
+      L139), sehingga dua garis yang dibentuknya di dekat puncak penampang dibaca sebagai sifat katalog, bukan sifat Bumi.
+      Garis Slab2 berhenti di tempat model berhenti (ledger L140). Panel c menampilkan lonjakannya sendiri (D26).
+
+      **Skala sebenarnya.** Penampang tidak memiliki eksagerasi vertikal, dan menyatakannya di panel (D44); pita relief di
+      atasnya dilebihkan 15 kali, juga dinyatakan.
+  - n: 13
+    en: "564460849b52"
+    id: |-
+      **Lihat dulu sebelum lanjut.** Di peta warna-warna memilah diri menjadi pita: kuning pucat dari palung sampai pantai
+      selatan, jingga di bawah pulau, merah tua di sepanjang pantai utara dan di Laut Jawa. Di penampang pita-pita yang sama
+      menjadi satu lereng. Gempa dangkal dengan kedalaman terukur sebagian besar berada antara palung dan sekitar 260 km
+      darinya; gempa menengah mengikuti lempeng ke bawah, sembilan dari sepuluh di atas 153 km, yang terdalam pada 252 km.
+      Antara 250 dan 450 km hanya ada satu gempa, lalu kelompok gempa dalam, 480 sampai 655 km di bawah permukaan dan 460
+      sampai 530 km dari palung (semuanya diukur di bagian 2). Beberapa gempa dalam tergambar di sebelah kiri garis Slab2,
+      padahal di episentrumnya sendiri sebagian besar berada di bawah lempeng (bagian 3): jalurnya selebar 300 km, dan garis
+      itu hanya menunjukkan lempeng di bawah bagian tengahnya.
+
+      Lingkaran kosong membentuk dua garis lurus pada 10 dan 33 km di seluruh lebar penampang. Tanpa simbol kosong, keduanya
+      akan terbaca sebagai dua lapisan tipis gempa. Panel c menunjukkan penyebabnya: nilai-nilai tunggal yang jauh lebih
+      sering daripada nilai lain, yang digabungkan oleh kelas 5,5 km menjadi satu.
+  - n: 14
+    en: "c7e0638de6b6"
+    id: |-
+      Alasan-alasan di balik gambar ini:
+  - n: 16
+    en: "57cd96085426"
+    id: |-
+      ## Titik periksa
+
+      Sel di bawah berhenti dengan galat jika data, pengukuran, atau gambar berubah.
+  - n: 18
+    en: "38ea0fb8dce3"
+    id: |-
+      ## Pemecahan masalah
+
+      | Gejala | Penyebab | Perbaikan |
+      |---|---|---|
+      | Lempeng di penampang tampak hampir tegak | Sumbu kedalaman direntangkan: `set_aspect("equal")` tidak ada, atau tinggi dan lebar panel tidak sesuai dengan rentangnya | Pertahankan `set_aspect("equal")` dengan jarak dan kedalaman dalam satuan yang sama |
+      | Dua lapisan datar gempa pada 10 dan 33 km | Kedalaman bawaan yang ditetapkan program penentu lokasi, digambar seperti terukur | Gambar terpisah, seperti lingkaran kosong di sini |
+      | Jarak di sepanjang penampang tampak terlalu pendek atau terlalu panjang | Jarak diambil dalam derajat, atau pada proyeksi yang berpusat jauh | Pakai proyeksi azimutal ekuidistan yang berpusat pada penampang |
+      | Kotak jalur di peta bertepi lurus dalam derajat | Hanya sudut-sudutnya yang ditransformasi | Transformasikan banyak titik di sepanjang setiap sisi, seperti di sini |
+      | `KeyError: 'slab_depth'` | `slab2-java.nc` versi lama | Jalankan lagi `data/make_java_quakes.py` |
+  - n: 19
+    en: "253b2a737cf9"
+    id: |-
+      ## Berikutnya
+
+      Bagian VII telah menunjukkan palung dari atas dan lempeng dari samping. Bab terakhir bagian ini menanyakan apakah
+      tampilan 3D dari gempa-gempa yang sama menunjukkan sesuatu yang tidak dapat ditunjukkan kedua gambar ini, dan
+      mempertahankannya hanya jika memang demikian.
